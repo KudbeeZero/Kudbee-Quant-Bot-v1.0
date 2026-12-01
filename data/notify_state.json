@@ -1,20 +1,9 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 1,
-    "unrealized_r": -0.4572,
+    "losers": 0,
+    "n": 0,
+    "unrealized_r": 0.0,
     "winners": 0
   },
-  "trades": {
-    "ea420d79": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "SOLUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.45724179464018083
-    }
-  }
+  "trades": {}
 }
