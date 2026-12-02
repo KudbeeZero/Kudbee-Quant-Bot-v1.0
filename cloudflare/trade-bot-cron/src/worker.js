@@ -17,7 +17,7 @@
  *     deferred here.
  *  2. MULTI-WORKFLOW BACKSTOP — dispatches every workflow in WORKFLOW_FILES (comma-list),
  *     so e.g. the read-only `paper-status.yml` reminder also gets a reliable nudge and not
- *     just `paper-trade.yml`. Back-compat: falls back to WORKFLOW_FILE, then paper-trade.yml.
+ *     just `paper-trade.yml`. Back-compat: falls back to WORKFLOW_FILE, then paper-trade-confluence.yml.
  *
  * Setup: see ../README.md (add the GH_TOKEN secret, optionally TELEGRAM_*, then `wrangler deploy`).
  */
@@ -25,7 +25,7 @@
 // Workflows to dispatch each tick. WORKFLOW_FILES (comma-separated) wins; WORKFLOW_FILE
 // is kept for back-compat; default is the validated paper-trade workflow.
 function workflowsOf(env) {
-  const raw = env.WORKFLOW_FILES || env.WORKFLOW_FILE || "paper-trade.yml";
+  const raw = env.WORKFLOW_FILES || env.WORKFLOW_FILE || "paper-trade-confluence.yml";
   return raw
     .split(",")
     .map((s) => s.trim())

@@ -205,3 +205,28 @@ def test_corrupt_journal_json_refuses_to_commit(tmp_path: Path) -> None:
     # Nothing was committed.
     status = _git(ours, "status", "--porcelain").stdout
     assert "journal.json" in status  # still shows as a dirty working-tree change
+
+
+def test_intelligence_snapshots_are_committed_and_conflicts_auto_resolve(tmp_path: Path) -> None:
+    """2026-12-02: data/levels_snapshot.json + data/vectors_snapshot.json are written
+    by the paper scan but read by the SEPARATE telegram-poll runner, so they must be
+    committed with the journal (they were not — /levels /history /vectors always said
+    "no data"). Being regenerable, a concurrent-run conflict on them must auto-resolve
+    to this run's version rather than fail the push."""
+    origin, seed = _setup_origin(tmp_path)
+    theirs = _clone(origin, tmp_path / "theirs")
+    ours = _clone(origin, tmp_path / "ours")
+
+    for repo, tag in ((theirs, "theirs"), (ours, "ours")):
+        for name in ("levels_snapshot.json", "vectors_snapshot.json"):
+            (repo / "data" / name).write_text(json.dumps({"data": {"who": tag}}, indent=2))
+    (theirs / "data" / "journal.json").write_text('{"trades": ["t0", "a"]}\n')
+    assert _run_script(theirs).returncode == 0
+
+    result = _run_script(ours)
+    assert result.returncode == 0, result.stderr
+    check = _clone(origin, tmp_path / "check")
+    for name in ("levels_snapshot.json", "vectors_snapshot.json"):
+        assert json.loads((check / "data" / name).read_text())["data"]["who"] == "ours"
+    # theirs' journal change survived (no fabricated merge, no loss).
+    assert '"a"' in (check / "data" / "journal.json").read_text()

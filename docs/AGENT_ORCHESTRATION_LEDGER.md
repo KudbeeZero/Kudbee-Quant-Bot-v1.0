@@ -70,6 +70,7 @@ Columns: **REC** · date · session/branch · PR · unit · gate outcome · merg
 | REC-014 | 2026-07-05 | `claude/fable-five-codebase-review-9d61n5` | #139 | Fable-5 full-codebase review: 5-subsystem fresh-eyes sweep + docs/memory reconciliation (MEMORY §83) | independent post-hoc audit of #137 PASS; review findings filed §83 + CROSSROADS | ✅ |
 | REC-015 | 2026-07-05 | `claude/handoff-audit-dn37my` | #138 | parallel `/handoff-audit`: PR #137 independently audited PASS (`docs/audits/pr-137.md`) + baton reconciled; its baton COLLIDED with #139's (two parallel 2026-07-05 sessions both audited #137 — recorded honestly, both PASS); conflict resolved keeping #139's newer baton + this branch's unique facts | docs-only, dual-audit deviation logged below | ✅ owner-authorized (2026-07-06) |
 | REC-016 | 2026-07-05 | `claude/n4-ps42u7` | #140 | **N4 journal durability** (CROSSROADS): atomic `save()` (journal/chart_reviews/control), per-symbol isolation in `check_open()`, NaN guards on the paper path, JSON-validated `commit_journal.sh`; 746/746 tests (6 new) | CI green; paper-plumbing only, no strategy change | ✅ owner-authorized (2026-07-06) |
+| REC-017 | 2026-12-02 | `claude-kudbee/adoring-maxwell-a8tqyq` | — (direct-to-main) | §96 silent-failure sweep: snapshots committed, `/vectors` recovery fix, `/scan` workflow name, workflow-ref CI guard; status/D1 audit; CROSSROADS X6 opened | full suite green locally; paper-plumbing + Telegram only, no strategy/live path | ✅ streaming |
 
 ### Process deviations (honest log)
 

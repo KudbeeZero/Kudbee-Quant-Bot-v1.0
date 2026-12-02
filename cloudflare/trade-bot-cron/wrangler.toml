@@ -2,7 +2,10 @@ name = "kudbee-trade-bot-cron"
 main = "src/worker.js"
 compatibility_date = "2024-11-01"
 
-# Fires every hour on the hour to dispatch paper-trade.yml + paper-status.yml.
+# Fires every hour on the hour to dispatch paper-trade-confluence.yml + paper-status-ping.yml.
+# NOTE: editing this file does NOT update the live Worker — re-run `wrangler deploy`.
+# (The 2026-11-03 workflow rename was committed here but, per Actions history, the live
+# Worker produced ZERO workflow_dispatch runs from then through 2026-12-02.)
 [triggers]
 crons = [
   "0 * * * *",
@@ -11,8 +14,8 @@ crons = [
 [vars]
 GH_OWNER = "KudbeeZero"
 GH_REPO = "Kudbee-Quant-Bot-v1.0"
-# Comma-separated list dispatched every tick. paper-trade.yml is the validated scan;
-# paper-status.yml is the read-only open-position reminder (silent when flat) — listing
+# Comma-separated list dispatched every tick. paper-trade-confluence.yml is the validated
+# scan; paper-status-ping.yml is the read-only open-position reminder (silent when flat) — listing
 # it here gives that reminder the same reliable Cloudflare backstop, not just GitHub's
 # best-effort */5 cron. (Back-compat: the Worker also accepts the old WORKFLOW_FILE.)
 WORKFLOW_FILES = "paper-trade-confluence.yml,paper-status-ping.yml"

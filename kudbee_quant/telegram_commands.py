@@ -99,8 +99,14 @@ def cmd_score(journal: TradeJournal) -> str:
 
 # ── Tier 2: trigger ──────────────────────────────────────────────────────────
 
+# The validated hourly scan workflow. Renamed 2026-11-03 (was paper-trade.yml) —
+# /scan kept dispatching the old, deleted file (silent 404) until 2026-12-02.
+# tests/test_workflow_refs.py pins that this file actually exists.
+SCAN_WORKFLOW = "paper-trade-confluence.yml"
+
+
 def cmd_scan(chat_id: str) -> str:
-    """Fire workflow_dispatch on paper-trade.yml (same call the Cloudflare worker
+    """Fire workflow_dispatch on the scan workflow (same call the Cloudflare worker
     makes). Rate-limited to 1 per 5 min per chat."""
     now = time.time()
     wait = _SCAN_COOLDOWN - (now - _LAST_SCAN.get(chat_id, 0.0))
@@ -114,7 +120,7 @@ def cmd_scan(chat_id: str) -> str:
     try:
         import requests
         r = requests.post(
-            f"{_GH_API}/repos/{repo}/actions/workflows/paper-trade.yml/dispatches",
+            f"{_GH_API}/repos/{repo}/actions/workflows/{SCAN_WORKFLOW}/dispatches",
             headers={"Authorization": f"Bearer {token}",
                      "Accept": "application/vnd.github+json",
                      "X-GitHub-Api-Version": "2022-11-28"},

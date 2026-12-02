@@ -2851,3 +2851,65 @@ Action: the owner reported (a) the every-5-min status ping was too noisy, (b)
 - **Lesson:** D1 "silent no-op" recorders hid a real data gap for weeks; any recorder
   that depends on unprovisioned infra must emit a visible "disabled" signal, not fail
   quiet. Local-JSON fallback is the interim fix until D1 is provisioned (X2 step 3+6).
+
+
+## §96 · Silent-failure sweep: snapshots never committed, /vectors wrong, /scan 404, Worker dark (2026-12-02)
+
+Owner-requested audit (status + D1 assessment + ranked improvements). **No strategy,
+live-execution, or money-path code touched.** Brain region: 🫀 Brainstem (paper loop +
+Telegram nerves) / 🧭 Anterior cingulate (error monitoring).
+
+**Measured status (Actions API, 2026-12-02):** every workflow green — paper-trade 98/98
+success since its 2026-11-03 rename, telegram-poll / heartbeat / status-ping /
+scheduled all `success`. BUT green ≠ healthy:
+
+- **The "hourly" scan runs ~3×/day.** `paper-trade-confluence.yml` fired 2–4 times per
+  day 11-13→11-30 and **once** on 12-01 and 12-02 (heartbeat confirms: 8–13 h gaps).
+  **Zero `workflow_dispatch` runs from the Cloudflare Worker since 11-03** (the only 3
+  are the owner's manual runs that day). The 11-03 rename was committed to
+  `wrangler.toml` but the Worker only changes on `wrangler deploy` — so the live Worker
+  is either dispatching the deleted `paper-trade.yml` (404 every hour), has an expired
+  `GH_TOKEN`, or isn't deployed. Can't see which from a container. **Owner action:**
+  `cd cloudflare/trade-bot-cron && wrangler deploy` (+ `wrangler secret put GH_TOKEN` if
+  401). Consequence: the forward record since 11-03 is a sparse, scheduler-biased
+  subsample of 1h signals (limit orders get fewer re-checks; resolution is late).
+- **Three silent bugs, FIXED + test-pinned this turn:**
+  1. `data/levels_snapshot.json` / `vectors_snapshot.json` (the §95 local-JSON fallback)
+     were written each scan but **never committed** — `scripts/commit_journal.sh` only
+     staged journal/inbox/heartbeat/notify_state. telegram-poll runs on a fresh runner,
+     so `/levels /history /vectors` still answered "no data" after §95 claimed them
+     fixed. Now staged + treated as regenerable on rebase conflict.
+  2. `local_store.persist_vectors` read non-existent `candle_high/candle_low/recovered`
+     columns → stored the **50 oldest** climaxes, recovered or not, with blank zones;
+     `/vectors` called them "active". Now mirrors the D1 tracker's recovery rule
+     (`RECOVERY_TOLERANCE` 0.3%), keeps only unrecovered, newest 50, real zones +
+     `days_open`. Live BTC check: 11 genuine unrecovered vectors vs 50 blanks before.
+  3. Telegram `/scan` dispatched `paper-trade.yml` (deleted 11-03) → 404 "Dispatch
+     failed". Now `SCAN_WORKFLOW = "paper-trade-confluence.yml"`; Worker JS fallback
+     updated. `tests/test_workflow_refs.py` fails CI if any dispatched workflow name
+     (Python, wrangler.toml, worker.js) doesn't exist — a rename can't silently orphan
+     a dispatcher again.
+- **Lesson (second occurrence of §95's lesson → convention):** "written" ≠ "reachable".
+  A fallback that crosses runners must be committed AND have a test that the consumer
+  sees it; a dispatcher must be pinned to an existing file. §95 shipped a fix that was
+  never exercised end-to-end — verify features from the consumer side.
+
+**W1 trigger has long since fired (era-3, 1h, created ≥ 07-01, gross R, approximate):**
+`_tf` book (all conf buckets) n≈688, ≈+0.04R/trade gross → **≈ −0.07R net** of the
+~0.111R/trade fee; `_cts` book n≈363, ≈+0.086R gross → **≈ −0.025R net**. 50pct bucket
+alone: `_tf` +0.114R (n=436), `_cts` +0.255R (n=216); 60/70pct buckets negative. These
+are DESCRIPTIVE (not significance-gated, scheduler-biased sample per above) — the W1
+fork is the owner's; nothing changed.
+
+**D1 assessment:** `d1_client.py` (REST, raises if unconfigured) → `level_recorder.py`
+(INSERT OR REPLACE per date/symbol/tf) + `vector_tracker.py` (insert/recover/days_open),
+driven by `cli._record_intelligence`, which returns early when `D1_DATABASE_ID` is unset
+and wraps every write per-symbol — fail-closed / non-blocking, the trading path is done
+before it runs. Commands read local_store FIRST, D1 second (try/except → empty). Note
+`_record_intelligence` runs after every `paper-scan` (`cli.py:729`) but returns at once
+because NO workflow passes `D1_DATABASE_ID` — so even a provisioned D1 would stay empty
+until `CF_ACCOUNT_ID/CF_API_TOKEN/D1_DATABASE_ID` are added as Actions secrets AND wired
+into the scan step's `env:` (plus `wrangler d1 create` + migration + the toml id).
+Recommendation: **stay on committed local JSON** (now actually works); provision D1
+only when a query need appears that git JSON can't serve (multi-month level history,
+cross-symbol SQL).

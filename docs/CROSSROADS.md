@@ -122,6 +122,20 @@
   verified 2026-07-06: 123/123 deletable (102 dead + 21 superseded), 0 skipped.
 - **Status:** APPROVED — execution owner-side (script ready, fully populated).
 
+### X6 · Redeploy the Cloudflare Worker — the paper loop is running ~3×/day, not hourly  · **OWNER**
+- **Found (2026-12-02, §96):** `paper-trade-confluence.yml` fired 1–4×/day for a month;
+  **zero** Worker `workflow_dispatch` runs since the 2026-11-03 workflow rename (the repo
+  `wrangler.toml` was updated, the live Worker never redeployed — or its `GH_TOKEN`
+  expired). Every run is green, so nothing alerted.
+- **Action (one command, any machine with wrangler):**
+  `cd cloudflare/trade-bot-cron && npx wrangler deploy` — then within the hour, Actions →
+  paper-trade should show an event **workflow_dispatch** run. If it 401s, `npx wrangler
+  secret put GH_TOKEN` (fine-grained PAT, Actions: R/W) and redeploy. Optional: set the
+  Worker's `TELEGRAM_*` secrets so the next failure pings instead of going dark.
+- **Recommended:** do it now — it's the single biggest reliability gap and it biases
+  the W1 forward sample. No code change needed; repo side is fixed + guarded.
+- **Status:** OPEN, owner-side.
+
 ### X4 · Core-engine fixes from the §83 review (change-gated code)  · **OWNER**
 - **Fork:** the review found real defects in the levels/backtest core, which is
   off-limits without your sign-off: the **London Brinks box lookahead** +
@@ -187,11 +201,20 @@
   book (the §75/§76/§77 config — the first time the live bot has run the exact validated
   configuration) as its own era; do NOT pool across the 06-16→07-01 rotation era. Then
   the fork opens: keep / adjust.
+- **2026-12-02: TRIGGER FIRED long ago** (n≈688 `_tf`, n≈363 `_cts`). Descriptive read
+  (§96, gross→approx net): `_tf` ≈ −0.07R net, `_cts` ≈ −0.025R net; the 50pct bucket is
+  the only positive one in both books. Not significance-gated and scheduler-biased (X6).
+  Recommended next: fix X6 first, then run the harness-gated era-3 score before any
+  keep/adjust call — no strategy change without that.
 
 
 ---
 
 ## Recently decided (short memory, so the board shows momentum)
+- **§96 silent-failure sweep SHIPPED** (2026-12-02, direct-to-main): levels/vectors
+  snapshots now committed (Telegram `/levels /history /vectors` finally get data),
+  `/vectors` shows only genuinely unrecovered climaxes, `/scan` targets the renamed
+  workflow, and a CI guard pins every dispatched workflow name. Opened X6 (Worker dark).
 - **N2 Pine indicator suite phases (b)/(c) SHIPPED** (2026-07-06, direct-to-main, §90) —
   split into `kudbee_session_killzones.pine` / `kudbee_mlevels_pivots.pine` /
   `kudbee_confluence_meter.pine` (new) + verified `pvsra_vector_candles.pine`

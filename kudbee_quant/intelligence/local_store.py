@@ -6,8 +6,11 @@ MEMORY §67): ``wrangler.toml`` still has ``database_id = "REPLACE_WITH_DATABASE
 So those recorders have been silent no-ops and the Telegram ``/levels`` ``/history``
 ``/vectors`` commands query an empty D1 and always answer "no data".
 
-This module persists the SAME engine output to local, git-ignored JSON
-(``data/levels_snapshot.json``) every scan, and serves it back read-only. It is:
+This module persists the SAME engine output to local JSON
+(``data/levels_snapshot.json`` / ``data/vectors_snapshot.json``) every scan, and
+serves it back read-only. The scan and the Telegram poller run on DIFFERENT
+Actions runners, so ``scripts/commit_journal.sh`` commits both snapshots with the
+journal (regenerable — auto-resolved on a rebase conflict). It is:
   * sourced straight from ``build_levels()`` / ``pvsra_vector_candles()`` (the real
     engine, so the data is accurate, not a copy),
   * write-only from the scan path and read-only from the command path, so it never
@@ -108,27 +111,56 @@ def get_levels_latest(symbol: str, timeframe: str = "1h") -> dict | None:
 
 def persist_vectors(vec_df: pd.DataFrame, symbol: str, timeframe: str = "1h",
                     recovered: list[dict] | None = None) -> None:
-    """Persist the latest unrecovered PVSRA climax candles for (symbol, timeframe)."""
+    """Persist the still-UNRECOVERED PVSRA climax candles for (symbol, timeframe).
+
+    ``vec_df`` is an OHLCV frame carrying a ``vector`` column (``build_levels`` output
+    or ``pvsra_vector_candles`` output; the latter is computed here if absent). The
+    zone is the candle's own high/low/close, and recovery uses the SAME rule as the
+    D1 tracker (``vector_tracker.update_vectors``): a bull climax is recovered once a
+    LATER bar's low reaches ``low * (1 + tol)``; a bear climax once a later high
+    reaches ``high * (1 - tol)``. Only unrecovered candles are stored (newest 50).
+
+    (Bug fixed 2026-12-02: this used to read non-existent ``candle_high``/
+    ``candle_low``/``recovered`` columns, so it stored the 50 OLDEST climaxes —
+    recovered or not — with blank zones, and ``/vectors`` reported them as active.)
+    """
     if vec_df is None or len(vec_df) == 0:
         return
     from .vector_tracker import RECOVERY_TOLERANCE
+    if "vector" not in vec_df.columns:
+        from ..signals.pvsra import pvsra_vector_candles
+        vec_df = pvsra_vector_candles(vec_df)
+    df = vec_df.reset_index(drop=True)
+    ts = pd.to_datetime(df["timestamp"], utc=True)
+    today = ts.iloc[-1].normalize()
     climax_types = {"bull_climax", "bear_climax"}
     rows = []
-    for _, r in vec_df[vec_df["vector"].isin(climax_types)].iterrows():
+    for i in df.index[df["vector"].isin(climax_types)]:
+        r = df.loc[i]
+        high, low, close = _safe(r.get("high")), _safe(r.get("low")), _safe(r.get("close"))
+        if high is None or low is None:
+            continue
+        later = df.iloc[i + 1:]
+        if r["vector"] == "bull_climax":
+            recovered = bool((later["low"] <= low * (1 + RECOVERY_TOLERANCE)).any())
+        else:
+            recovered = bool((later["high"] >= high * (1 - RECOVERY_TOLERANCE)).any())
+        if recovered:
+            continue
         rows.append({
             "symbol": symbol.upper(),
             "timeframe": timeframe,
-            "candle_type": r.get("vector"),
-            "candle_high": _safe(r.get("candle_high")),
-            "candle_low": _safe(r.get("candle_low")),
-            "body_close": _safe(r.get("body_close")),
+            "candle_type": r["vector"],
+            "candle_high": high,
+            "candle_low": low,
+            "body_close": close,
             "candle_time": str(r.get("timestamp", "")),
-            "days_open": _safe(r.get("days_open")),
-            "recovered": bool(r.get("recovered", False)),
+            "days_open": int((today - ts.iloc[i].normalize()).days),
+            "recovered": False,
         })
     store = _load_store(VECTORS_SNAPSHOT)
     key = f"{symbol.upper()}:{timeframe}"
-    store[key] = rows[:50]
+    store[key] = rows[-50:]
     _atomic_write(VECTORS_SNAPSHOT, {"schema_version": 1,
                                      "generated_at": datetime.now(timezone.utc).isoformat(),
                                      "data": store})

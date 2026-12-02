@@ -146,9 +146,12 @@ they can never diverge (the §18 structural win).*
 
 ## 🫀 Brainstem — autonomic life support: keep breathing while asleep
 *Involuntary. Runs whether or not a chat is awake.*
-- **Route:** `.github/workflows/paper-trade.yml` (hourly scan+resolve+commit),
-  `paper-status.yml`, `cloudflare/trade-bot-cron/` (reliable external trigger),
-  `data/heartbeat.json` (run telemetry).
+- **Route:** `.github/workflows/paper-trade-confluence.yml` (hourly scan+resolve+commit;
+  renamed from `paper-trade.yml` 2026-11-03), `paper-status-ping.yml`,
+  `cloudflare/trade-bot-cron/` (reliable external trigger — needs `wrangler deploy` to
+  pick up repo edits; dark since 11-03 per §96), `data/heartbeat.json` (run telemetry),
+  `scripts/commit_journal.sh` (commits journal + telemetry + the levels/vectors
+  snapshots the Telegram poller reads, §96). Guard: `tests/test_workflow_refs.py`.
 - **Subsections:** the cron heartbeat, the Telegram afferent/efferent nerves
   (`telegram_commands.py` + `notifications/`, owner-allow-listed, paper-only `/yes`),
   the D1 level-intelligence store (parked until provisioned, §67).

@@ -37,10 +37,15 @@ set -uo pipefail
 
 # The bot-owned paths this run stages. -A on commit so consumed inbox files
 # (create-only; renames/deletions) are staged too.
-DATA_PATHS=(data/journal.json data/alert_inbox data/heartbeat.json data/notify_state.json)
+DATA_PATHS=(data/journal.json data/alert_inbox data/heartbeat.json data/notify_state.json
+            data/levels_snapshot.json data/vectors_snapshot.json)
 # Regenerable telemetry — safe to auto-resolve to THIS run's version on conflict
-# (heartbeat is bounded pure observability; notify_state is a last-read snapshot).
-REGEN_PATHS=(data/heartbeat.json data/notify_state.json)
+# (heartbeat is bounded pure observability; notify_state is a last-read snapshot;
+# the levels/vectors snapshots are rebuilt from the engine every scan and are what
+# the separate telegram-poll runner reads for /levels /history /vectors — they were
+# written but never committed until 2026-12-02, so those commands always said "no data").
+REGEN_PATHS=(data/heartbeat.json data/notify_state.json
+             data/levels_snapshot.json data/vectors_snapshot.json)
 MAX_ATTEMPTS="${COMMIT_JOURNAL_ATTEMPTS:-5}"
 
 _is_regen() {

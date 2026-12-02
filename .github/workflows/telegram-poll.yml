@@ -30,7 +30,7 @@ on:
 
 permissions:
   contents: write     # persist /pause + /enable state files
-  actions: write      # let /scan fire paper-trade.yml workflow_dispatch
+  actions: write      # let /scan fire paper-trade-confluence.yml workflow_dispatch
 
 concurrency:
   group: telegram-poll
