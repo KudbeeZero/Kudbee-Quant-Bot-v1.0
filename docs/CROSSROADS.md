@@ -137,7 +137,8 @@
   PAT, this repo, Actions R/W) and re-run. Success = a `workflow_dispatch` paper-trade
   run within the hour. Telegram failure alerts are wired automatically.
 - **2026-12-02 23:14 UTC: secrets added by owner, Worker DEPLOYED** (version `ab9a3d3e`).
-  Awaiting first-tick proof (a `workflow_dispatch` paper-trade run at 00:00 UTC).
+  First tick 00:00 UTC: Worker fired but GitHub returned **401 Bad credentials** (stale
+  `GH_TOKEN`). Remaining owner step: create PAT → `WORKER_GH_TOKEN` secret → redeploy.
 - **Recommended:** do it now — it's the single biggest reliability gap and it biases
   the W1 forward sample. No code change needed; repo side is fixed + guarded.
 - **Status:** OPEN, owner-side.

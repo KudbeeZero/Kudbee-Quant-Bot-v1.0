@@ -2955,3 +2955,8 @@ Owner on a phone, can't run wrangler → made the remaining fixes tap-only. Brai
   needs Node ≥22.12 → workflow bumped to Node 22 (lesson: check a pinned CLI's engine
   requirement, not just its age). `WORKER_GH_TOKEN` not set — the Worker kept its old
   `GH_TOKEN`; first-tick verification decides whether that token still works.
+- **First tick (2026-12-03 00:00 UTC): Worker FIRED, all 3 dispatches 401 "Bad
+  credentials"** — the Worker's stored `GH_TOKEN` is dead. So the Worker had two
+  independent faults (undeployable toml + expired PAT); the new Telegram failure alert
+  surfaced the second within one tick. Fix = owner creates a fine-grained PAT →
+  `WORKER_GH_TOKEN` repo secret → re-run `worker-deploy.yml`.
