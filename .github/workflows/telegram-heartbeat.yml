@@ -21,8 +21,11 @@ jobs:
           N=$(jq '[.[] | select(.status=="hit" or .status=="miss")] | length' data/journal.json)
           S=$(jq '[.[] | select(.status=="hit" or .status=="miss") | (.outcome_r // 0)] | add' data/journal.json)
           O=$(jq '[.[] | select(.status=="open")] | length' data/journal.json)
-          MSG="Kudbee heartbeat $(date -u +'%Y-%m-%d %H:%M UTC') | resolved=${N} open=${O} sumR=${S}"
-          curl -sS -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
+          # Scan staleness (§96): the hourly scan silently ran ~3x/day for a month while
+          # every run stayed green. Surface the age of the last recorded scan run.
+          AGE=$(python3 -c "import json,datetime as d;h=json.load(open('data/heartbeat.json'))['history'];a=(d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(h[-1])).total_seconds()/3600;print(f'{a:.1f}h'+(' ⚠️ STALE (>2h)' if a>2 else ''))" 2>/dev/null || echo "unknown ⚠️")
+          MSG="Kudbee heartbeat $(date -u +'%Y-%m-%d %H:%M UTC') | resolved=${N} open=${O} sumR=${S} | last scan ${AGE} ago"
+          curl -sS --fail -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
             -d chat_id="$TELEGRAM_CHAT_ID" \
             -d text="$MSG" \
             -d disable_web_page_preview=true

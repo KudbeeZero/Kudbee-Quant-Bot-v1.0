@@ -2889,6 +2889,9 @@ scheduled all `success`. BUT green ≠ healthy:
      updated. `tests/test_workflow_refs.py` fails CI if any dispatched workflow name
      (Python, wrangler.toml, worker.js) doesn't exist — a rename can't silently orphan
      a dispatcher again.
+- **Also:** `telegram-heartbeat.yml` now appends `last scan Xh ago` (⚠️ STALE >2h, from
+  `data/heartbeat.json`) and `curl --fail`s, so a dark scheduler shows up on the owner's
+  phone instead of hiding behind green runs. (At write time it read 11.4h ⚠️.)
 - **Lesson (second occurrence of §95's lesson → convention):** "written" ≠ "reachable".
   A fallback that crosses runners must be committed AND have a test that the consumer
   sees it; a dispatcher must be pinned to an existing file. §95 shipped a fix that was
