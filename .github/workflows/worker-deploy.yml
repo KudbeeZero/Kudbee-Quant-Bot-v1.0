@@ -1,0 +1,91 @@
+name: Deploy Cloudflare cron Worker
+
+# Phone-friendly replacement for running `wrangler deploy` on a laptop (§97).
+# The Worker is the reliable hourly trigger for the paper scan; it went dark after the
+# 2026-11-03 workflow rename because nothing redeployed it. This workflow redeploys it
+# on any change under cloudflare/trade-bot-cron/ and on a manual "Run workflow" tap.
+#
+# One-time setup (all doable from the GitHub + Cloudflare mobile web UIs):
+#   repo Settings -> Secrets and variables -> Actions -> New repository secret:
+#     CLOUDFLARE_API_TOKEN   Cloudflare dashboard -> My Profile -> API Tokens -> Create
+#                            token -> template "Edit Cloudflare Workers".
+#     CLOUDFLARE_ACCOUNT_ID  Cloudflare dashboard -> Workers & Pages -> right sidebar.
+#     WORKER_GH_TOKEN        (optional if the Worker's GH_TOKEN still works) GitHub ->
+#                            Settings -> Developer settings -> Fine-grained token ->
+#                            only this repo -> Actions: Read and write.
+# Then Actions -> "Deploy Cloudflare cron Worker" -> Run workflow.
+#
+# Also pushes the repo's existing TELEGRAM_* secrets into the Worker so a failed
+# dispatch pings Telegram instead of going silent. Without the Cloudflare secrets the
+# job is a clean, explained no-op (never a red X on unrelated pushes).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/trade-bot-cron/**"
+      - ".github/workflows/worker-deploy.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare/trade-bot-cron
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WORKER_GH_TOKEN: ${{ secrets.WORKER_GH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      WRANGLER: npx -y wrangler@4.165.0
+    steps:
+      - name: Check Cloudflare credentials
+        id: gate
+        working-directory: .
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set — skipping Worker deploy (see header for setup)."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.configured == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.configured == 'true'
+        with:
+          node-version: "20"
+
+      - name: Deploy Worker
+        if: steps.gate.outputs.configured == 'true'
+        run: $WRANGLER deploy
+
+      - name: Sync Worker secrets
+        # printf (no trailing newline, no BOM) — see README's PowerShell 401 gotcha.
+        if: steps.gate.outputs.configured == 'true'
+        run: |
+          put() { printf '%s' "$2" | $WRANGLER secret put "$1" >/dev/null && echo "set $1"; }
+          if [ -n "$WORKER_GH_TOKEN" ]; then put GH_TOKEN "$WORKER_GH_TOKEN";
+          else echo "::notice::WORKER_GH_TOKEN not set — keeping the Worker's existing GH_TOKEN."; fi
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            put TELEGRAM_BOT_TOKEN "$TELEGRAM_BOT_TOKEN"
+            put TELEGRAM_CHAT_ID "$TELEGRAM_CHAT_ID"
+          fi
+
+      - name: What to check next
+        if: steps.gate.outputs.configured == 'true'
+        run: |
+          echo "Deployed. Within the next hour, Actions -> 'Forward paper trades' should show a"
+          echo "run with event 'workflow_dispatch'. If instead Telegram gets a 'dispatch FAILED"
+          echo "401' alert, the Worker's GH_TOKEN is stale: set WORKER_GH_TOKEN and re-run this."

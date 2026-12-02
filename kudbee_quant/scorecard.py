@@ -61,8 +61,30 @@ def _net(p) -> float | None:
     return None if nr is None else float(nr)
 
 
+BOOT_ITERS = 5000
+
+
+def _bootstrap(rs: list[float], iters: int = BOOT_ITERS, seed: int = 7) -> dict:
+    """Bootstrap the mean: 95% CI + two one-sided p-values. INFORMATIONAL ONLY — it
+    does not change the KEEP/REVERT/WAIT verdict rule (that is an owner call, §97).
+    ``sig`` is '+' / '−' only when the 95% CI excludes zero, else 'n.s.'.
+    Deterministic (fixed seed) so the same journal always prints the same numbers."""
+    import numpy as np
+    a = np.asarray(rs, dtype=float)
+    if len(a) < 2:
+        return {"ci95_lo": None, "ci95_hi": None, "p_le0": None, "p_ge0": None, "sig": "n.s."}
+    rng = np.random.default_rng(seed)
+    means = a[rng.integers(0, len(a), size=(iters, len(a)))].mean(axis=1)
+    lo, hi = (float(x) for x in np.percentile(means, [2.5, 97.5]))
+    sig = "+" if lo > 0 else ("−" if hi < 0 else "n.s.")
+    return {"ci95_lo": round(lo, 4), "ci95_hi": round(hi, 4),
+            "p_le0": round(float((means <= 0).mean()), 4),
+            "p_ge0": round(float((means >= 0).mean()), 4), "sig": sig}
+
+
 def _stats(rs: list[float]) -> dict | None:
-    """Net-of-fee stats for a list of R outcomes (None if empty)."""
+    """Net-of-fee stats for a list of R outcomes (None if empty), incl. a bootstrap
+    95% CI on the expectancy (informational, see ``_bootstrap``)."""
     n = len(rs)
     if n == 0:
         return None
@@ -82,6 +104,7 @@ def _stats(rs: list[float]) -> dict | None:
         "avg_loss_r": round(sum(losses) / len(losses), 3) if losses else None,
         "profit_factor": round(sum(wins) / abs(sum(losses)), 3) if losses else None,
         "max_drawdown_r": round(maxdd, 3),
+        **_bootstrap(rs),
     }
 
 
@@ -206,7 +229,7 @@ def format_scorecard(card: dict) -> str:
         tail = f"  (<{card['wait_min_n']} trades)" if st["verdict"] == "WAIT" else ""
         lines.append(f"{em} {b}: {st['expectancy_r']:+.3f}R/t  •  "
                      f"{st['n']} trades  •  {st['win_rate']:.0%} win  •  "
-                     f"{st['total_r']:+.1f}R{tail}")
+                     f"{st['total_r']:+.1f}R{tail}{_ci_txt(st)}")
     ov = card.get("overall") or {}
     if ov:
         lines.append(f"— Overall: {ov['expectancy_r']:+.3f}R/t over {ov['n']} "
@@ -215,6 +238,13 @@ def format_scorecard(card: dict) -> str:
     if rev:
         lines.append("🛑 REVERT candidates: " + ", ".join(rev))
     return "\n".join(lines)
+
+
+def _ci_txt(st: dict) -> str:
+    """'  •  95%CI [a, b] sig' suffix (empty when the CI is unavailable)."""
+    if st.get("ci95_lo") is None:
+        return ""
+    return f"  •  95%CI [{st['ci95_lo']:+.3f}, {st['ci95_hi']:+.3f}] {st['sig']}"
 
 
 def notify_scorecard(journal: TradeJournal | None = None, *, mode: str | None = "paper",

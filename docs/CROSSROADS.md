@@ -127,11 +127,15 @@
   **zero** Worker `workflow_dispatch` runs since the 2026-11-03 workflow rename (the repo
   `wrangler.toml` was updated, the live Worker never redeployed — or its `GH_TOKEN`
   expired). Every run is green, so nothing alerted.
-- **Action (one command, any machine with wrangler):**
-  `cd cloudflare/trade-bot-cron && npx wrangler deploy` — then within the hour, Actions →
-  paper-trade should show an event **workflow_dispatch** run. If it 401s, `npx wrangler
-  secret put GH_TOKEN` (fine-grained PAT, Actions: R/W) and redeploy. Optional: set the
-  Worker's `TELEGRAM_*` secrets so the next failure pings instead of going dark.
+- **Likely root cause (§97):** an active D1 binding with a placeholder id made every
+  `wrangler deploy` fail. Fixed (binding commented out; CI-guarded).
+- **Action — now PHONE-DOABLE (§97):** add two repo secrets (GitHub → Settings → Secrets
+  → Actions): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → template
+  "Edit Cloudflare Workers") and `CLOUDFLARE_ACCOUNT_ID` (Workers & Pages sidebar). Then
+  Actions → "Deploy Cloudflare cron Worker" → Run workflow (or ask the agent to trigger
+  it). If Telegram then reports a dispatch 401, also add `WORKER_GH_TOKEN` (fine-grained
+  PAT, this repo, Actions R/W) and re-run. Success = a `workflow_dispatch` paper-trade
+  run within the hour. Telegram failure alerts are wired automatically.
 - **Recommended:** do it now — it's the single biggest reliability gap and it biases
   the W1 forward sample. No code change needed; repo side is fixed + guarded.
 - **Status:** OPEN, owner-side.
@@ -201,11 +205,15 @@
   book (the §75/§76/§77 config — the first time the live bot has run the exact validated
   configuration) as its own era; do NOT pool across the 06-16→07-01 rotation era. Then
   the fork opens: keep / adjust.
-- **2026-12-02: TRIGGER FIRED long ago** (n≈688 `_tf`, n≈363 `_cts`). Descriptive read
-  (§96, gross→approx net): `_tf` ≈ −0.07R net, `_cts` ≈ −0.025R net; the 50pct bucket is
-  the only positive one in both books. Not significance-gated and scheduler-biased (X6).
-  Recommended next: fix X6 first, then run the harness-gated era-3 score before any
-  keep/adjust call — no strategy change without that.
+- **2026-12-02: TRIGGER FIRED long ago.** `scorecard --since 2026-07-01 --mode all`
+  (§97, exact per-trade fees, bootstrap CI): core n=694 −0.050R/t CI [−0.164,+0.065];
+  trend(_cts) n=367 +0.005R/t CI [−0.164,+0.173]. **Both n.s. — no edge after fees is
+  demonstrated in either book.** Sample is scheduler-biased (X6).
+- **Options:** (a) fix X6, keep running unchanged, re-read at ~+300 trades of
+  clean-hourly data; (b) pre-register a 50pct-bucket-only test (the only positive
+  bucket gross in both books — a post-hoc slice, so it must be pre-registered and run
+  through the harness, not just switched on); (c) pause paper books.
+  **Recommended: (a) now, (b) queued** — no strategy change without a gated test.
 
 
 ---
@@ -215,6 +223,9 @@
   snapshots now committed (Telegram `/levels /history /vectors` finally get data),
   `/vectors` shows only genuinely unrecovered climaxes, `/scan` targets the renamed
   workflow, and a CI guard pins every dispatched workflow name. Opened X6 (Worker dark).
+- **§97 SHIPPED** (2026-12-02, direct-to-main): Worker deploy-from-Actions workflow (X6
+  now phone-doable), D1 placeholder binding removed (likely deploy blocker), Worker also
+  drives telegram-poll hourly, scorecard bootstrap CI → era-3 read: both books n.s.
 - **N2 Pine indicator suite phases (b)/(c) SHIPPED** (2026-07-06, direct-to-main, §90) —
   split into `kudbee_session_killzones.pine` / `kudbee_mlevels_pivots.pine` /
   `kudbee_confluence_meter.pine` (new) + verified `pvsra_vector_candles.pine`

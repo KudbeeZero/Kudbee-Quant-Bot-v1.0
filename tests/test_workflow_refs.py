@@ -28,3 +28,13 @@ def test_worker_dispatch_targets_exist():
     js = (ROOT / "cloudflare" / "trade-bot-cron" / "src" / "worker.js").read_text()
     fallback = re.search(r'env\.WORKFLOW_FILE \|\| "([^"]+)"', js)
     assert fallback and (WF / fallback.group(1)).is_file()
+
+
+def test_worker_toml_has_no_active_placeholder_d1_binding():
+    """A D1 binding with the placeholder id makes `wrangler deploy` fail (§97) —
+    that blocked every Worker redeploy. Only allow it commented out."""
+    toml = (ROOT / "cloudflare" / "trade-bot-cron" / "wrangler.toml").read_text()
+    for line in toml.splitlines():
+        if line.lstrip().startswith("#"):
+            continue
+        assert "REPLACE_WITH_DATABASE_ID" not in line

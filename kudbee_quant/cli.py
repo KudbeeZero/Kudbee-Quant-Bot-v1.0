@@ -987,10 +987,16 @@ def _scorecard(args) -> None:
     if not card["books"]:
         print("  (no resolved trades in this window)")
         return
-    print(f"  {'book':14} {'n':>4} {'expR/t':>8} {'win%':>5} {'totalR':>8} {'maxDD':>7}  verdict")
+    print(f"  {'book':14} {'n':>4} {'expR/t':>8} {'win%':>5} {'totalR':>8} {'maxDD':>7}  "
+          f"{'verdict':7} {'95% CI (bootstrap)':>20} sig")
     for b, st in sorted(card["books"].items(), key=lambda kv: kv[1]["expectancy_r"], reverse=True):
+        ci = (f"[{st['ci95_lo']:+.3f}, {st['ci95_hi']:+.3f}]"
+              if st.get("ci95_lo") is not None else "—")
         print(f"  {b:14} {st['n']:>4} {st['expectancy_r']:>+8.3f} {st['win_rate']:>5.0%} "
-              f"{st['total_r']:>+8.1f} {st['max_drawdown_r']:>7.1f}  {st['verdict']}")
+              f"{st['total_r']:>+8.1f} {st['max_drawdown_r']:>7.1f}  {st['verdict']:7} "
+              f"{ci:>20} {st.get('sig', '')}")
+    print("  (verdict = sign of net expectancy at n>=30; the CI is informational — "
+          "'n.s.' means the 95% CI still spans zero)")
     ov = card["overall"]
     if ov:
         print(f"  {'OVERALL':14} {ov['n']:>4} {ov['expectancy_r']:>+8.3f} {ov['win_rate']:>5.0%} "

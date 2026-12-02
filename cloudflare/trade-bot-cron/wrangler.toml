@@ -17,8 +17,10 @@ GH_REPO = "Kudbee-Quant-Bot-v1.0"
 # Comma-separated list dispatched every tick. paper-trade-confluence.yml is the validated
 # scan; paper-status-ping.yml is the read-only open-position reminder (silent when flat) — listing
 # it here gives that reminder the same reliable Cloudflare backstop, not just GitHub's
-# best-effort */5 cron. (Back-compat: the Worker also accepts the old WORKFLOW_FILE.)
-WORKFLOW_FILES = "paper-trade-confluence.yml,paper-status-ping.yml"
+# best-effort cron. telegram-poll.yml (added 2026-12-02) makes slash commands answer
+# within the hour instead of the ~2x/day the 4-hourly GitHub cron actually delivers.
+# (Back-compat: the Worker also accepts the old WORKFLOW_FILE.)
+WORKFLOW_FILES = "paper-trade-confluence.yml,paper-status-ping.yml,telegram-poll.yml"
 GH_REF = "main"
 
 # Optional: set TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID as Worker SECRETS (not vars) to get
@@ -26,13 +28,17 @@ GH_REF = "main"
 #   wrangler secret put TELEGRAM_BOT_TOKEN
 #   wrangler secret put TELEGRAM_CHAT_ID
 
+# D1 binding DISABLED (2026-12-02, §97): this Worker never reads env.DB, and a binding
+# with the placeholder id below makes `wrangler deploy` fail — which blocked every
+# redeploy (the Worker went dark after the 2026-11-03 workflow rename). Re-enable only
+# after `wrangler d1 create kudbee-tr-levels` gives a real id AND something uses env.DB.
 # TR Level Intelligence database (see cloudflare/trade-bot-cron/migrations/).
 # The Render app reads/writes this over the D1 REST API (CF_API_TOKEN +
 # CF_ACCOUNT_ID + D1_DATABASE_ID); this binding lets the Worker reach it
 # natively via env.DB if it ever needs to. Create the DB once with:
 #   wrangler d1 create kudbee-tr-levels
 # then paste the printed database_id below AND into Render's D1_DATABASE_ID.
-[[d1_databases]]
-binding = "DB"
-database_name = "kudbee-tr-levels"
-database_id = "REPLACE_WITH_DATABASE_ID"   # from `wrangler d1 create`
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "kudbee-tr-levels"
+# database_id = "REPLACE_WITH_DATABASE_ID"   # from `wrangler d1 create`

@@ -2898,8 +2898,10 @@ scheduled all `success`. BUT green ≠ healthy:
   never exercised end-to-end — verify features from the consumer side.
 
 **W1 trigger has long since fired (era-3, 1h, created ≥ 07-01, gross R, approximate):**
-`_tf` book (all conf buckets) n≈688, ≈+0.04R/trade gross → **≈ −0.07R net** of the
-~0.111R/trade fee; `_cts` book n≈363, ≈+0.086R gross → **≈ −0.025R net**. 50pct bucket
+`_tf` book (all conf buckets) n≈688, ≈+0.04R/trade gross → ≈ −0.07R net of the
+~0.111R/trade fee; `_cts` book n≈363, ≈+0.086R gross → ≈ −0.025R net. **SUPERSEDED by
+§97's exact per-trade-fee numbers (core −0.050R, _cts +0.005R, both n.s.) — the flat
+0.111R fee approximation here overstated costs.** 50pct bucket
 alone: `_tf` +0.114R (n=436), `_cts` +0.255R (n=216); 60/70pct buckets negative. These
 are DESCRIPTIVE (not significance-gated, scheduler-biased sample per above) — the W1
 fork is the owner's; nothing changed.
@@ -2916,3 +2918,34 @@ into the scan step's `env:` (plus `wrangler d1 create` + migration + the toml id
 Recommendation: **stay on committed local JSON** (now actually works); provision D1
 only when a query need appears that git JSON can't serve (multi-month level history,
 cross-symbol SQL).
+
+## §97 · Phone-doable Worker redeploy + bootstrap CI on the scorecard + the honest era-3 read (2026-12-02)
+
+Owner on a phone, can't run wrangler → made the remaining fixes tap-only. Brain region:
+🫀 Brainstem (trigger) / 🧭 Anterior cingulate (measurement honesty).
+
+- **Root cause of the dark Worker, very likely:** `wrangler.toml` carried an ACTIVE D1
+  binding with `database_id = "REPLACE_WITH_DATABASE_ID"`; `wrangler deploy` validates
+  D1 bindings against the account, so any redeploy after that block landed would fail.
+  The Worker never reads `env.DB` → binding commented out (dry-run with wrangler 4.165.0
+  passes). CI guard: `test_worker_toml_has_no_active_placeholder_d1_binding`.
+- **`.github/workflows/worker-deploy.yml`:** deploys the Worker from Actions (manual tap
+  or any push under `cloudflare/trade-bot-cron/`), pinned `wrangler@4.165.0`. Needs repo
+  secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (clean notice-only no-op
+  without them); optional `WORKER_GH_TOKEN` re-sets the Worker's `GH_TOKEN`; always
+  pushes the existing `TELEGRAM_*` secrets so a failed dispatch now pings Telegram.
+- **Worker now also dispatches `telegram-poll.yml` hourly** (`WORKFLOW_FILES`) — slash
+  commands answer within the hour instead of the ~2×/day the 4-hourly GitHub cron gives.
+- **`scorecard` gained a bootstrap 95% CI + `sig` (+/−/n.s.)** per book (5000 resamples,
+  fixed seed), in the CLI table and the Telegram digest. **Informational only — the
+  KEEP/REVERT/WAIT rule (sign of net mean at n≥30) is unchanged**; tightening it to
+  "CI excludes zero" would alter the measurement thesis → owner call.
+- **Era-3 (W1) honest read — `scorecard --since 2026-07-01 --mode all`, net of
+  per-trade fees:** core n=694, **−0.050R/t**, 95% CI [−0.164, +0.065], maxDD −135.7R;
+  trend(_cts) n=367, **+0.005R/t**, CI [−0.164, +0.173], maxDD −77.7R; overall n=1061,
+  −0.031R/t. **Neither book is distinguishable from zero after fees.** The naive verdict
+  prints core=REVERT / _cts=KEEP, but both are n.s. Caveat: sample is scheduler-biased
+  (§96, ~3 scans/day since 11-03). No strategy change made — owner fork (CROSSROADS W1).
+- Not done (honest): dropping `fly-deploy.yml`'s no-op hourly cron (unproven benefit,
+  touches the owner-deferred Fly path); SQLite journal export (low value for a phone
+  owner — revisit if ad-hoc SQL is ever wanted).
