@@ -2949,3 +2949,9 @@ Owner on a phone, can't run wrangler → made the remaining fixes tap-only. Brai
 - Not done (honest): dropping `fly-deploy.yml`'s no-op hourly cron (unproven benefit,
   touches the owner-deferred Fly path); SQLite journal export (low value for a phone
   owner — revisit if ad-hoc SQL is ever wanted).
+- **DEPLOYED 2026-12-02 ~23:14 UTC** via `worker-deploy.yml` after the owner added
+  `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (Worker version `ab9a3d3e`, cron
+  `0 * * * *`; Worker `TELEGRAM_*` secrets synced). First run failed: wrangler 4.165
+  needs Node ≥22.12 → workflow bumped to Node 22 (lesson: check a pinned CLI's engine
+  requirement, not just its age). `WORKER_GH_TOKEN` not set — the Worker kept its old
+  `GH_TOKEN`; first-tick verification decides whether that token still works.
