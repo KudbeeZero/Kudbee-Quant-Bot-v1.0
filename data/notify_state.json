@@ -1,20 +1,40 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 1,
-    "unrealized_r": -0.0145,
+    "losers": 0,
+    "n": 3,
+    "unrealized_r": 0.0,
     "winners": 0
   },
   "trades": {
-    "69474b57": {
+    "075bad9c": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "SOLUSDT",
+      "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.014470548178419581
+      "ur": null
+    },
+    "1d3bf870": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "ADAUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    },
+    "e44dbb8d": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "ADAUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     }
   }
 }
