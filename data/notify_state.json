@@ -2,19 +2,19 @@
   "agg": {
     "losers": 0,
     "n": 1,
-    "unrealized_r": 0.0,
-    "winners": 0
+    "unrealized_r": 0.3487,
+    "winners": 1
   },
   "trades": {
     "98892bed": {
       "dl_soon": false,
-      "health": "pending",
+      "health": "near stop",
       "status": "pending",
-      "stop_touched": false,
+      "stop_touched": true,
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.34872128305158145
     }
   }
 }
