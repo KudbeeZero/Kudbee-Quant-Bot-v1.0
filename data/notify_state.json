@@ -1,50 +1,9 @@
 {
   "agg": {
-    "losers": 4,
-    "n": 4,
-    "unrealized_r": -1.5444,
+    "losers": 0,
+    "n": 0,
+    "unrealized_r": 0.0,
     "winners": 0
   },
-  "trades": {
-    "57d15727": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "SOLUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.6449275362318793
-    },
-    "90ba7501": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "DOTUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.12729658792650894
-    },
-    "b5bf51aa": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "SOLUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.6449275362318793
-    },
-    "fe5925d1": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "DOTUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.12729658792650894
-    }
-  }
+  "trades": {}
 }
