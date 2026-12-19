@@ -139,6 +139,9 @@
 - **2026-12-02 23:14 UTC: secrets added by owner, Worker DEPLOYED** (version `ab9a3d3e`).
   First tick 00:00 UTC: Worker fired but GitHub returned **401 Bad credentials** (stale
   `GH_TOKEN`). Remaining owner step: create PAT → `WORKER_GH_TOKEN` secret → redeploy.
+- **2026-12-19 11:13 UTC: redeployed again** (version `f68ca9e1`) — log says
+  `WORKER_GH_TOKEN not set`, so the dead token is still in place; still zero Worker
+  dispatches in 16 days (paper loop ran ~3×/day on GitHub cron). Blocker unchanged.
 - **Recommended:** do it now — it's the single biggest reliability gap and it biases
   the W1 forward sample. No code change needed; repo side is fixed + guarded.
 - **Status:** OPEN, owner-side.

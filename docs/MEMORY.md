@@ -2960,3 +2960,6 @@ Owner on a phone, can't run wrangler → made the remaining fixes tap-only. Brai
   independent faults (undeployable toml + expired PAT); the new Telegram failure alert
   surfaced the second within one tick. Fix = owner creates a fine-grained PAT →
   `WORKER_GH_TOKEN` repo secret → re-run `worker-deploy.yml`.
+- **2026-12-19:** re-ran `worker-deploy.yml` (version `f68ca9e1`); log: `WORKER_GH_TOKEN
+  not set`. 16 days, zero Worker dispatches. Verify the secret exists via the deploy
+  log line `set GH_TOKEN` — the agent proxy blocks listing repo secrets.
