@@ -6,12 +6,12 @@
     "winners": 0
   },
   "trades": {
-    "c65c908d": {
+    "151da693": {
       "dl_soon": false,
       "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "DOTUSDT",
+      "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
