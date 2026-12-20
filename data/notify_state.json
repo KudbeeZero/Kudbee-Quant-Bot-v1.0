@@ -1,20 +1,9 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 1,
-    "unrealized_r": -0.0047,
+    "losers": 0,
+    "n": 0,
+    "unrealized_r": 0.0,
     "winners": 0
   },
-  "trades": {
-    "151da693": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "AVAXUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.00473010573177999
-    }
-  }
+  "trades": {}
 }
