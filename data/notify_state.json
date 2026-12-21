@@ -2,7 +2,7 @@
   "agg": {
     "losers": 0,
     "n": 1,
-    "unrealized_r": 0.5366,
+    "unrealized_r": 0.9919,
     "winners": 1
   },
   "trades": {
@@ -14,7 +14,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.5365853658536536
+      "ur": 0.9918699186991825
     }
   }
 }
