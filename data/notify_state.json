@@ -1,8 +1,8 @@
 {
   "agg": {
-    "losers": 2,
+    "losers": 3,
     "n": 4,
-    "unrealized_r": -0.418,
+    "unrealized_r": -1.0769,
     "winners": 1
   },
   "trades": {
@@ -14,7 +14,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.14616886285992892
+      "ur": -0.2569546120058598
     },
     "3586ae27": {
       "dl_soon": false,
@@ -24,7 +24,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.4906103286384961
+      "ur": -0.5563380281690125
     },
     "43a83718": {
       "dl_soon": false,
@@ -34,17 +34,17 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.07352941176470384
+      "ur": 0.02941176470588249
     },
     "990cc5e8": {
       "dl_soon": false,
-      "health": "pending",
+      "health": "healthy",
       "status": "pending",
       "stop_touched": false,
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": -0.29298831385643265
     }
   }
 }
