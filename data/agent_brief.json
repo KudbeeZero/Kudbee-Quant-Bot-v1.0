@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T17:03:00+00:00",
+ "generated_utc": "2026-12-25T18:02:57+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -14,24 +14,24 @@
  ],
  "results": {
   "last_24h": {
-   "closed": 6,
-   "unique_signals": 5,
-   "wins": 1,
-   "win_rate": 0.167,
-   "total_r_after_fees": -2.42,
-   "avg_r_after_fees": -0.403,
-   "total_r_before_fees": -2.0,
-   "avg_r_before_fees": -0.333
+   "closed": 5,
+   "unique_signals": 4,
+   "wins": 0,
+   "win_rate": 0.0,
+   "total_r_after_fees": -5.35,
+   "avg_r_after_fees": -1.071,
+   "total_r_before_fees": -5.0,
+   "avg_r_before_fees": -1.0
   },
   "last_7d": {
-   "closed": 37,
-   "unique_signals": 28,
+   "closed": 33,
+   "unique_signals": 24,
    "wins": 12,
-   "win_rate": 0.324,
-   "total_r_after_fees": -1.98,
-   "avg_r_after_fees": -0.053,
-   "total_r_before_fees": 0.4,
-   "avg_r_before_fees": 0.011
+   "win_rate": 0.364,
+   "total_r_after_fees": 2.24,
+   "avg_r_after_fees": 0.068,
+   "total_r_before_fees": 4.4,
+   "avg_r_before_fees": 0.133
   },
   "last_30d": {
    "closed": 159,
@@ -343,7 +343,8 @@
    "stop": 0.13225000000000003,
    "target": 0.12453571428571428,
    "result_r_before_fees": null,
-   "result_r_after_fees": null
+   "result_r_after_fees": null,
+   "zone_ahead": null
   }
  ],
  "last_20_closed": [
@@ -361,7 +362,8 @@
    "stop": 1569.5974999999999,
    "target": 1651.103214285714,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.07
+   "result_r_after_fees": -1.07,
+   "zone_ahead": null
   },
   {
    "id": "215595e9",
@@ -377,7 +379,8 @@
    "stop": 0.8078500000000001,
    "target": 0.8515642857142857,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.067
+   "result_r_after_fees": -1.067,
+   "zone_ahead": null
   },
   {
    "id": "1472cfb5",
@@ -393,7 +396,8 @@
    "stop": 1569.5974999999999,
    "target": 1651.103214285714,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.07
+   "result_r_after_fees": -1.07,
+   "zone_ahead": null
   },
   {
    "id": "0bce0105",
@@ -409,7 +413,8 @@
    "stop": 7.918875,
    "target": 8.296446428571429,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.076
+   "result_r_after_fees": -1.076,
+   "zone_ahead": null
   },
   {
    "id": "8cc7ad11",
@@ -425,7 +430,8 @@
    "stop": 49611.719999999994,
    "target": 52228.64571428571,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.069
+   "result_r_after_fees": -1.069,
+   "zone_ahead": null
   },
   {
    "id": "172ca9ee",
@@ -441,7 +447,8 @@
    "stop": 1509.4524999999999,
    "target": 1597.2839285714283,
    "result_r_before_fees": 3.0,
-   "result_r_after_fees": 2.937
+   "result_r_after_fees": 2.937,
+   "zone_ahead": null
   },
   {
    "id": "43a83718",
@@ -457,7 +464,8 @@
    "stop": 0.1325,
    "target": 0.10918571428571427,
    "result_r_before_fees": -0.64,
-   "result_r_after_fees": -0.659
+   "result_r_after_fees": -0.659,
+   "zone_ahead": null
   },
   {
    "id": "990cc5e8",
@@ -473,7 +481,8 @@
    "stop": 5.829749999999999,
    "target": 5.316321428571428,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.04
+   "result_r_after_fees": -1.04,
+   "zone_ahead": null
   },
   {
    "id": "3586ae27",
@@ -489,7 +498,8 @@
    "stop": 0.5567500000000001,
    "target": 0.49589285714285725,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.032
+   "result_r_after_fees": -1.032,
+   "zone_ahead": null
   },
   {
    "id": "31857a52",
@@ -505,7 +515,8 @@
    "stop": 5.84775,
    "target": 5.262321428571428,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.035
+   "result_r_after_fees": -1.035,
+   "zone_ahead": null
   },
   {
    "id": "35899a95",
@@ -521,7 +532,8 @@
    "stop": 0.04984125,
    "target": 0.05467125,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.038
+   "result_r_after_fees": -1.038,
+   "zone_ahead": null
   },
   {
    "id": "cb03316b",
@@ -537,7 +549,8 @@
    "stop": 1499.18625,
    "target": 1391.0619642857146,
    "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.049
+   "result_r_after_fees": -1.049,
+   "zone_ahead": null
   },
   {
    "id": "4b465c1a",
@@ -553,7 +566,8 @@
    "stop": 5.809,
    "target": 5.579285714285714,
    "result_r_before_fees": 3.0,
-   "result_r_after_fees": 2.91
+   "result_r_after_fees": 2.91,
+   "zone_ahead": null
   },
   {
    "id": "70563d6a",
@@ -569,7 +583,8 @@
    "stop": 0.560875,
    "target": 0.5270178571428572,
    "result_r_before_fees": 3.0,
-   "result_r_after_fees": 2.941
+   "result_r_after_fees": 2.941,
+   "zone_ahead": null
   },
   {
    "id": "3777ca79",
@@ -585,7 +600,8 @@
    "stop": 7.826999999999999,
    "target": 7.415571428571429,
    "result_r_before_fees": 1.606,
-   "result_r_after_fees": 1.538
+   "result_r_after_fees": 1.538,
+   "zone_ahead": null
   },
   {
    "id": "052a1f1f",
@@ -601,7 +617,8 @@
    "stop": 5.843875,
    "target": 5.566589285714285,
    "result_r_before_fees": 3.0,
-   "result_r_after_fees": 2.925
+   "result_r_after_fees": 2.925,
+   "zone_ahead": null
   },
   {
    "id": "6c600674",
@@ -617,7 +634,8 @@
    "stop": 0.0484925,
    "target": 0.04615249999999999,
    "result_r_before_fees": 0.115,
-   "result_r_after_fees": 0.042
+   "result_r_after_fees": 0.042,
+   "zone_ahead": null
   },
   {
    "id": "3d00f74e",
@@ -633,7 +651,8 @@
    "stop": 0.12827500000000003,
    "target": 0.12184642857142862,
    "result_r_before_fees": 3.0,
-   "result_r_after_fees": 2.929
+   "result_r_after_fees": 2.929,
+   "zone_ahead": null
   },
   {
    "id": "b95639cf",
@@ -649,7 +668,8 @@
    "stop": 0.560875,
    "target": 0.5270178571428572,
    "result_r_before_fees": 3.0,
-   "result_r_after_fees": 2.941
+   "result_r_after_fees": 2.941,
+   "zone_ahead": null
   },
   {
    "id": "98978d69",
@@ -665,13 +685,14 @@
    "stop": 7.826999999999999,
    "target": 7.415571428571429,
    "result_r_before_fees": 1.606,
-   "result_r_after_fees": 1.538
+   "result_r_after_fees": 1.538,
+   "zone_ahead": null
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-25T17:03:00.159109+00:00",
+  "last_scan_utc": "2026-12-25T18:02:56.802827+00:00",
   "hours_scanned_last_24": 12,
-  "hours_scanned_last_72": 20
+  "hours_scanned_last_72": 21
  },
  "more": {
   "every trade": "data/trades.csv",
