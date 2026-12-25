@@ -28,6 +28,7 @@ KNOWN_FLAGS = {
     "weekly_digest": "TELEGRAM_WEEKLY_DIGEST_ENABLED",
     "daily_recap": "TELEGRAM_DAILY_RECAP_ENABLED",
     "weekly_recap": "TELEGRAM_WEEKLY_RECAP_ENABLED",
+    "hourly_detail": "TELEGRAM_HOURLY_DETAIL_ENABLED",
 }
 
 _TRUE = {"1", "true", "yes", "on"}

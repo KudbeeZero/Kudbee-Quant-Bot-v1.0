@@ -82,6 +82,37 @@ def trade_detail(p, unrealized_r: float | None = None, vectors: list[str] | None
     return "\n".join(lines)
 
 
+HOURLY_NOTES = [
+    f"We act only when the 10 factors net {MIN_PCT:.0%} or more one way.",
+    "Never against the 800 EMA: don't fight the big trend.",
+    f"Limit entry on a {RETRACE_ATR} ATR pullback, so we don't chase the candle.",
+    f"Stop {STOP_ATR} ATR, target {TARGET_R:.0f}R. Most trades lose; the winners must pay for them.",
+    "Judge results after fees. Before fees looks better than it is.",
+    "A vector zone ahead is being tracked, not acted on: the test did not confirm it.",
+    TINO_QUOTE,
+]
+_MAX_LISTED = 15
+
+
+def hourly_detail(trades, unrealized: dict, hour: int) -> str:
+    """Every open/pending trade with its reasons, plus one rotating strategy note."""
+    live = sorted((p for p in trades if p.status in ("open", "pending") and p.kind == "bracket"),
+                  key=lambda p: p.status != "open")
+    lines = [f"⬡ Trade detail — {len(live)} open/pending"]
+    for p in live[:_MAX_LISTED]:
+        r = unrealized.get(p.id)
+        state = f"{r:+.2f}R" if p.status == "open" and r is not None else p.status
+        lines += ["", f"{p.symbol} {'LONG' if p.direction > 0 else 'SHORT'} · {state} · {p.setup} [{p.id}]",
+                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {p.target:.6g}",
+                  *factor_lines(p.factors, p.direction)]
+        if (z := zone_line(p.zone_ahead)):
+            lines.append(z)
+    if len(live) > _MAX_LISTED:
+        lines += ["", f"+{len(live) - _MAX_LISTED} more — send /trades"]
+    lines += ["", "💡 " + HOURLY_NOTES[hour % len(HOURLY_NOTES)]]
+    return "\n".join(lines)
+
+
 def strategy_text() -> str:
     return "\n".join([
         "⬡ KUDBEE QUANT — What we do and why (paper only)",
