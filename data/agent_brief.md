@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-25T10:20:09+00:00. All times UTC.
+Written by the bot at 2026-12-25T11:02:59+00:00. All times UTC.
 
 ## How to read this
 
@@ -19,9 +19,9 @@ Written by the bot at 2026-12-25T10:20:09+00:00. All times UTC.
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 2 | 1 (50%) | +2.3R | +1.139R | +2.4R |
+| Last 24 hours | 1 | 1 (100%) | +2.9R | +2.937R | +3.0R |
 | Last 7 days | 32 | 12 (38%) | +3.4R | +0.106R | +5.4R |
-| Last 30 days | 155 | 39 (25%) | -30.5R | -0.197R | -21.8R |
+| Last 30 days | 154 | 38 (25%) | -31.9R | -0.207R | -23.2R |
 | Current rules (since 2026-07-01) | 1167 | 378 (32%) | -36.2R | -0.031R | +64.8R |
 | All time | 1840 | 544 (30%) | -266.8R | -0.145R | -74.7R |
 | Side test: let winners run | 0 | - | - | - | - |
@@ -75,12 +75,13 @@ Written by the bot at 2026-12-25T10:20:09+00:00. All times UTC.
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 117 | 36 (31%) | -0.6R | -0.005R | +5.2R |
 
-## Active trades (4)
+## Active trades (5)
 
 - `1472cfb5` ETHUSDT long (core), entry 1589.97, stop 1569.6, target 1651.1, limit order not filled yet
 - `215595e9` XRPUSDT long (core), entry 0.818779, stop 0.80785, target 0.851564, limit order not filled yet
 - `24082a01` ETHUSDT long (trend(_cts)), entry 1589.97, stop 1569.6, target 1651.1, limit order not filled yet
 - `8cc7ad11` BTCUSDT long (core), entry 50266, stop 49611.7, target 52228.6, limit order not filled yet
+- `0bce0105` LINKUSDT long (core), entry 8.01327, stop 7.91887, target 8.29645, limit order not filled yet
 
 ## Last 20 closed
 
@@ -107,7 +108,7 @@ Written by the bot at 2026-12-25T10:20:09+00:00. All times UTC.
 
 ## Scans
 
-Last scan: 2026-12-25T10:20:08.712161+00:00. The bot scanned in 6 of the last 24 hours and 14 of the last 72. The goal is every hour.
+Last scan: 2026-12-25T11:02:59.358939+00:00. The bot scanned in 6 of the last 24 hours and 15 of the last 72. The goal is every hour.
 
 ## Where to look for more
 

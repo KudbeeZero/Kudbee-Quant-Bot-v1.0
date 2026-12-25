@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T10:20:09+00:00",
+ "generated_utc": "2026-12-25T11:02:59+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -14,14 +14,14 @@
  ],
  "results": {
   "last_24h": {
-   "closed": 2,
-   "unique_signals": 2,
+   "closed": 1,
+   "unique_signals": 1,
    "wins": 1,
-   "win_rate": 0.5,
-   "total_r_after_fees": 2.28,
-   "avg_r_after_fees": 1.139,
-   "total_r_before_fees": 2.36,
-   "avg_r_before_fees": 1.18
+   "win_rate": 1.0,
+   "total_r_after_fees": 2.94,
+   "avg_r_after_fees": 2.937,
+   "total_r_before_fees": 3.0,
+   "avg_r_before_fees": 3.0
   },
   "last_7d": {
    "closed": 32,
@@ -34,14 +34,14 @@
    "avg_r_before_fees": 0.169
   },
   "last_30d": {
-   "closed": 155,
-   "unique_signals": 113,
-   "wins": 39,
-   "win_rate": 0.252,
-   "total_r_after_fees": -30.51,
-   "avg_r_after_fees": -0.197,
-   "total_r_before_fees": -21.8,
-   "avg_r_before_fees": -0.141
+   "closed": 154,
+   "unique_signals": 112,
+   "wins": 38,
+   "win_rate": 0.247,
+   "total_r_after_fees": -31.89,
+   "avg_r_after_fees": -0.207,
+   "total_r_before_fees": -23.23,
+   "avg_r_before_fees": -0.151
   },
   "current_rules": {
    "closed": 1167,
@@ -326,7 +326,7 @@
   "avg_r_after_fees": null,
   "total_r_before_fees": 0,
   "avg_r_before_fees": null,
-  "active": 2
+  "active": 3
  },
  "active_trades": [
   {
@@ -390,6 +390,22 @@
    "entry": 50265.951428571425,
    "stop": 49611.719999999994,
    "target": 52228.64571428571,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null
+  },
+  {
+   "id": "0bce0105",
+   "symbol": "LINKUSDT",
+   "side": "long",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-25T11:02:46.966314+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 8.013267857142857,
+   "stop": 7.918875,
+   "target": 8.296446428571429,
    "result_r_before_fees": null,
    "result_r_after_fees": null
   }
@@ -717,9 +733,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-25T10:20:08.712161+00:00",
+  "last_scan_utc": "2026-12-25T11:02:59.358939+00:00",
   "hours_scanned_last_24": 6,
-  "hours_scanned_last_72": 14
+  "hours_scanned_last_72": 15
  },
  "more": {
   "every trade": "data/trades.csv",
