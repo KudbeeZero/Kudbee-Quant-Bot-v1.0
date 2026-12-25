@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T20:03:01+00:00",
+ "generated_utc": "2026-12-25T21:02:43+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -34,14 +34,14 @@
    "avg_r_before_fees": 0.133
   },
   "last_30d": {
-   "closed": 159,
-   "unique_signals": 116,
+   "closed": 145,
+   "unique_signals": 104,
    "wins": 38,
-   "win_rate": 0.239,
-   "total_r_after_fees": -37.24,
-   "avg_r_after_fees": -0.234,
-   "total_r_before_fees": -28.23,
-   "avg_r_before_fees": -0.178
+   "win_rate": 0.262,
+   "total_r_after_fees": -23.01,
+   "avg_r_after_fees": -0.159,
+   "total_r_before_fees": -14.84,
+   "avg_r_before_fees": -0.102
   },
   "current_rules": {
    "closed": 1172,
@@ -690,9 +690,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-25T20:03:00.767210+00:00",
-  "hours_scanned_last_24": 14,
-  "hours_scanned_last_72": 22
+  "last_scan_utc": "2026-12-25T21:02:42.875508+00:00",
+  "hours_scanned_last_24": 15,
+  "hours_scanned_last_72": 23
  },
  "more": {
   "every trade": "data/trades.csv",
