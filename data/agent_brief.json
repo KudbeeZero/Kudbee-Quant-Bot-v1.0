@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T11:02:59+00:00",
+ "generated_utc": "2026-12-25T12:02:55+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -385,7 +385,7 @@
    "confluence_pct": "50",
    "status": "pending",
    "opened_utc": "2026-12-25T10:19:52.200411+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-25 11:00:00+00:00",
    "closed_utc": null,
    "entry": 50265.951428571425,
    "stop": 49611.719999999994,
@@ -733,9 +733,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-25T11:02:59.358939+00:00",
-  "hours_scanned_last_24": 6,
-  "hours_scanned_last_72": 15
+  "last_scan_utc": "2026-12-25T12:02:55.153116+00:00",
+  "hours_scanned_last_24": 7,
+  "hours_scanned_last_72": 16
  },
  "more": {
   "every trade": "data/trades.csv",

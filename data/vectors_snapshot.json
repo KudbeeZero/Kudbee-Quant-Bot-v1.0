@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T11:02:58.819478+00:00",
+  "generated_at": "2026-12-25T12:02:54.660665+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -246,17 +246,6 @@
         "candle_time": "2026-12-24 05:00:00+00:00",
         "days_open": 1,
         "recovered": false
-      },
-      {
-        "symbol": "BNBUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 476.0,
-        "candle_low": 470.5,
-        "body_close": 473.1,
-        "candle_time": "2026-12-25 10:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
       }
     ],
     "SOLUSDT:1h": [
@@ -486,17 +475,6 @@
         "candle_time": "2026-12-25 07:00:00+00:00",
         "days_open": 0,
         "recovered": false
-      },
-      {
-        "symbol": "LINKUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 8.086,
-        "candle_low": 7.975,
-        "body_close": 8.029,
-        "candle_time": "2026-12-25 10:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
       }
     ],
     "DOTUSDT:1h": [
@@ -530,17 +508,6 @@
         "candle_low": 0.569,
         "body_close": 0.574,
         "candle_time": "2026-12-25 09:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
-      },
-      {
-        "symbol": "DOTUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 0.584,
-        "candle_low": 0.573,
-        "body_close": 0.576,
-        "candle_time": "2026-12-25 10:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -632,17 +599,6 @@
         "body_close": 0.7936,
         "candle_time": "2026-12-24 13:00:00+00:00",
         "days_open": 1,
-        "recovered": false
-      },
-      {
-        "symbol": "XRPUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 0.8315,
-        "candle_low": 0.822,
-        "body_close": 0.8252,
-        "candle_time": "2026-12-25 10:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ],
