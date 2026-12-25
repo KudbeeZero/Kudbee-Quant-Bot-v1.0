@@ -1,5 +1,10 @@
 # Kudbee trade-bot cron (reliable external trigger)
 
+> **RETIRED 2026-12-25 (owner decision, MEMORY §98).** `wrangler.toml` has `crons = []`,
+> so the Worker no longer fires. GitHub's own schedule runs the bot. To revive it, set a
+> valid `WORKER_GH_TOKEN` repo secret first, then restore the cron. The rest of this file
+> describes the setup as it was.
+
 **Why this exists:** GitHub Actions' built-in `schedule:` cron is best-effort — it
 silently drops and delays a large fraction of scheduled runs. Observed on this repo:
 only ~6 of 18 hourly runs fired, 15–40 min late, with multi-hour gaps. When a run is

@@ -16,8 +16,9 @@ You only need **one** of them. Both call the same GitHub endpoint below.
 
 In-repo mitigations are already live regardless: 4 scheduled attempts/hour and a
 **run heartbeat** that reports coverage in your Telegram summary
-(`⏱ Runs: last 8m ago • 22/24h covered`, or a `⚠️ Scheduler gap … X% dropped` warning).
-An external trigger is what drives that coverage line to `24/24h`.
+(`⏱ Last scan 8m ago • scanned in 5 of the last 24 hours`, or `⚠️ No scan for 14h05m …`
+past 12h). An external trigger would bring that to 24 of 24. **Option B (the Cloudflare
+Worker) was retired 2026-12-25, MEMORY §98.**
 
 ---
 

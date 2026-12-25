@@ -2963,3 +2963,20 @@ Owner on a phone, can't run wrangler → made the remaining fixes tap-only. Brai
 - **2026-12-19:** re-ran `worker-deploy.yml` (version `f68ca9e1`); log: `WORKER_GH_TOKEN
   not set`. 16 days, zero Worker dispatches. Verify the secret exists via the deploy
   log line `set GH_TOKEN` — the agent proxy blocks listing repo secrets.
+
+## §98 · Cloudflare Worker trigger RETIRED + Telegram scheduler line de-nagged (2026-12-25)
+
+Owner: "I don't want to worry about the Cloudflare worker. I want to focus on what's
+working." Brain region: 🫀 Brainstem (trigger).
+
+- **Source of the error spam:** the Worker's `GH_TOKEN` was dead (§97), so each hourly tick
+  got three 401s and sent one "workflow dispatch FAILED" alert. It has started zero scans
+  since at least 2026-11-03, so turning it off costs no coverage.
+- **Fix:** `crons = []` in `wrangler.toml` (an explicit empty list clears the deployed
+  schedule; omitting the key leaves it). Guard: `test_worker_cron_is_retired`.
+- **Scheduler line:** "79% dropped — deploy the external trigger" meant "scans ran in 5 of
+  24 clock-hours", NOT dropped trades. It now reads `⏱ Last scan 1m ago • scanned in 5 of
+  the last 24 hours`; ⚠️ appears only past 12h without a scan (was 75 min, or 2h in
+  `telegram-heartbeat.yml`), because 4-7h gaps are GitHub's normal delivery here.
+- **Accepted cost:** ~3-5 scans/day, so setups that form and expire between scans are never
+  logged and the W1 sample stays scheduler-biased (§96).

@@ -122,7 +122,10 @@
   verified 2026-07-06: 123/123 deletable (102 dead + 21 superseded), 0 skipped.
 - **Status:** APPROVED — execution owner-side (script ready, fully populated).
 
-### X6 · Redeploy the Cloudflare Worker — the paper loop is running ~3×/day, not hourly  · **OWNER**
+### X6 · ~~Redeploy the Cloudflare Worker~~ — RETIRED by owner 2026-12-25  · **CLOSED**
+- **Decision (2026-12-25, §98):** owner doesn't want to maintain the Worker; its dead
+  `GH_TOKEN` only produced hourly 401 alerts. Cron removed (`crons = []`); GitHub's cron
+  carries the bot at ~3-5 scans/day. Don't re-raise unprompted. History below.
 - **Found (2026-12-02, §96):** `paper-trade-confluence.yml` fired 1–4×/day for a month;
   **zero** Worker `workflow_dispatch` runs since the 2026-11-03 workflow rename (the repo
   `wrangler.toml` was updated, the live Worker never redeployed — or its `GH_TOKEN`
@@ -142,9 +145,9 @@
 - **2026-12-19 11:13 UTC: redeployed again** (version `f68ca9e1`) — log says
   `WORKER_GH_TOKEN not set`, so the dead token is still in place; still zero Worker
   dispatches in 16 days (paper loop ran ~3×/day on GitHub cron). Blocker unchanged.
-- **Recommended:** do it now — it's the single biggest reliability gap and it biases
-  the W1 forward sample. No code change needed; repo side is fixed + guarded.
-- **Status:** OPEN, owner-side.
+- **Trade-off accepted:** the W1 forward sample stays scheduler-biased (setups that form
+  and expire between scans are never logged).
+- **Status:** CLOSED — retired.
 
 ### X4 · Core-engine fixes from the §83 review (change-gated code)  · **OWNER**
 - **Fork:** the review found real defects in the levels/backtest core, which is

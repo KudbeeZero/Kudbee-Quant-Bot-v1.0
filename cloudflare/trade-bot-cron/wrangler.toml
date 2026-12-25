@@ -2,14 +2,17 @@ name = "kudbee-trade-bot-cron"
 main = "src/worker.js"
 compatibility_date = "2024-11-01"
 
-# Fires every hour on the hour to dispatch paper-trade-confluence.yml + paper-status-ping.yml.
+# RETIRED 2026-12-25 (owner, §98): the empty list below removes the live cron schedule.
+# The Worker's GH_TOKEN is dead, so every hourly tick got 401s and sent a "dispatch
+# FAILED" Telegram alert without ever starting a scan. GitHub's own cron runs the bot.
+# Keep `crons = []`: deleting the key would leave the deployed schedule in place.
+# To revive: put a valid token in the WORKER_GH_TOKEN repo secret FIRST, then restore
+# "0 * * * *" here (and update test_worker_cron_is_retired).
 # NOTE: editing this file does NOT update the live Worker — re-run `wrangler deploy`.
 # (The 2026-11-03 workflow rename was committed here but, per Actions history, the live
 # Worker produced ZERO workflow_dispatch runs from then through 2026-12-02.)
 [triggers]
-crons = [
-  "0 * * * *",
-]
+crons = []
 
 [vars]
 GH_OWNER = "KudbeeZero"

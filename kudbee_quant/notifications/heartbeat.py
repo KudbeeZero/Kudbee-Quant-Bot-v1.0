@@ -22,7 +22,10 @@ from pathlib import Path
 
 HEARTBEAT_PATH = Path("data/heartbeat.json")
 _KEEP = 300                 # ~12 days of hourly stamps; trims unbounded growth
-_STALE_AFTER_MIN = 75.0     # >1h+slack since last run => we're currently blind
+# GitHub's cron really delivers ~3-5 scans/day (typical gap 4-7h, §96/§98), so an
+# hourly threshold warned on every message and meant nothing. 12h is outside the
+# normal range: crossing it means scanning has probably stopped.
+_STALE_AFTER_MIN = 12 * 60.0
 EXPECTED_PER_DAY = 24       # the scan is hourly; 24 hours should each have a run
 
 
@@ -106,18 +109,17 @@ def _fmt_gap(mins: float | None) -> str:
 def health_line(health: dict | None) -> str | None:
     """One Telegram line summarizing scheduler health, or None on a cold start.
 
-    Healthy:  ``⏱ Runs: last 8m ago • 22/24h covered``
-    Dropping: ``⚠️ Scheduler gap 3h10m • only 9/24h covered (62% dropped) — deploy the external trigger``
+    Normal:  ``⏱ Last scan 8m ago • scanned in 5 of the last 24 hours``
+    Stalled: ``⚠️ No scan for 14h05m • scanned in 1 of the last 24 hours``
+
+    Coverage is always stated, but low coverage alone is not a warning (§98).
     """
     if not health or health.get("last_run") is None:
         return None
     covered = health.get("runs_24h", 0)
     exp = health.get("expected_24h", EXPECTED_PER_DAY)
     gap = _fmt_gap(health.get("gap_min"))
-    drop = health.get("drop_pct") or 0.0
-    bad = health.get("stale") or drop >= 0.25
-    if bad:
-        tail = " — deploy the external trigger (cloudflare/trade-bot-cron)" if drop >= 0.25 else ""
-        return (f"⚠️ Scheduler gap {gap} • only {covered}/{exp}h covered "
-                f"({drop*100:.0f}% dropped){tail}")
-    return f"⏱ Runs: last {gap} ago • {covered}/{exp}h covered"
+    coverage = f"scanned in {covered} of the last {exp} hours"
+    if health.get("stale"):
+        return f"⚠️ No scan for {gap} • {coverage}"
+    return f"⏱ Last scan {gap} ago • {coverage}"

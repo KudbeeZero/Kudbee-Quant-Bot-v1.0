@@ -148,8 +148,7 @@ they can never diverge (the §18 structural win).*
 *Involuntary. Runs whether or not a chat is awake.*
 - **Route:** `.github/workflows/paper-trade-confluence.yml` (hourly scan+resolve+commit;
   renamed from `paper-trade.yml` 2026-11-03), `paper-status-ping.yml`,
-  `cloudflare/trade-bot-cron/` (reliable external trigger — needs `wrangler deploy` to
-  pick up repo edits; dark since 11-03 per §96), `data/heartbeat.json` (run telemetry),
+  `cloudflare/trade-bot-cron/` (external trigger — RETIRED 2026-12-25 per §98, cron off), `data/heartbeat.json` (run telemetry),
   `scripts/commit_journal.sh` (commits journal + telemetry + the levels/vectors
   snapshots the Telegram poller reads, §96), `.github/workflows/worker-deploy.yml`
   (phone-tap Worker redeploy, §97). Guard: `tests/test_workflow_refs.py`.

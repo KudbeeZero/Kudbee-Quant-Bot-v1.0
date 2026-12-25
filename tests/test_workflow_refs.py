@@ -38,3 +38,10 @@ def test_worker_toml_has_no_active_placeholder_d1_binding():
         if line.lstrip().startswith("#"):
             continue
         assert "REPLACE_WITH_DATABASE_ID" not in line
+
+
+def test_worker_cron_is_retired():
+    """§98: the Worker's token is dead, so any schedule means hourly 401 alerts in
+    Telegram. The list must be explicitly empty; omitting it keeps the live schedule."""
+    toml = (ROOT / "cloudflare" / "trade-bot-cron" / "wrangler.toml").read_text()
+    assert re.search(r"^crons\s*=\s*\[\s*\]", toml, re.M)
