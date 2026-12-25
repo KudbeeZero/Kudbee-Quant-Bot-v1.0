@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T14:03:15+00:00",
+ "generated_utc": "2026-12-25T15:02:54+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -326,7 +326,7 @@
   "avg_r_after_fees": -1.073,
   "total_r_before_fees": -2.0,
   "avg_r_before_fees": -1.0,
-  "active": 1
+  "active": 2
  },
  "active_trades": [
   {
@@ -374,6 +374,22 @@
    "entry": 1589.9739285714284,
    "stop": 1569.5974999999999,
    "target": 1651.103214285714,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null
+  },
+  {
+   "id": "2b4686d4",
+   "symbol": "ADAUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-25T15:02:43.678521+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.1303214285714286,
+   "stop": 0.13225000000000003,
+   "target": 0.12453571428571428,
    "result_r_before_fees": null,
    "result_r_after_fees": null
   }
@@ -701,9 +717,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-25T14:03:15.378256+00:00",
-  "hours_scanned_last_24": 9,
-  "hours_scanned_last_72": 17
+  "last_scan_utc": "2026-12-25T15:02:54.428323+00:00",
+  "hours_scanned_last_24": 10,
+  "hours_scanned_last_72": 18
  },
  "more": {
   "every trade": "data/trades.csv",
