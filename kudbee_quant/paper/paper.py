@@ -268,7 +268,7 @@ def paper_scan(
         # never let a persistence hiccup affect the trading scan. Off the validated
         # core — read-only snapshot written AFTER build_levels computes the frame.
         try:
-            from .intelligence import local_store
+            from ..intelligence import local_store
             local_store.persist_levels(f, sym, timeframe=interval)
             local_store.persist_vectors(f, sym, timeframe=interval)
         except Exception as e:  # noqa: BLE001
