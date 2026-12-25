@@ -2,7 +2,7 @@
   "agg": {
     "losers": 0,
     "n": 1,
-    "unrealized_r": 0.737,
+    "unrealized_r": 0.3222,
     "winners": 1
   },
   "trades": {
@@ -14,7 +14,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.7370370370370458
+      "ur": 0.32222222222222285
     }
   }
 }
