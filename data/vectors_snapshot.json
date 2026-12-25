@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T13:03:17.155808+00:00",
+  "generated_at": "2026-12-25T14:03:14.831419+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -122,28 +122,6 @@
         "body_close": 48089.55,
         "candle_time": "2026-12-24 08:00:00+00:00",
         "days_open": 1,
-        "recovered": false
-      },
-      {
-        "symbol": "BTCUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 50261.71,
-        "candle_low": 49402.38,
-        "body_close": 49836.98,
-        "candle_time": "2026-12-25 07:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
-      },
-      {
-        "symbol": "BTCUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 50567.55,
-        "candle_low": 49943.6,
-        "body_close": 50374.99,
-        "candle_time": "2026-12-25 09:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ],
@@ -314,9 +292,32 @@
         "candle_time": "2026-12-18 14:00:00+00:00",
         "days_open": 7,
         "recovered": false
+      },
+      {
+        "symbol": "SOLUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 62.26,
+        "candle_low": 61.3,
+        "body_close": 61.65,
+        "candle_time": "2026-12-25 13:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
-    "ADAUSDT:1h": [],
+    "ADAUSDT:1h": [
+      {
+        "symbol": "ADAUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.1324,
+        "candle_low": 0.1303,
+        "body_close": 0.1312,
+        "candle_time": "2026-12-25 13:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      }
+    ],
     "DOGEUSDT:1h": [
       {
         "symbol": "DOGEUSDT",
@@ -350,6 +351,17 @@
         "candle_time": "2026-12-18 14:00:00+00:00",
         "days_open": 7,
         "recovered": false
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.05098,
+        "candle_low": 0.05005,
+        "body_close": 0.05048,
+        "candle_time": "2026-12-25 13:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "AVAXUSDT:1h": [
@@ -373,6 +385,17 @@
         "body_close": 5.924,
         "candle_time": "2026-12-24 07:00:00+00:00",
         "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 6.014,
+        "candle_low": 5.935,
+        "body_close": 5.965,
+        "candle_time": "2026-12-25 13:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],
@@ -468,11 +491,11 @@
       {
         "symbol": "LINKUSDT",
         "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 7.977,
-        "candle_low": 7.88,
-        "body_close": 7.95,
-        "candle_time": "2026-12-25 07:00:00+00:00",
+        "candle_type": "bear_climax",
+        "candle_high": 7.987,
+        "candle_low": 7.859,
+        "body_close": 7.918,
+        "candle_time": "2026-12-25 13:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -498,17 +521,6 @@
         "body_close": 0.591,
         "candle_time": "2026-12-20 14:00:00+00:00",
         "days_open": 5,
-        "recovered": false
-      },
-      {
-        "symbol": "DOTUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 0.576,
-        "candle_low": 0.569,
-        "body_close": 0.574,
-        "candle_time": "2026-12-25 09:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ],
@@ -599,6 +611,17 @@
         "body_close": 0.7936,
         "candle_time": "2026-12-24 13:00:00+00:00",
         "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "XRPUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.8282,
+        "candle_low": 0.8138,
+        "body_close": 0.8195,
+        "candle_time": "2026-12-25 13:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],

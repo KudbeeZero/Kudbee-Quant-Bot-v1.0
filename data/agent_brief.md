@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-25T13:03:18+00:00. All times UTC.
+Written by the bot at 2026-12-25T14:03:15+00:00. All times UTC.
 
 ## How to read this
 
@@ -19,18 +19,18 @@ Written by the bot at 2026-12-25T13:03:18+00:00. All times UTC.
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 1 | 1 (100%) | +2.9R | +2.937R | +3.0R |
-| Last 7 days | 32 | 12 (38%) | +3.4R | +0.106R | +5.4R |
-| Last 30 days | 154 | 38 (25%) | -31.9R | -0.207R | -23.2R |
-| Current rules (since 2026-07-01) | 1167 | 378 (32%) | -36.2R | -0.031R | +64.8R |
-| All time | 1840 | 544 (30%) | -266.8R | -0.145R | -74.7R |
-| Side test: let winners run | 0 | - | - | - | - |
+| Last 24 hours | 3 | 1 (33%) | +0.8R | +0.264R | +1.0R |
+| Last 7 days | 34 | 12 (35%) | +1.2R | +0.036R | +3.4R |
+| Last 30 days | 156 | 38 (24%) | -34.0R | -0.218R | -25.2R |
+| Current rules (since 2026-07-01) | 1169 | 378 (32%) | -38.4R | -0.033R | +62.8R |
+| All time | 1842 | 544 (30%) | -268.9R | -0.146R | -76.7R |
+| Side test: let winners run | 2 | 0 (0%) | -2.1R | -1.073R | -2.0R |
 
 ## Current rules by book
 
 | Group | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| core | 755 | 245 (32%) | -38.2R | -0.051R | +28.1R |
+| core | 757 | 245 (32%) | -40.3R | -0.053R | +26.1R |
 | trend(_cts) | 412 | 133 (32%) | +2.0R | +0.005R | +36.7R |
 
 ## Current rules by coin
@@ -40,11 +40,11 @@ Written by the bot at 2026-12-25T13:03:18+00:00. All times UTC.
 | ADAUSDT | 119 | 41 (34%) | +16.3R | +0.137R | +23.1R |
 | AVAXUSDT | 131 | 33 (25%) | -32.8R | -0.250R | -23.7R |
 | BNBUSDT | 113 | 29 (26%) | -22.6R | -0.200R | -9.9R |
-| BTCUSDT | 123 | 36 (29%) | -14.4R | -0.117R | +3.5R |
+| BTCUSDT | 124 | 36 (29%) | -15.5R | -0.125R | +2.5R |
 | DOGEUSDT | 111 | 41 (37%) | +17.0R | +0.153R | +25.7R |
 | DOTUSDT | 97 | 38 (39%) | +12.2R | +0.126R | +18.1R |
 | ETHUSDT | 128 | 41 (32%) | -12.6R | -0.098R | -0.1R |
-| LINKUSDT | 116 | 39 (34%) | -12.3R | -0.106R | -4.2R |
+| LINKUSDT | 117 | 39 (33%) | -13.4R | -0.114R | -5.2R |
 | SOLUSDT | 114 | 39 (34%) | -5.7R | -0.050R | +4.1R |
 | XRPUSDT | 115 | 41 (36%) | +18.7R | +0.163R | +28.2R |
 
@@ -52,14 +52,14 @@ Written by the bot at 2026-12-25T13:03:18+00:00. All times UTC.
 
 | Group | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| long | 567 | 193 (34%) | +7.0R | +0.012R | +57.4R |
+| long | 569 | 193 (34%) | +4.8R | +0.009R | +55.4R |
 | short | 600 | 185 (31%) | -43.2R | -0.072R | +7.4R |
 
 ## Current rules by confluence pct
 
 | Group | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| 50 | 712 | 256 (36%) | +64.4R | +0.090R | +126.1R |
+| 50 | 714 | 256 (36%) | +62.3R | +0.087R | +124.1R |
 | 60 | 388 | 108 (28%) | -72.3R | -0.186R | -40.5R |
 | 70 | 53 | 10 (19%) | -27.1R | -0.511R | -20.8R |
 | 80 | 13 | 4 (31%) | -0.2R | -0.014R | +1.1R |
@@ -73,18 +73,18 @@ Written by the bot at 2026-12-25T13:03:18+00:00. All times UTC.
 | 2026-08 | 339 | 114 (34%) | -5.1R | -0.015R | +34.4R |
 | 2026-09 | 158 | 63 (40%) | +40.9R | +0.259R | +51.4R |
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
-| 2026-12 | 117 | 36 (31%) | -0.6R | -0.005R | +5.2R |
+| 2026-12 | 119 | 36 (30%) | -2.7R | -0.023R | +3.2R |
 
-## Active trades (5)
+## Active trades (3)
 
 - `1472cfb5` ETHUSDT long (core), entry 1589.97, stop 1569.6, target 1651.1, limit order not filled yet
 - `215595e9` XRPUSDT long (core), entry 0.818779, stop 0.80785, target 0.851564, limit order not filled yet
 - `24082a01` ETHUSDT long (trend(_cts)), entry 1589.97, stop 1569.6, target 1651.1, limit order not filled yet
-- `8cc7ad11` BTCUSDT long (core), entry 50266, stop 49611.7, target 52228.6, limit order not filled yet
-- `0bce0105` LINKUSDT long (core), entry 8.01327, stop 7.91887, target 8.29645, limit order not filled yet
 
 ## Last 20 closed
 
+- `0bce0105` LINKUSDT long (core), entry 8.01327, -1.08R after fees, closed 2026-12-25T14:03
+- `8cc7ad11` BTCUSDT long (core), entry 50266, -1.07R after fees, closed 2026-12-25T14:03
 - `172ca9ee` ETHUSDT long (core), entry 1531.41, +2.94R after fees, closed 2026-12-24T17:59
 - `43a83718` ADAUSDT short (core), entry 0.126671, -0.66R after fees, closed 2026-12-24T11:00
 - `990cc5e8` AVAXUSDT short (trend(_cts)), entry 5.70139, -1.04R after fees, closed 2026-12-23T23:36
@@ -103,12 +103,10 @@ Written by the bot at 2026-12-25T13:03:18+00:00. All times UTC.
 - `2fc3e5e7` DOGEUSDT short (core), entry 0.0479075, +0.04R after fees, closed 2026-12-22T19:43
 - `6b065d29` ADAUSDT short (core), entry 0.126668, +2.93R after fees, closed 2026-12-22T19:43
 - `667799fb` SOLUSDT short (core), entry 57.9011, +0.52R after fees, closed 2026-12-22T19:43
-- `ec395496` XRPUSDT short (trend(_cts)), entry 0.751159, -1.08R after fees, closed 2026-12-22T12:15
-- `97dff97e` XRPUSDT short (core), entry 0.751159, -1.08R after fees, closed 2026-12-22T12:15
 
 ## Scans
 
-Last scan: 2026-12-25T13:03:17.680371+00:00. The bot scanned in 8 of the last 24 hours and 16 of the last 72. The goal is every hour.
+Last scan: 2026-12-25T14:03:15.378256+00:00. The bot scanned in 9 of the last 24 hours and 17 of the last 72. The goal is every hour.
 
 ## Where to look for more
 

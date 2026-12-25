@@ -1,21 +1,11 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 5,
-    "unrealized_r": 2.4269,
-    "winners": 4
+    "losers": 2,
+    "n": 3,
+    "unrealized_r": 0.0097,
+    "winners": 1
   },
   "trades": {
-    "0bce0105": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "LINKUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.27828225501324044
-    },
     "1472cfb5": {
       "dl_soon": false,
       "health": "healthy",
@@ -24,7 +14,7 @@
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9111543450064966
+      "ur": -0.028166298594299394
     },
     "215595e9": {
       "dl_soon": false,
@@ -34,7 +24,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.8712418300653617
+      "ur": 0.0660130718954221
     },
     "24082a01": {
       "dl_soon": false,
@@ -44,17 +34,7 @@
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9111543450064966
-    },
-    "8cc7ad11": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "BTCUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 0.011599215655454279
+      "ur": -0.028166298594299394
     }
   }
 }
