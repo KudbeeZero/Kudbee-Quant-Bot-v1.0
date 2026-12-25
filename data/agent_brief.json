@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T16:03:13+00:00",
+ "generated_utc": "2026-12-25T17:03:00+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -669,9 +669,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-25T16:03:13.597552+00:00",
-  "hours_scanned_last_24": 11,
-  "hours_scanned_last_72": 19
+  "last_scan_utc": "2026-12-25T17:03:00.159109+00:00",
+  "hours_scanned_last_24": 12,
+  "hours_scanned_last_72": 20
  },
  "more": {
   "every trade": "data/trades.csv",
