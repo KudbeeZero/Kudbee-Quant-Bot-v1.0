@@ -716,6 +716,7 @@ def _paper_scan(args) -> None:
                         correlation_guard=args.correlation_guard,
                         corr_threshold=args.corr_threshold, corr_lookback=args.corr_lookback,
                         adr_filter=args.adr_filter, adr_threshold=args.adr_threshold,
+                        let_run=args.let_run,
                         dry_run=args.dry_run)
     notify_trades_opened(logged)   # batched digest — no-op unless Telegram is configured
     try:
@@ -1321,6 +1322,9 @@ def main() -> None:
     ps.add_argument("--clean-trend-stack", action="store_true", default=False,
                     help="[§C experiment, UNVERIFIED] only trade when 13/50/800-EMA are "
                          "cleanly stacked for 10 bars AND the 13/50 gap is widening")
+    ps.add_argument("--let-run", action="store_true",
+                    help="[test book '_run', §100] same entries and stop, but no profit "
+                         "target and a 72-bar exit; scored apart, silent in Telegram pings")
     ps.add_argument("--dxy-gate", action="store_true",
                     help="[experiment '_dxy'] block LONGs in DXY RISK_OFF / SHORTs in "
                          "RISK_ON (dollar is inverse to crypto); fail-open NEUTRAL")

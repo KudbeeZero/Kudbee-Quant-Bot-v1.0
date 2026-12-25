@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .journal import Prediction
+from .journal import Prediction, main_book
 
 
 @dataclass(frozen=True)
@@ -63,6 +63,7 @@ def symbol_exposure(predictions: list[Prediction], symbol: str,
 def portfolio_exposure(predictions: list[Prediction],
                        risk_per_trade: float = 0.01) -> list[SymbolExposure]:
     """Per-symbol exposure for every symbol that currently has open/pending risk."""
+    predictions = main_book(predictions)
     syms = sorted({p.symbol for p in _open_brackets(predictions)})
     return [symbol_exposure(predictions, s, risk_per_trade) for s in syms]
 
@@ -76,4 +77,4 @@ def would_exceed(predictions: list[Prediction], symbol: str, new_direction: floa
 
 def total_gross_risk(predictions: list[Prediction], risk_per_trade: float = 0.01) -> float:
     """Whole-book gross risk as a fraction of the account."""
-    return len(_open_brackets(predictions)) * risk_per_trade
+    return len(_open_brackets(main_book(predictions))) * risk_per_trade

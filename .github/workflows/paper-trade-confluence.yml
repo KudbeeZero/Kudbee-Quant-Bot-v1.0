@@ -15,10 +15,12 @@ name: Forward paper trades (confluence R)
 # the real edge cleanly. (A killzone/hour gate — PR #20, currently OFF — is the next
 # candidate to cut the toxic-hour clusters; forward-validate before enabling.)
 
+# CADENCE (§100): hourly-clock.yml starts this workflow at :02 every hour. The cron below
+# is only the backup; its runs skip themselves if the current hour was already scanned.
+
 on:
   schedule:
-    # Hourly on the hour.
-    - cron: "0 * * * *"      # every hour
+    - cron: "0 * * * *"      # backup; GitHub really delivers ~3-5 of these a day
   workflow_dispatch:           # manual run button
 
 permissions:
@@ -29,10 +31,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    # Only backup (schedule) runs can be skipped. Telegram /scan, the clock and manual
+    # runs always scan.
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # a queued run is pinned to an old commit; read the live stamp
+      - id: check
+        run: |
+          LAST="$(python3 -c "import json; print(json.load(open('data/heartbeat.json'))['history'][-1][:13])" || true)"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$LAST" = "$(date -u +%Y-%m-%dT%H)" ]; then
+            echo "Already scanned this hour; skipping."; echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   paper-trade:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # start from the newest journal, not the commit at queue time
 
       - uses: actions/setup-python@v5
         with:
@@ -103,6 +128,18 @@ jobs:
             --intervals 1h \
             --trend-filter --clean-trend-stack || true
           python -m kudbee_quant.cli journal-check || true
+
+      - name: "§100 — let winners run (1h, paper test book)"
+        # Same signals, entry and stop as the core book, but no 3R cap and a 72h exit.
+        # Best lead from §99 (more total R in all three test windows), NOT proven: ~22%
+        # win rate, and most of its recent advantage came from five weeks. Runs LAST and
+        # has its own risk count, so it cannot change what the books above do. Silent in
+        # Telegram apart from one summary line.
+        run: |
+          CRYPTO_UNIVERSE="$(python -c 'from kudbee_quant.universe import TOP_10_CRYPTO; print(" ".join(TOP_10_CRYPTO))')"
+          python -m kudbee_quant.cli paper-scan \
+            $CRYPTO_UNIVERSE \
+            --intervals 1h --trend-filter --let-run || true
 
       - name: Stamp run heartbeat
         # Records this run in data/heartbeat.json BEFORE the summary, so the

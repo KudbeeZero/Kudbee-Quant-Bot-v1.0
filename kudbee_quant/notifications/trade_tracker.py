@@ -65,7 +65,7 @@ def build_messages(journal=None, client=None) -> list[str]:
     by_id = {t["id"]: t for t in report.get("trades", [])}
     out = []
     for p in j.predictions:
-        if p.status != "open" or p.kind != "bracket":
+        if p.status != "open" or p.kind != "bracket" or p.id not in by_id:
             continue
         out.append(format_trade_update(p, by_id.get(p.id, {})))
     return out

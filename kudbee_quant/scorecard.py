@@ -15,7 +15,7 @@ Five lenses (each its own function):
 """
 from __future__ import annotations
 
-from .journal import TradeJournal, net_outcome_r
+from .journal import TradeJournal, is_test_book, net_outcome_r
 
 # Below this many resolved trades a book is too thin to judge — WAIT, don't act.
 WAIT_MIN_N = 30
@@ -24,6 +24,8 @@ WAIT_MIN_N = 30
 def book_of(setup: str | None) -> str:
     """Human book label from a setup tag (mirrors notify._book_label, + bias/human)."""
     s = setup or ""
+    if s.endswith("_run"):
+        return "runner(_run)"
     if "_cts" in s:
         return "trend(_cts)"
     if "_lo" in s:
@@ -128,7 +130,8 @@ def book_scorecard(journal: TradeJournal | None = None, *, mode: str | None = No
         if nr is None:
             continue
         by_book.setdefault(book_of(p.setup), []).append(nr)
-        allr.append(nr)
+        if not is_test_book(p):      # same signals as core: keep it out of the overall line
+            allr.append(nr)
     books = {}
     for b, rs in sorted(by_book.items()):
         st = _stats(rs)
@@ -159,7 +162,7 @@ def book_hour_breakdown(journal: TradeJournal | None = None, *, mode: str | None
     j = journal or TradeJournal()
     per_hour: dict[int, list[float]] = {}
     for p in _closed(j, mode, since):
-        if book is not None and book_of(p.setup) != book:
+        if is_test_book(p) if book is None else book_of(p.setup) != book:
             continue
         nr = _net(p)
         h = _entry_hour(p)
@@ -186,7 +189,7 @@ def book_regime_breakdown(journal: TradeJournal | None = None, *, mode: str | No
     j = journal or TradeJournal()
     rows = []          # (atr_pct or None, net_r)
     for p in _closed(j, mode, since):
-        if book is not None and book_of(p.setup) != book:
+        if is_test_book(p) if book is None else book_of(p.setup) != book:
             continue
         nr = _net(p)
         if nr is None:
@@ -330,7 +333,7 @@ def today_autopsy(journal: TradeJournal | None = None, *, mode: str | None = "pa
     n = 0
     for p in _closed(j, mode, cut):
         nr = _net(p)
-        if nr is None:
+        if nr is None or is_test_book(p):
             continue
         n += 1
         total += nr

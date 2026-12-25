@@ -97,6 +97,8 @@ def _book_label(setup: str | None) -> str:
     'core'; the separately-tagged experiments split out (§C '_cts' -> trend,
     §A '_lo' -> longs, tradfi venue -> tradfi)."""
     s = setup or ""
+    if s.endswith("_run"):
+        return "test"
     if "_cts" in s:
         return "trend"
     if "_lo" in s:
@@ -335,14 +337,34 @@ def _realized_today(predictions: list["Prediction"]) -> dict:
 
 # --- high-level hooks (guarded + non-raising) -------------------------------
 
+def _audible(preds) -> list:
+    """Drop the silent test book (§100): it repeats the core signals, so pinging it
+    would double every message. It reports through its one summary line."""
+    from ..journal import main_book
+    return main_book(preds or [])
+
+
+def test_book_line(predictions) -> str | None:
+    """`Test (let winners run): 2 active · 5 closed (+0.40R/trade net)`; None if unused."""
+    from ..journal import is_test_book, net_outcome_r
+    ps = [p for p in predictions if is_test_book(p)]
+    if not ps:
+        return None
+    active = sum(p.status in ("open", "pending") for p in ps)
+    rs = [net_outcome_r(p) for p in ps if p.status in ("hit", "miss") and p.outcome_r is not None]
+    closed = f"{len(rs)} closed" + (f" ({sum(rs) / len(rs):+.2f}R/trade net)" if rs else "")
+    return f"Test (let winners run): {active} active  ·  {closed}"
+
+
 def notify_trades_opened(preds: list["Prediction"]) -> bool:
+    preds = _audible(preds)
     if not preds or not telegram_enabled():
         return False
     return send_telegram(format_trades_opened(preds))
 
 
 def notify_trades_resolved(preds: list["Prediction"]) -> bool:
-    closed = [p for p in preds if p.status in ("hit", "miss", "cancelled")]
+    closed = [p for p in _audible(preds) if p.status in ("hit", "miss", "cancelled")]
     if not closed or not telegram_enabled():
         return False
     return send_telegram(format_trades_resolved(closed))
@@ -391,10 +413,10 @@ def notify_summary(only_if_open: bool = False) -> bool:
         realized = today_autopsy(j)
         from .heartbeat import load_health               # read-only run-health line
         health = load_health()
-        return send_telegram(format_summary(report, record=record or None,
-                                            realized_today=realized,
-                                            schedule_health=health,
-                                            delta_line=delta_line))
+        text = format_summary(report, record=record or None, realized_today=realized,
+                              schedule_health=health, delta_line=delta_line)
+        test_line = test_book_line(j.predictions)
+        return send_telegram(f"{text}\n{test_line}" if test_line else text)
     except Exception:  # noqa: BLE001 — a summary failure must not break the run
         return False
 
@@ -626,6 +648,7 @@ def notify_trade_open_events(preds) -> int:
     already new-only; this is a backstop so a re-scan can't double-announce).
     Returns the count actually sent. Never raises — a ping must not break a scan.
     """
+    preds = _audible(preds)
     if not preds or not telegram_enabled():
         return 0
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
@@ -653,6 +676,7 @@ def notify_trade_close_events(preds) -> int:
     digest — there is no real entry/exit to report. No-op without creds; deduped
     by close-event freshness. Returns the count sent. Never raises.
     """
+    preds = _audible(preds)
     if not preds or not telegram_enabled():
         return 0
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")

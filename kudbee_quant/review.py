@@ -19,7 +19,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from .ingest import RouterClient
-from .journal import Prediction, TradeJournal
+from .journal import Prediction, TradeJournal, main_book
 from .journal.excursion import Excursion, compute_excursion
 from .journal.journal import net_outcome_r
 
@@ -109,7 +109,9 @@ def open_trades_report(journal: TradeJournal | None = None,
                        client: RouterClient | None = None) -> dict:
     j = journal or TradeJournal()
     client = client or j.client
-    opens = [p for p in j.predictions if p.status in ("open", "pending")]
+    # The silent test book repeats the core book's signals; counting it here would
+    # double the open count and risk (§100). It has its own summary line.
+    opens = [p for p in main_book(j.predictions) if p.status in ("open", "pending")]
     trades, total_unreal_r, total_unreal_usd, winners, losers = [], 0.0, 0.0, 0, 0
     has_usd = False
     for p in opens:
@@ -197,7 +199,7 @@ def trade_history_report(journal: TradeJournal | None = None,
                          with_excursion: bool = True) -> dict:
     j = journal or TradeJournal()
     client = client or j.client
-    sel = [p for p in j.predictions
+    sel = [p for p in main_book(j.predictions)
            if _passes(p, symbol=symbol, date_from=date_from, date_to=date_to,
                       mode=mode, status=status, timeframe=timeframe)]
 

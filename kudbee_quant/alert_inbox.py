@@ -37,7 +37,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .journal import Prediction, TradeJournal
+from .journal import Prediction, TradeJournal, main_book
 
 INBOX_DIR = Path("data/alert_inbox")
 _ALLOWED_TF = {"1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d"}
@@ -94,7 +94,7 @@ def log_alert(j: TradeJournal, alert: dict, inbox_id: str) -> Prediction | None:
     if any(marker in p.note for p in j.predictions):
         return None
     tf = alert.get("tf", "1h")
-    open_keys = {(p.symbol, p.timeframe) for p in j.predictions
+    open_keys = {(p.symbol, p.timeframe) for p in main_book(j.predictions)
                  if p.status in ("open", "pending") and p.kind == "bracket"}
     if (alert["symbol"].upper(), tf) in open_keys:
         return None

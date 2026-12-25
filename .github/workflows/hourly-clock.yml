@@ -1,0 +1,51 @@
+name: Hourly scan clock
+
+# Starts "Forward paper trades" at :02 every hour (§100). Replaces the retired Cloudflare
+# Worker and needs no extra token. One copy runs at a time and hands over to the next; see
+# scripts/hourly_clock.sh. A long "in progress" run here is normal, and so is a cancelled
+# one that was only waiting in the queue.
+#
+# To stop hourly scans: Actions -> Hourly scan clock -> "..." -> Disable workflow, then
+# cancel the run in progress. To pause new trades only, use Telegram /pause.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"     # backup: restarts the clock if the chain ever breaks
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/hourly_clock.sh"
+      - ".github/workflows/hourly-clock.yml"
+
+permissions:
+  contents: read
+  actions: write               # start the scan and the next clock run
+
+concurrency:
+  group: hourly-clock
+  cancel-in-progress: false
+
+jobs:
+  clock:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Start a scan every hour, then hand over
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/hourly_clock.sh
+      - name: Telegram alert if the clock gave up
+        if: ${{ failure() }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
+            -d chat_id="$TELEGRAM_CHAT_ID" \
+            --data-urlencode text="△ Kudbee: the hourly scan clock stopped. It restarts itself within a few hours; scans are less frequent until then." || true

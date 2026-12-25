@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
+from ..journal import main_book
 from .skip_reporter import count_by_gate, read_skips
 from .telegram import send_telegram, telegram_enabled
 
@@ -53,7 +54,7 @@ def format_digest(journal, *, now: datetime | None = None) -> str:
     best = max(closed, key=lambda x: x[1]) if closed else None
     worst = min(closed, key=lambda x: x[1]) if closed else None
 
-    taken = sum(1 for p in journal.predictions
+    taken = sum(1 for p in main_book(journal.predictions)
                 if p.kind == "bracket" and (_parse(p.created_at) or start) >= start)
     week_skips = read_skips(start_iso)
     by = count_by_gate(week_skips)

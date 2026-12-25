@@ -18,9 +18,11 @@ jobs:
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
             echo "Missing secrets"; exit 1
           fi
-          N=$(jq '[.[] | select(.status=="hit" or .status=="miss")] | length' data/journal.json)
-          S=$(jq '[.[] | select(.status=="hit" or .status=="miss") | (.outcome_r // 0)] | add' data/journal.json)
-          O=$(jq '[.[] | select(.status=="open")] | length' data/journal.json)
+          # Leaves out the silent test book (setup ends in _run, §100), like the summary does.
+          MAIN='[.[] | select((.setup // "") | endswith("_run") | not)] | '
+          N=$(jq "$MAIN"'[.[] | select(.status=="hit" or .status=="miss")] | length' data/journal.json)
+          S=$(jq "$MAIN"'[.[] | select(.status=="hit" or .status=="miss") | (.outcome_r // 0)] | add' data/journal.json)
+          O=$(jq "$MAIN"'[.[] | select(.status=="open")] | length' data/journal.json)
           # Scan staleness (§96): the hourly scan silently ran ~3x/day for a month while
           # every run stayed green. Surface the age of the last recorded scan run.
           # 12h matches _STALE_AFTER_MIN in heartbeat.py: 4-7h gaps are normal here (§98).
