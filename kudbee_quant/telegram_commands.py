@@ -20,6 +20,7 @@ client). The webhook wires them up in api.py.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -378,10 +379,19 @@ def cmd_history(text: str) -> str:
     return "\n".join(lines)
 
 
-def cmd_vectors(text: str) -> str:
-    """/vectors SYMBOL — unrecovered climax candles (price magnets still open).
+_VECTOR_ICONS = {
+    "bull_climax": "🟢▲",
+    "bear_climax": "🔴▼",
+    "bull_rising": "🟩↑",
+    "bear_rising": "🟥↓",
+}
 
-    Local-store fallback (data/vectors_snapshot.json) when D1 is unprovisioned."""
+
+def cmd_vectors(text: str) -> str:
+    """/vectors SYMBOL — unrecovered vector candles (climax + rising magnets).
+
+    Shows body-based zones (open/close, not wicks). Recovery requires BOTH sides
+    of the body traded through — matching the canonical TR rule."""
     parts = text.strip().split()
     if len(parts) < 2:
         return "Usage: /vectors SYMBOL"
@@ -394,25 +404,66 @@ def cmd_vectors(text: str) -> str:
         try:
             rows = d1_query(
                 "SELECT candle_type, candle_high, candle_low, body_close, "
-                "days_open, candle_time FROM unrecovered_vectors "
+                "body_top, body_bot, days_open, candle_time FROM unrecovered_vectors "
                 "WHERE symbol = ? AND active = 1 ORDER BY days_open DESC LIMIT 10", [symbol])
         except Exception:  # noqa: BLE001
             rows = []
     if not rows:
         return f"✅ No unrecovered vectors for {symbol}."
 
+    climax = [r for r in rows if "climax" in (r.get("candle_type") or "")]
+    rising = [r for r in rows if "rising" in (r.get("candle_type") or "")]
     lines = [f"🧲 Unrecovered Vectors — {symbol}"]
     for r in rows:
-        icon = "🟢" if r.get("candle_type") == "bull_climax" else "🔴"
-        zone = f"{_fmt(r.get('candle_low'))}–{_fmt(r.get('candle_high'))}"
+        ctype = r.get("candle_type") or "?"
+        icon = _VECTOR_ICONS.get(ctype, "•")
+        bt = r.get("body_top") or r.get("candle_high")
+        bb = r.get("body_bot") or r.get("candle_low")
+        zone = f"{_fmt(bb)}–{_fmt(bt)}"
         days_open = r.get("days_open")
-        days_txt = f"{days_open}d ago" if days_open is not None else "—"
-        lines.append(
-            f"{icon} {r.get('candle_type')} @ {zone} | "
-            f"{days_txt} | {str(r.get('candle_time'))[:10]}"
-        )
-    lines.append(f"\nTotal active: {len(rows)}")
+        days_txt = f"{days_open}d" if days_open is not None else "—"
+        label = ctype.replace("_", " ").title()
+        lines.append(f"{icon} {label} @ {zone} | {days_txt} | {str(r.get('candle_time'))[:10]}")
+    lines.append(f"\nClimax: {len(climax)}  Rising: {len(rising)}  Total: {len(rows)}")
+    lines.append("Zone = candle body · recovery = both sides traded through")
     return "\n".join(lines)
+
+
+def cmd_brief(journal: TradeJournal) -> str:
+    """/brief — compact agent-style intelligence snapshot."""
+    try:
+        brief_path = Path("data/agent_brief.json")
+        if not brief_path.exists():
+            return "No agent brief yet — runs after the next scan."
+        data = json.loads(brief_path.read_text())
+        snap = data.get("snapshot", {})
+        perf = data.get("performance", {})
+        since_rules = perf.get("since_current_rules", {})
+        lines = [
+            "⬡ KUDBEE QUANT — Agent Brief",
+            f"Open: {snap.get('open_trades', 0)}  |  "
+            f"Unrealized: {snap.get('unrealized_r', 0):+.2f}R",
+        ]
+        if since_rules:
+            wr = since_rules.get("win_rate")
+            wr_txt = f"{wr:.0f}%" if wr is not None else "—"
+            lines.append(
+                f"Since rules v{data.get('rules_version', '?')}: "
+                f"{since_rules.get('total_trades', 0)} trades, "
+                f"{wr_txt} win, "
+                f"{since_rules.get('net_expectancy_r', 0):+.2f}R/trade"
+            )
+        health = data.get("health", {})
+        if health.get("runs_24h") is not None:
+            lines.append(f"Scan health: {health['runs_24h']} runs last 24h")
+        notes = data.get("notes", [])
+        if notes:
+            lines.append("─" * 22)
+            for note in notes[:3]:
+                lines.append(f"▸ {note}")
+        return "\n".join(lines)
+    except Exception as e:  # noqa: BLE001
+        return f"⚠️ Brief unavailable: {type(e).__name__}"
 
 
 def cmd_help() -> str:
@@ -420,6 +471,7 @@ def cmd_help() -> str:
             "/status — open positions + unrealized R\n"
             "/score — today's closed trades\n"
             "/positions — full open book\n"
+            "/brief — compact intelligence snapshot\n"
             "/gates — manual-pause, drawdown breaker + feature toggles\n"
             "/recap — weekly performance recap (by-day + top trades)\n"
             "/pnl 7d|30d — realized R over the last N days\n"
@@ -431,7 +483,7 @@ def cmd_help() -> str:
             "/disable FEATURE — turn it off (admin)\n"
             "/levels SYMBOL — full TR level grid (M0-M5, PP, Asia, Brinks, EMA)\n"
             "/history SYMBOL — daily open + Asia H/L for last 7 days\n"
-            "/vectors SYMBOL — unrecovered climax candles (price magnets)\n"
+            "/vectors SYMBOL — unrecovered vectors (climax + rising magnets)\n"
             "/trade SYMBOL LONG|SHORT PRICE — log a paper trade (confirmation required)\n"
             "/yes — confirm pending trade\n"
             "/cancel — cancel pending trade\n"
@@ -608,6 +660,7 @@ def dispatch(text: str, chat_id: str, journal: TradeJournal | None = None) -> st
         "/status": lambda: cmd_status(j),
         "/score": lambda: cmd_score(j),
         "/positions": lambda: cmd_positions(j),
+        "/brief": lambda: cmd_brief(j),
         "/gates": lambda: cmd_gates(j),
         "/recap": lambda: cmd_recap(text, j),
         "/pnl": lambda: cmd_pnl(text, j),

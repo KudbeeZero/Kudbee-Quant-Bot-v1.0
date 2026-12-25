@@ -498,6 +498,35 @@ def send_telegram_message(bot_token: str, chat_id: str, text: str) -> bool:
         return False
 
 
+def _nearby_vectors(symbol: str, entry_price: float, pct_range: float = 0.03) -> list[str]:
+    """Unrecovered vector zones within ``pct_range`` of ``entry_price``.
+
+    Returns a short list of lines for the trade-opened alert, or [] if none are
+    nearby. Never raises — vector context must never break a trade alert.
+    """
+    try:
+        from ..intelligence import local_store
+        rows = local_store.get_vectors(symbol)
+        if not rows:
+            return []
+        lines = []
+        for r in rows:
+            bt = r.get("body_top") or r.get("candle_high")
+            bb = r.get("body_bot") or r.get("candle_low")
+            if bt is None or bb is None:
+                continue
+            bt, bb = float(bt), float(bb)
+            mid = (bt + bb) / 2
+            if abs(entry_price - mid) / mid <= pct_range:
+                ctype = (r.get("candle_type") or "?").replace("_", " ")
+                days = r.get("days_open")
+                dtxt = f"{days}d" if days is not None else "?"
+                lines.append(f"▸ {ctype} zone {_g(bb)}–{_g(bt)} ({dtxt} old)")
+        return lines[:3]
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
     """Fire a single '🆕 Trade Opened' alert.
 
@@ -524,6 +553,9 @@ def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
         why = _why_fired(trade.get("note"), trade.get("setup"))
         if why:
             parts += ["", "Why this fired:", *why]
+        nearby = _nearby_vectors(trade["symbol"], entry)
+        if nearby:
+            parts += ["", "Nearby vectors:", *nearby]
         parts += ["", f"Book: {trade.get('book', 'core')}  ·  Paper mode"]
         if trade.get("id"):
             parts.append(f"Trade ID: {trade['id']}")
