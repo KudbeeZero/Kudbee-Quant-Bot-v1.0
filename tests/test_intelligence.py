@@ -75,6 +75,11 @@ def _vec_frame(bars):
                          "low": l, "close": c, "volume": v})
 
 
+# Background bars with declining volume so they never classify as climax/rising
+# after shift(1). Each bar's vol*spread < previous shifted max.
+_BG_BARS = [(105.0, 105.2, 104.8, 105.0, 10.0 - i * 0.5) for i in range(12)]
+
+
 # A single bull climax at low=100 (big body + volume), then quiet bars.
 def _bull_climax_bar():
     return (99.0, 101.5, 100.0, 101.0, 1000.0)  # o,h,l,c,v -> bull, low=100
@@ -96,7 +101,7 @@ def test_record_levels_idempotent(db):
 
 def test_vector_tracker_new(db):
     quiet = [(105.0, 105.2, 104.8, 105.0, 1.0)] * 4   # above the recovery zone
-    f = _vec_frame([_bull_climax_bar()] + quiet)
+    f = _vec_frame(_BG_BARS + [_bull_climax_bar()] + quiet)
     stats = vector_tracker.update_vectors(f, symbol="ETHUSDT", timeframe="1h")
     assert stats["new"] == 1
     rows = db.query("SELECT * FROM unrecovered_vectors WHERE symbol='ETHUSDT' AND active=1")
@@ -105,9 +110,10 @@ def test_vector_tracker_new(db):
 
 
 def test_vector_recovery_bull(db):
-    # Bull climax low=100; a later bar dips to 100.2 (within 0.3% -> recovered).
-    dip = [(100.5, 100.7, 100.2, 100.6, 1.0)]
-    f = _vec_frame([_bull_climax_bar()] + dip + [(105.0, 105.2, 104.8, 105.0, 1.0)])
+    # Bull climax body = open 99, close 101 -> body_top=101, body_bot=99.
+    # Recovery requires BOTH sides traded through: high >= 101 AND low <= 99.
+    dip = [(98.0, 101.5, 98.5, 100.0, 1.0)]  # high 101.5 >= 101 AND low 98.5 <= 99
+    f = _vec_frame(_BG_BARS + [_bull_climax_bar()] + dip + [(105.0, 105.2, 104.8, 105.0, 1.0)])
     stats = vector_tracker.update_vectors(f, symbol="SOLUSDT", timeframe="1h")
     assert stats["recovered"] == 1
     rows = db.query("SELECT * FROM unrecovered_vectors WHERE symbol='SOLUSDT'")
@@ -117,9 +123,10 @@ def test_vector_recovery_bull(db):
 
 
 def test_vector_no_recovery_bull(db):
-    # Bull climax low=100; lowest later bar is 102 (out of the 0.3% zone).
+    # Bull climax body = open 99, close 101 -> body_top=101, body_bot=99.
+    # No recovery: later bars never dip below body_bot (99).
     far = [(102.5, 102.7, 102.0, 102.4, 1.0)] * 3
-    f = _vec_frame([_bull_climax_bar()] + far)
+    f = _vec_frame(_BG_BARS + [_bull_climax_bar()] + far)
     stats = vector_tracker.update_vectors(f, symbol="ADAUSDT", timeframe="1h")
     assert stats["recovered"] == 0
     rows = db.query("SELECT * FROM unrecovered_vectors WHERE symbol='ADAUSDT'")

@@ -64,6 +64,27 @@ def test_neutral_on_declining_volume():
     assert (out["vector"].iloc[1:] == "neutral").all()
 
 
+def test_shift1_excludes_current_bar():
+    """The lookback window must exclude the current bar (shift(1)).
+
+    With shift(1), avg_volume at bar 20 = mean of previous 10 bars = 100.
+    The bar's own volume (150) does NOT inflate the average. 150 < 2*100 = 200
+    so NOT climax by the volume test. And we keep vol*spread below the
+    climax_product by giving the spike bar a tiny spread so its vol_spread
+    stays under the previous max.
+    """
+    df = _base_frame(n=20, vol=100.0)
+    # Spike volume to 150 (1.5x) but shrink spread so vol*spread < prev max
+    df.loc[df.index[-1], "volume"] = 150.0
+    df.loc[df.index[-1], "high"] = 10.01   # spread = 0.01
+    df.loc[df.index[-1], "low"] = 10.0
+    out = pvsra_vector_candles(df)
+    # vol_spread = 150 * 0.01 = 1.5, prev max = 100 * 2.0 = 200 → not climax
+    # volume = 150 >= 1.5 * 100 → rising
+    assert not out["is_climax"].iloc[-1], "150 vol with tiny spread should not be climax"
+    assert out["is_rising"].iloc[-1], "150 vol should be rising (>=1.5x of 100)"
+
+
 def test_missing_columns_raises():
     try:
         pvsra_vector_candles(pd.DataFrame({"open": [1.0]}))

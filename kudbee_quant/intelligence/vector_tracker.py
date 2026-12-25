@@ -1,8 +1,8 @@
-"""Vector Candle Tracker — persists unrecovered PVSRA climax bars to D1.
+"""Vector Candle Tracker — persists unrecovered PVSRA vectors to D1.
 
-An "unrecovered" climax candle is a price magnet:
-  - bull_climax body that price has NOT revisited = unfilled demand zone
-  - bear_climax body that price has NOT revisited = unfilled supply zone
+An "unrecovered" vector candle is a price magnet (all four types tracked):
+  - bullish vectors whose body has NOT been revisited = demand zone
+  - bearish vectors whose body has NOT been revisited = supply zone
 
 Updated every scan run:
   1. Upsert new climax candles (INSERT OR IGNORE).
@@ -10,9 +10,9 @@ Updated every scan run:
   3. Mark recovered ones (active=0, recovery_price, recovered_at).
   4. Update days_open on all still-active vectors.
 
-Recovery definition (within RECOVERY_TOLERANCE = 0.3%):
-  bull_climax at candle_low X : recovered when a later bar's LOW  <= X * (1 + tol)
-  bear_climax at candle_high Y: recovered when a later bar's HIGH >= Y * (1 - tol)
+Recovery definition (canonical Traders Reality):
+  Zone = candle BODY (min/max of open,close).
+  Recovered when price has traded through BOTH top AND bottom of the body.
 
 NEVER touches trading logic — it only reads pvsra_vector_candles() output.
 """
@@ -24,7 +24,9 @@ import pandas as pd
 
 from .d1_client import d1_execute, d1_query
 
-RECOVERY_TOLERANCE = 0.003  # 0.3% — price considered "at" the candle zone
+VECTOR_TYPES = {"bull_climax", "bear_climax", "bull_rising", "bear_rising"}
+BULLISH_TYPES = {"bull_climax", "bull_rising"}
+BEARISH_TYPES = {"bear_climax", "bear_rising"}
 
 
 def update_vectors(df: pd.DataFrame, symbol: str, timeframe: str = "1h") -> dict:
@@ -35,12 +37,11 @@ def update_vectors(df: pd.DataFrame, symbol: str, timeframe: str = "1h") -> dict
     from kudbee_quant.signals.pvsra import pvsra_vector_candles
     vec_df = pvsra_vector_candles(df)
 
-    climax_types = {"bull_climax", "bear_climax"}
-    climaxes = vec_df[vec_df["vector"].isin(climax_types)].copy()
+    vectors = vec_df[vec_df["vector"].isin(VECTOR_TYPES)].copy()
 
-    # 1. Upsert new climax candles.
+    # 1. Upsert new vector candles (all four types).
     new_count = 0
-    for _, row in climaxes.iterrows():
+    for _, row in vectors.iterrows():
         result = d1_execute("""
             INSERT OR IGNORE INTO unrecovered_vectors
               (symbol, timeframe, candle_time, candle_type,
@@ -56,8 +57,10 @@ def update_vectors(df: pd.DataFrame, symbol: str, timeframe: str = "1h") -> dict
             new_count += 1
 
     # 2. Check active vectors for recovery against LATER bars.
+    # Canonical TR: zone = candle BODY (min/max of open,close).
+    # Recovered when price has traded through BOTH the top AND bottom.
     active = d1_query("""
-        SELECT id, candle_type, candle_high, candle_low, candle_time
+        SELECT id, candle_type, body_open, body_close, candle_time
         FROM unrecovered_vectors
         WHERE symbol = ? AND timeframe = ? AND active = 1
     """, [symbol, timeframe])
@@ -69,21 +72,18 @@ def update_vectors(df: pd.DataFrame, symbol: str, timeframe: str = "1h") -> dict
         if future.empty:
             continue
 
-        if v["candle_type"] == "bull_climax":
-            # Recovery = price dips back to the candle-low zone.
-            threshold = v["candle_low"] * (1 + RECOVERY_TOLERANCE)
-            hits = future[future["low"] <= threshold]
-            recovered = not hits.empty
-            rec_price = float(hits["low"].min()) if recovered else None
-        else:  # bear_climax
-            # Recovery = price pops back to the candle-high zone.
-            threshold = v["candle_high"] * (1 - RECOVERY_TOLERANCE)
-            hits = future[future["high"] >= threshold]
-            recovered = not hits.empty
-            rec_price = float(hits["high"].max()) if recovered else None
+        body_top = max(v["body_open"], v["body_close"])
+        body_bot = min(v["body_open"], v["body_close"])
+
+        top_hit = future[future["high"] >= body_top]
+        bot_hit = future[future["low"] <= body_bot]
+        recovered = not top_hit.empty and not bot_hit.empty
 
         if recovered:
-            rec_bar = str(hits["timestamp"].min())
+            rec_ts_top = top_hit["timestamp"].min()
+            rec_ts_bot = bot_hit["timestamp"].min()
+            rec_bar = str(max(rec_ts_top, rec_ts_bot))
+            rec_price = float(bot_hit["low"].min()) if v["candle_type"] in BULLISH_TYPES else float(top_hit["high"].max())
             d1_execute("""
                 UPDATE unrecovered_vectors
                 SET active = 0, recovery_price = ?, recovered_at = ?
