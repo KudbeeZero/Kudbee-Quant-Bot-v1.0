@@ -3085,3 +3085,8 @@ Net R/trade: current +0.0846, vote removed +0.0872, flipped +0.0869, flipped onl
 extremes +0.0832 (all p >= 0.26, none better in all three windows). Total R is highest with the
 current vote. The vector vote adds nothing measurable either way. This tests only the vote, not
 his full method (sessions, levels, zone reactions).
+
+## §105 · Hourly trade detail (2026-12-25)
+
+After each hourly summary a second, silent message lists every open/pending trade with its factor
+votes and one rotating strategy note. On by default; `/disable hourly_detail` turns it off.

@@ -13,7 +13,7 @@ import re
 import time
 from typing import TYPE_CHECKING
 
-from .explain import factor_lines, zone_line
+from .explain import factor_lines, hourly_detail, zone_line
 from .telegram import send_telegram, telegram_enabled
 
 if TYPE_CHECKING:  # type-only import; no runtime cost / cycle
@@ -423,9 +423,27 @@ def notify_summary(only_if_open: bool = False) -> bool:
         text = format_summary(report, record=record or None, realized_today=realized,
                               schedule_health=health, delta_line=delta_line)
         test_line = test_book_line(j.predictions)
-        return send_telegram(f"{text}\n{test_line}" if test_line else text)
+        sent = send_telegram(f"{text}\n{test_line}" if test_line else text)
+        if not only_if_open:
+            _send_hourly_detail(j, report)
+        return sent
     except Exception:  # noqa: BLE001 — a summary failure must not break the run
         return False
+
+
+def _send_hourly_detail(journal, report) -> None:
+    """Silent follow-up to the hourly read. On unless /disable hourly_detail. Never raises."""
+    try:
+        from ..config.feature_toggles import is_enabled
+        from ..journal import main_book
+        if not is_enabled("hourly_detail", default=True):
+            return
+        now = {t["id"]: t.get("unrealized_r") for t in report.get("trades", [])}
+        hour = datetime.datetime.now(datetime.timezone.utc).hour
+        send_telegram(hourly_detail(main_book(journal.predictions), now, hour),
+                      disable_notification=True)
+    except Exception:  # noqa: BLE001 — detail must never break the summary
+        pass
 
 
 def notify_scan_blocked(event_name: str, hours_until: float) -> bool:
