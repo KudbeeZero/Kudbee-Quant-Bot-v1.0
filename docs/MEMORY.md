@@ -2963,3 +2963,50 @@ Owner on a phone, can't run wrangler → made the remaining fixes tap-only. Brai
 - **2026-12-19:** re-ran `worker-deploy.yml` (version `f68ca9e1`); log: `WORKER_GH_TOKEN
   not set`. 16 days, zero Worker dispatches. Verify the secret exists via the deploy
   log line `set GH_TOKEN` — the agent proxy blocks listing repo secrets.
+
+## §98 · Cloudflare Worker trigger RETIRED + Telegram scheduler line de-nagged (2026-12-25)
+
+Owner: "I don't want to worry about the Cloudflare worker. I want to focus on what's
+working." Brain region: 🫀 Brainstem (trigger).
+
+- **Source of the error spam:** the Worker's `GH_TOKEN` was dead (§97), so each hourly tick
+  got three 401s and sent one "workflow dispatch FAILED" alert. It has started zero scans
+  since at least 2026-11-03, so turning it off costs no coverage.
+- **Fix:** `crons = []` in `wrangler.toml` (an explicit empty list clears the deployed
+  schedule; omitting the key leaves it). Guard: `test_worker_cron_is_retired`.
+- **Scheduler line:** "79% dropped — deploy the external trigger" meant "scans ran in 5 of
+  24 clock-hours", NOT dropped trades. It now reads `⏱ Last scan 1m ago • scanned in 5 of
+  the last 24 hours`; ⚠️ appears only past 12h without a scan (was 75 min, or 2h in
+  `telegram-heartbeat.yml`), because 4-7h gaps are GitHub's normal delivery here.
+- **Accepted cost:** ~3-5 scans/day, so setups that form and expire between scans are never
+  logged and the W1 sample stays scheduler-biased (§96).
+
+## §99 · What the live trades can and can't tell us + 400k fresh candles: core edge real but thin, no filter survives, missed scans cost the most (2026-12-25)
+
+Owner asked for a better strategy from the live data. Brain region: 🧭 Anterior cingulate
+(measurement honesty). Read-only; **no live rule changed**. Scripts: `journal_edge_study.py`,
+`fresh_window_test.py`, `variant_search.py`, `runner_check.py` (all in `scripts/`).
+
+- **Live journal alone can't tune anything.** Current-rules era = 996 unique trades (171
+  signals were logged by BOTH books, so §97's n=1061 double-counts). Net −0.019R, CI
+  [−0.21, +0.18] resampling days. 61 slices found on Jul-Aug kept their sign on Sep-Dec 52%
+  of the time (a coin flip). Seeing a true +0.10R edge needs ~7,600 trades.
+- **50%-bucket-only (CROSSROADS W1b): REJECTED.** It looked great live (+0.097R vs −0.200R,
+  p=0.004, all five months) and agreed with §41, but failed on 2019-01→2022-05 +
+  2022-09→2024-05 (n=14,949): −0.024R vs 60%+, p=0.80. Don't re-propose.
+- Also failed there: 4+ coins at once, London shorts, after-a-loss. **Weekend entries** were
+  worse (−0.10R, p=0.02), short of the pre-set p<0.01, and skipping them hurt 2024-26.
+- **Core rules on that fresh history: +0.095R net** of taker fees, CI [+0.048, +0.142],
+  fill-candle stops counted. Positive every year but thin lately: 2019-22 ≈ +0.10 to +0.15R,
+  2023-24 ≈ +0.015R. Look-ahead check on signals: 0/2880 mismatches.
+- **Fill-candle blind spot (X4) sized:** 3.7% of trades; flatters net by ~0.014R.
+- **12 rule variants**, chosen on 2019-22, judged on two later windows: the pick (2.5-ATR
+  stop, 2R, 48h) lost to the live rules in both. No change adopted.
+- **LEAD, not proven: let winners run (no 3R cap, 72h time exit, same stop).** More total R in
+  all three windows and on 10/10 coins; +551R over the two later windows (p=0.045, noticed
+  after the fact). But: 22% win rate, bigger drawdowns in two of three windows, only +83R of
+  that remains without its best 5 weeks, and it trailed in 2022 and 2026.
+- **Live tracks the backtest** in the same months (Jul −0.30/−0.11, Aug −0.02/+0.03, Sep
+  +0.31/+0.30, Nov +0.21/+0.27, Dec +0.12/+0.35), so execution isn't broken. But since
+  September live logged 365 trades vs 699 available: ~+83R vs ~+211R in the backtest. **Missed
+  scans are the largest gap we can measure.** (Backtest assumes every touched limit fills.)

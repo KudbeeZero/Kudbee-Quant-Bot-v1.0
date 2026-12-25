@@ -26,7 +26,7 @@ def test_full_coverage_is_healthy():
     h = health_from_history(_hours_back(24), now=NOW)
     assert h["runs_24h"] == 24 and h["drop_pct"] == 0.0 and not h["stale"]
     line = health_line(h)
-    assert line.startswith("⏱ Runs:") and "24/24h covered" in line
+    assert line.startswith("⏱ Last scan") and "24 of the last 24 hours" in line
 
 
 def test_distinct_hours_not_inflated_by_dense_retries():
@@ -37,25 +37,29 @@ def test_distinct_hours_not_inflated_by_dense_retries():
     assert h["runs_24h"] == 1
 
 
-def test_dropped_runs_flag_warning():
-    # only 9 of the last 24 hours had a run -> 62% dropped -> warn + deploy hint
+def test_low_coverage_is_reported_without_warning():
+    # 9 of 24 hours is normal for GitHub's cron (§98): state it, don't warn or nag
     h = health_from_history(_hours_back(9), now=NOW)
     assert h["runs_24h"] == 9
     assert round(h["drop_pct"], 2) == round(1 - 9 / 24, 2)
     line = health_line(h)
-    assert line.startswith("⚠️ Scheduler gap")
-    assert "9/24h covered" in line and "dropped" in line
-    assert "external trigger" in line
+    assert line.startswith("⏱ Last scan")
+    assert "9 of the last 24 hours" in line
+    assert "⚠️" not in line and "cloudflare" not in line
 
 
 def test_stale_gap_warns_even_with_recent_coverage():
-    # every run is >=3h old -> latest run 3h ago -> stale, even though the
-    # earlier part of the day was covered
-    hist = [(NOW - timedelta(hours=3) - timedelta(minutes=60 * i)).isoformat()
+    # latest run 13h ago -> stale, even though the earlier part of the day was covered
+    hist = [(NOW - timedelta(hours=13) - timedelta(minutes=60 * i)).isoformat()
             for i in range(24)]
     h = health_from_history(hist, now=NOW)
-    assert h["gap_min"] >= 175 and h["stale"] is True
-    assert health_line(h).startswith("⚠️ Scheduler gap")
+    assert h["gap_min"] >= 775 and h["stale"] is True
+    assert health_line(h).startswith("⚠️ No scan for 13h00m")
+
+
+def test_normal_github_gap_is_not_stale():
+    h = health_from_history([(NOW - timedelta(hours=7)).isoformat()], now=NOW)
+    assert h["stale"] is False
 
 
 def test_gap_formatting_minutes_and_hours():
@@ -88,6 +92,6 @@ def test_summary_includes_health_line_when_passed():
     report = {"portfolio": {"total_open": 0, "total_unrealized_r": 0.0}, "trades": []}
     health = health_from_history(_hours_back(9), now=NOW)   # dropping
     out = format_summary(report, schedule_health=health)
-    assert "Scheduler gap" in out
+    assert "Last scan" in out
     # absent health -> no line, back-compat
-    assert "Scheduler" not in format_summary(report)
+    assert "Last scan" not in format_summary(report)

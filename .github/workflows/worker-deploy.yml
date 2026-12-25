@@ -1,5 +1,8 @@
 name: Deploy Cloudflare cron Worker
 
+# RETIRED 2026-12-25 (§98): wrangler.toml now has `crons = []`, so deploying turns the
+# hourly trigger OFF. Kept so it can be revived; the notes below describe that setup.
+#
 # Phone-friendly replacement for running `wrangler deploy` on a laptop (§97).
 # The Worker is the reliable hourly trigger for the paper scan; it went dark after the
 # 2026-11-03 workflow rename because nothing redeployed it. This workflow redeploys it
@@ -86,6 +89,6 @@ jobs:
       - name: What to check next
         if: steps.gate.outputs.configured == 'true'
         run: |
-          echo "Deployed. Within the next hour, Actions -> 'Forward paper trades' should show a"
-          echo "run with event 'workflow_dispatch'. If instead Telegram gets a 'dispatch FAILED"
-          echo "401' alert, the Worker's GH_TOKEN is stale: set WORKER_GH_TOKEN and re-run this."
+          echo "Deployed. The hourly cron is retired (crons = [] in wrangler.toml), so the Worker"
+          echo "should send no more 'dispatch FAILED' Telegram alerts. The deploy log above should"
+          echo "list no 'schedule:' line."
