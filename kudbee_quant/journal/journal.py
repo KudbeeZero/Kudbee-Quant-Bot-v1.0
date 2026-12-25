@@ -76,6 +76,8 @@ class Prediction:
     atr_at_entry: float | None = None
     # unrecovered vector zone within 2 ATR ahead at signal time (§102); record only.
     zone_ahead: bool | None = None
+    # each confluence factor's vote at signal time (+1 / 0 / -1); record only.
+    factors: dict | None = None
 
     def __post_init__(self):
         if self.kind not in KINDS:

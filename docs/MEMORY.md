@@ -3066,3 +3066,22 @@ journal had quoted all-time as −75R; that is before fees, and after fees it is
 - Owner asked (2026-12-25) to record it: new 1h crypto paper trades carry `zone_ahead` (journal + trades.csv),
   computed on 10k bars. It changes no trading decision. Re-judge only on trades tagged from now on.
 - Untested: higher-timeframe zones, zones stacked in one band, zone + FVG overlap.
+
+## §103 · Telegram commands answered hourly (2026-12-25)
+
+No webhook is registered (Fly not deployed: no `FLY_API_TOKEN`), so `telegram-poll.yml` is the only
+command path. Its 4-hourly cron was often late or skipped. The hourly scan clock now starts it
+after each scan dispatch. A push to the clock script takes effect only when the running clock job
+hands over (up to ~6h), or if that run is cancelled and restarted.
+
+Added `/trades` (full detail per open trade) and `/strategy`; new trades record each factor's
+vote (`factors`). Open question: Tino reads a green vector at the highs as NOT a buy (third-party
+digest quote); our `v_vector` vote counts every bull climax as long.
+
+## §104 · Vector vote read Tino's way: no difference, unchanged (2026-12-25)
+
+`scripts/vector_vote_study.py`, 10 coins, 1h, three windows, fill-candle stops and taker fees.
+Net R/trade: current +0.0846, vote removed +0.0872, flipped +0.0869, flipped only at 24-bar
+extremes +0.0832 (all p >= 0.26, none better in all three windows). Total R is highest with the
+current vote. The vector vote adds nothing measurable either way. This tests only the vote, not
+his full method (sessions, levels, zone reactions).

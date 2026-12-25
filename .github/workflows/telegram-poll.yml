@@ -19,7 +19,8 @@ name: Telegram command polling (no-server slash commands)
 #   * /scan works too: GITHUB_TOKEN with actions:write fires the paper-trade
 #     workflow_dispatch.
 #
-# Latency is the cron interval (GitHub cron is best-effort — expect ~10-20 min).
+# The hourly scan clock starts this every hour (scripts/hourly_clock.sh, §103), so a
+# command normally waits up to about an hour. The cron below is only a backup.
 # Silent no-op without the TELEGRAM_* secrets.
 # Updated 2026-09-29: schedule reduced from every 10 minutes to every 4 hours.
 

@@ -29,6 +29,8 @@ from pathlib import Path
 from .alert_inbox import inbox_entry, log_alert, push_inbox_entry
 from .intelligence import local_store
 from .intelligence.d1_client import d1_query
+from .notifications.explain import strategy_text, trade_detail
+from .notifications.notify import _nearby_vectors
 from .journal import TradeJournal, main_book
 from .notifications import send_telegram
 from .notifications.notify import _g, format_summary
@@ -82,6 +84,22 @@ def cmd_positions(journal: TradeJournal, client=None) -> str:
     report = open_trades_report(journal, client)
     lines = _position_lines(report, journal)
     return "📋 Open positions:\n" + "\n".join(lines) if lines else "No open positions."
+
+
+def cmd_trades(journal: TradeJournal, client=None) -> str:
+    """/trades — every open and pending trade with its full reasoning."""
+    live = [p for p in main_book(journal.predictions)
+            if p.status in ("open", "pending") and p.kind == "bracket"]
+    if not live:
+        return "No open or pending trades."
+    try:
+        now = {t["id"]: t.get("unrealized_r")
+               for t in open_trades_report(journal, client).get("trades", [])}
+    except Exception:  # noqa: BLE001 — live prices are optional
+        now = {}
+    blocks = [trade_detail(p, now.get(p.id), _nearby_vectors(p.symbol, p.entry)) for p in live]
+    return "\n\n".join([f"📋 {len(live)} open/pending — full detail", *blocks,
+                        "/strategy explains the rules."])
 
 
 def cmd_score(journal: TradeJournal) -> str:
@@ -464,6 +482,8 @@ def cmd_help() -> str:
             "/score — today's closed trades\n"
             "/positions — full open book\n"
             "/brief — compact intelligence snapshot\n"
+            "/trades — full detail and reasons for each open trade\n"
+            "/strategy — the rules, why, what tests show, Tino quote\n"
             "/gates — manual-pause, drawdown breaker + feature toggles\n"
             "/recap — weekly performance recap (by-day + top trades)\n"
             "/pnl 7d|30d — realized R over the last N days\n"
@@ -653,6 +673,8 @@ def dispatch(text: str, chat_id: str, journal: TradeJournal | None = None) -> st
         "/score": lambda: cmd_score(j),
         "/positions": lambda: cmd_positions(j),
         "/brief": lambda: cmd_brief(j),
+        "/trades": lambda: cmd_trades(j),
+        "/strategy": lambda: strategy_text(),
         "/gates": lambda: cmd_gates(j),
         "/recap": lambda: cmd_recap(text, j),
         "/pnl": lambda: cmd_pnl(text, j),

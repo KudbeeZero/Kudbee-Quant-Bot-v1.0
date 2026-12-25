@@ -16,6 +16,7 @@ GH = """#!/usr/bin/env bash
 case "$*" in
   *status=pending*) echo "${FAKE_PENDING:-0}" ;;
   *per_page=1*) echo "$FAKE_LAST" ;;
+  *telegram-poll*) echo "$(cat "$FAKE/now") $*" >> "$FAKE/calls"; exit "${FAKE_POLL_FAIL:-0}" ;;
   *dispatches*) echo "$(cat "$FAKE/now") $*" >> "$FAKE/calls"; exit "${FAKE_FAIL:-0}" ;;
 esac
 """
@@ -40,7 +41,9 @@ def clock(tmp_path):
         out = []
         for c in calls:
             t = datetime.fromtimestamp(int(c.split()[0]), timezone.utc).strftime("%H:%M")
-            out.append((t, "scan" if "paper-trade-confluence.yml" in c else "handover"))
+            kind = ("scan" if "paper-trade-confluence.yml" in c
+                    else "poll" if "telegram-poll.yml" in c else "handover")
+            out.append((t, kind))
         return r, out
     return run
 
@@ -48,13 +51,19 @@ def clock(tmp_path):
 def test_scans_two_minutes_past_every_hour_then_hands_over(clock):
     r, calls = clock()
     assert r.returncode == 0, r.stderr
-    assert calls == [("10:30", "scan"), ("11:02", "scan"), ("12:02", "scan"), ("13:02", "scan"),
-                     ("14:02", "scan"), ("15:02", "scan"), ("15:02", "handover")]
+    hours = ["10:30", "11:02", "12:02", "13:02", "14:02", "15:02"]
+    assert calls == [(t, k) for t in hours for k in ("scan", "poll")] + [("15:02", "handover")]
 
 
 def test_does_not_repeat_an_hour_already_scanned(clock):
     _, calls = clock(FAKE_LAST="2026-12-25T10:02:10Z")
     assert calls[0] == ("11:02", "scan")
+
+
+def test_a_failing_poll_does_not_stop_the_clock(clock):
+    r, calls = clock(FAKE_POLL_FAIL="1")
+    assert r.returncode == 0 and calls[-1] == ("15:02", "handover")
+    assert sum(kind == "scan" for _, kind in calls) == 6
 
 
 def test_waiting_copy_takes_over_instead_of_a_second_one(clock):
@@ -72,7 +81,7 @@ def test_a_dead_token_stops_instead_of_looping(clock):
 def test_names_and_time_limits_match_the_workflows():
     sh = (ROOT / "scripts" / "hourly_clock.sh").read_text()
     wf = (WF / "hourly-clock.yml").read_text()
-    for name in ("paper-trade-confluence.yml", "hourly-clock.yml"):
+    for name in ("paper-trade-confluence.yml", "hourly-clock.yml", "telegram-poll.yml"):
         assert name in sh and "workflow_dispatch:" in (WF / name).read_text()
     assert "actions: write" in wf
     # The script must end well before the job timeout, which must be under GitHub's 6h.
