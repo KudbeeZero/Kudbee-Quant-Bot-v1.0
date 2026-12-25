@@ -3090,3 +3090,13 @@ his full method (sessions, levels, zone reactions).
 
 After each hourly summary a second, silent message lists every open/pending trade with its factor
 votes and one rotating strategy note. On by default; `/disable hourly_detail` turns it off.
+
+## §106 · Outside-the-box confluences: none adopted (2026-12-25)
+
+`scripts/confluence_lab.py`, 1h top-10, live rules, fill-candle stops, taker fees. Eight tests
+fixed in advance on 2019 to 2024-06 (14,941 trades, bar p<0.05/8 and same sign in both windows):
+relative strength +0.033R, market breadth +0.055, BTC-aligned -0.120, big average trade size +0.055,
+clean trend -0.026, high volatility -0.009, flow absorption -0.034, stretched-from-800-EMA +0.040.
+None passed. BTC alignment looked backwards (against BTC better, seen after the run), so it got one
+holdout test (2024-06 to 2026-12): it reversed (against -0.022R vs with +0.091R, p=0.95). Rejected.
+**Lesson:** an effect found after looking needs the holdout; this one flipped. Don't re-add these.
