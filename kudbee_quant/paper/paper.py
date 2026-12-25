@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import logging
 
-from ..confluence.stack import KILLZONE_GATE_FLAGS, confluence_score
+from ..confluence.stack import KILLZONE_GATE_FLAGS, confluence_score, factor_votes
 from ..ingest import RouterClient
 from ..ingest.router import parse_spec
 from ..intelligence.event_calendar import (
@@ -398,9 +398,10 @@ def paper_scan(
         tp1 = (limit + direction * sd * tp1_r) if tp1_r is not None else None
         side = "long" if direction > 0 else "short"
         zone = None if is_tradfi else zone_ahead(client, sym, interval, direction, atr)
+        factors = {k: int(v) for k, v in factor_votes(f).iloc[-1].items()}
         pred = Prediction(
             symbol=sym, kind="bracket", level=limit, entry=limit, stop=stop,
-            zone_ahead=zone,
+            zone_ahead=zone, factors=factors,
             target=target, direction=direction, target_r=target_r,
             tp1=tp1, tp1_frac=tp1_frac, be_after_tp1=be_after_tp1,
             trailing_atr=trailing_atr,

@@ -82,6 +82,9 @@ jobs:
               "commands": [
                 {"command": "status",    "description": "Open positions + today at a glance"},
                 {"command": "score",     "description": "Scorecard: win rate, expectancy, R"},
+                {"command": "brief",     "description": "Compact intelligence snapshot"},
+                {"command": "trades",    "description": "Open trades: full detail and why"},
+                {"command": "strategy",  "description": "Rules, why, test results, Tino quote"},
                 {"command": "positions",  "description": "List every open/pending trade"},
                 {"command": "gates",     "description": "Experiment-gate readings (DXY, drawdown...)"},
                 {"command": "recap",     "description": "Weekly performance recap"},
@@ -93,7 +96,7 @@ jobs:
                 {"command": "enable",    "description": "Turn a Telegram feature on (admin)"},
                 {"command": "disable",   "description": "Turn a Telegram feature off (admin)"},
                 {"command": "levels",    "description": "TR levels for a symbol"},
-                {"command": "history",   "description": "Closed-trade history (7d|30d)"},
+                {"command": "history",   "description": "Daily open + Asia high/low for a symbol"},
                 {"command": "vectors",   "description": "Unrecovered PVSRA vectors"},
                 {"command": "help",      "description": "List all commands"}
               ]

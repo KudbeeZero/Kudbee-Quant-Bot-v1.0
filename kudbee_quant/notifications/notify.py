@@ -13,6 +13,7 @@ import re
 import time
 from typing import TYPE_CHECKING
 
+from .explain import factor_lines, zone_line
 from .telegram import send_telegram, telegram_enabled
 
 if TYPE_CHECKING:  # type-only import; no runtime cost / cycle
@@ -553,6 +554,12 @@ def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
         why = _why_fired(trade.get("note"), trade.get("setup"))
         if why:
             parts += ["", "Why this fired:", *why]
+        side_sign = 1 if side == "LONG" else -1
+        detail = factor_lines(trade.get("factors"), side_sign)
+        if (z := zone_line(trade.get("zone_ahead"))):
+            detail.append(z)
+        if detail:
+            parts += ["", *detail]
         nearby = _nearby_vectors(trade["symbol"], entry)
         if nearby:
             parts += ["", "Nearby vectors:", *nearby]
@@ -649,6 +656,7 @@ def _is_fresh_event(event_ms: "int | None", *, now_ms: "float | None" = None) ->
 def _open_alert_dict(p) -> dict:
     """Translate a just-logged ``Prediction`` into the open-alert payload."""
     return {
+        "factors": getattr(p, "factors", None), "zone_ahead": getattr(p, "zone_ahead", None),
         "id": getattr(p, "id", None),
         "symbol": p.symbol,
         "direction": "LONG" if (p.direction or 0) > 0 else "SHORT",

@@ -6,7 +6,9 @@
 # starts the scan, and after ~5h20m (GitHub ends jobs at 6h) hands over to a fresh copy
 # of itself. If the chain ever breaks, hourly-clock.yml's cron restarts it.
 #
-# It only starts the scan workflow. It never trades, scans or writes data itself.
+# Each hour it also starts the Telegram command poll, so slash commands get answered (§103).
+#
+# It only starts workflows. It never trades, scans or writes data itself.
 # To stop it: GitHub -> Actions -> "Hourly scan clock" -> ... -> Disable workflow,
 # then cancel the run in progress.
 set -uo pipefail
@@ -14,6 +16,7 @@ set -uo pipefail
 REPO="${GITHUB_REPOSITORY:?}"
 SCAN="${CLOCK_SCAN_WORKFLOW:-paper-trade-confluence.yml}"
 SELF="${CLOCK_SELF_WORKFLOW:-hourly-clock.yml}"
+POLL="${CLOCK_POLL_WORKFLOW:-telegram-poll.yml}"
 MAX_SECONDS="${CLOCK_MAX_SECONDS:-19200}"
 MAX_MISSES=3          # hours in a row we may fail to start a scan before giving up
 export TZ=UTC
@@ -36,10 +39,17 @@ scanned_this_hour() {
   [ "${last:0:13}" = "$(printf '%(%Y-%m-%dT%H)T' "$(now)")" ]
 }
 
+# One try only: a failed poll must never delay a scan or stop the clock.
+poll() {
+  gh api -X POST "repos/$REPO/actions/workflows/$POLL/dispatches" -f ref=main \
+    || echo "::warning::could not start the Telegram poll"
+}
+
 misses=0
 scan() {
   if dispatch "$SCAN"; then
     misses=0; echo "$(printf '%(%F %H:%M)T' "$(now)") UTC: scan started"
+    poll
   else
     misses=$((misses + 1)); echo "::warning::could not start the scan ($misses in a row)"
     # Exit red WITHOUT handing over, so a broken token can't loop. The cron retries later.
