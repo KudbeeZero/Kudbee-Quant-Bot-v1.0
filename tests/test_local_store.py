@@ -1,8 +1,8 @@
 """Tests for the local-JSON intelligence fallback (intelligence/local_store.py).
 
-Pins the 2026-12-02 /vectors fix: the store must hold only still-UNRECOVERED climax
-candles, with real zones (the candle's own high/low), using the same recovery rule as
-the D1 tracker — not the 50 oldest climaxes with blank zones.
+Pins vector tracking: the store must hold only still-UNRECOVERED vector candles
+(all 4 types), with body-based zones, using the canonical TR recovery rule
+(both sides of body traded through) — matching the D1 tracker.
 """
 from __future__ import annotations
 
@@ -27,25 +27,34 @@ def _frame(rows):
 
 
 def test_recovered_vectors_are_dropped_and_zones_are_real():
+    # Recovery = BOTH sides of BODY traded through.
+    # Bar 0: bull_climax, body=(100,109). top hit at bar 2 (h=130>=109),
+    #   bot hit at bar 1 (l=99<=100) -> RECOVERED.
+    # Bar 2: bull_climax, body=(120,129). top hit at bar 3 (h=131>=129),
+    #   but bot never hit (all later lows >= 125 > 120) -> UNRECOVERED.
+    # Bar 4: bear_climax, body=(131,140). top hit at bar 5 (h=140>=140),
+    #   bot hit at bar 5 (l=128<=131) -> RECOVERED.
     df = _frame([
-        (100, 110, 100, 109, "bull_climax"),  # 0: later low 99 <= 100.3 -> RECOVERED
+        (100, 110, 100, 109, "bull_climax"),  # 0: RECOVERED
         (105, 106, 99, 105, None),
-        (120, 130, 119, 129, "bull_climax"),  # 2: later lows stay >= 125 -> UNRECOVERED
+        (120, 130, 119, 129, "bull_climax"),  # 2: UNRECOVERED (only survivor)
         (129, 131, 125, 128, None),
-        (140, 150, 130, 131, "bear_climax"),  # 4: later highs <= 140 -> UNRECOVERED
+        (140, 150, 130, 131, "bear_climax"),  # 4: RECOVERED
         (131, 140, 128, 135, None),
     ])
     ls.persist_vectors(df, "btcusdt")
     rows = ls.get_vectors("BTCUSDT")
-    assert [r["candle_type"] for r in rows] == ["bull_climax", "bear_climax"]
-    bull, bear = rows
+    assert [r["candle_type"] for r in rows] == ["bull_climax"]
+    bull = rows[0]
     assert (bull["candle_low"], bull["candle_high"], bull["body_close"]) == (119.0, 130.0, 129.0)
-    assert bull["days_open"] == 3 and bear["days_open"] == 1
+    assert bull["days_open"] == 3
     assert not any(r["recovered"] for r in rows)
 
 
 def test_bear_recovery_rule_matches_d1_tracker():
-    # bear climax high 100 -> recovered once a later high >= 100*(1-0.003) = 99.7
+    # bear_climax body = min(99,91)=91, max(99,91)=99.
+    # Both-sides recovery: high >= 99 AND low <= 91.
+    # Bar 1: high=99.8 >= 99 (top hit), low=90 <= 91 (bot hit) -> RECOVERED.
     df = _frame([
         (99, 100, 90, 91, "bear_climax"),
         (91, 99.8, 90, 95, None),
@@ -55,8 +64,10 @@ def test_bear_recovery_rule_matches_d1_tracker():
 
 
 def test_keeps_newest_50_unrecovered():
+    # Each bar has body = (p, p*0.99), so body_top = p, body_bot = p*0.99.
+    # Later bars have smaller p values, so highs never reach body_top -> NOT recovered.
     rows = [(p, p, p * 0.99, p * 0.99, "bear_climax") for p in (1000 * 0.98 ** i for i in range(60))]
-    ls.persist_vectors(_frame(rows), "SOLUSDT")   # highs fall 2%/bar > 0.3% tol -> none recovered
+    ls.persist_vectors(_frame(rows), "SOLUSDT")
     out = ls.get_vectors("SOLUSDT")
     assert len(out) == 50
     assert out[-1]["candle_time"].startswith("2026-12-30")  # newest kept, oldest 10 dropped

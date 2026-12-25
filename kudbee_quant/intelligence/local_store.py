@@ -115,36 +115,33 @@ def persist_vectors(vec_df: pd.DataFrame, symbol: str, timeframe: str = "1h",
 
     ``vec_df`` is an OHLCV frame carrying a ``vector`` column (``build_levels`` output
     or ``pvsra_vector_candles`` output; the latter is computed here if absent). The
-    zone is the candle's own high/low/close, and recovery uses the SAME rule as the
-    D1 tracker (``vector_tracker.update_vectors``): a bull climax is recovered once a
-    LATER bar's low reaches ``low * (1 + tol)``; a bear climax once a later high
-    reaches ``high * (1 - tol)``. Only unrecovered candles are stored (newest 50).
-
-    (Bug fixed 2026-12-02: this used to read non-existent ``candle_high``/
-    ``candle_low``/``recovered`` columns, so it stored the 50 OLDEST climaxes —
-    recovered or not — with blank zones, and ``/vectors`` reported them as active.)
+    zone is the candle's BODY (min/max of open,close), and recovery requires BOTH
+    top and bottom of the body traded through — matching the canonical TR rule and
+    the D1 tracker (``vector_tracker.update_vectors``). All four vector types are
+    tracked (climax + rising). Only unrecovered candles are stored (newest 50).
     """
     if vec_df is None or len(vec_df) == 0:
         return
-    from .vector_tracker import RECOVERY_TOLERANCE
+    from .vector_tracker import VECTOR_TYPES
     if "vector" not in vec_df.columns:
         from ..signals.pvsra import pvsra_vector_candles
         vec_df = pvsra_vector_candles(vec_df)
     df = vec_df.reset_index(drop=True)
     ts = pd.to_datetime(df["timestamp"], utc=True)
     today = ts.iloc[-1].normalize()
-    climax_types = {"bull_climax", "bear_climax"}
     rows = []
-    for i in df.index[df["vector"].isin(climax_types)]:
+    for i in df.index[df["vector"].isin(VECTOR_TYPES)]:
         r = df.loc[i]
-        high, low, close = _safe(r.get("high")), _safe(r.get("low")), _safe(r.get("close"))
-        if high is None or low is None:
+        o, c = _safe(r.get("open")), _safe(r.get("close"))
+        high, low = _safe(r.get("high")), _safe(r.get("low"))
+        if o is None or c is None or high is None or low is None:
             continue
+        body_top = max(o, c)
+        body_bot = min(o, c)
         later = df.iloc[i + 1:]
-        if r["vector"] == "bull_climax":
-            recovered = bool((later["low"] <= low * (1 + RECOVERY_TOLERANCE)).any())
-        else:
-            recovered = bool((later["high"] >= high * (1 - RECOVERY_TOLERANCE)).any())
+        top_hit = later[later["high"] >= body_top]
+        bot_hit = later[later["low"] <= body_bot]
+        recovered = not top_hit.empty and not bot_hit.empty
         if recovered:
             continue
         rows.append({
@@ -153,7 +150,7 @@ def persist_vectors(vec_df: pd.DataFrame, symbol: str, timeframe: str = "1h",
             "candle_type": r["vector"],
             "candle_high": high,
             "candle_low": low,
-            "body_close": close,
+            "body_close": c,
             "candle_time": str(r.get("timestamp", "")),
             "days_open": int((today - ts.iloc[i].normalize()).days),
             "recovered": False,
