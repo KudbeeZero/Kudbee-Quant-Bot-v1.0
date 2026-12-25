@@ -3033,3 +3033,17 @@ cingulate (test book). Paper only; core and `_cts` trading rules unchanged.
 - **Bug fixed on the way:** `paper.py` imported `.intelligence` instead of `..intelligence`, so every
   scan silently skipped saving the `/levels` and `/vectors` snapshots.
 - Tests: `tests/test_runner_book.py`, `tests/test_hourly_clock.py` (fake GitHub + fake time).
+
+## §101 · Data files for AI agents (2026-12-25)
+
+Owner wants outside agents to have as much of the bot's data as possible. An agent reading the raw
+journal had quoted all-time as −75R; that is before fees, and after fees it is −267R. Brain region:
+🧭 Anterior cingulate.
+
+- Every scan runs `cli agent-brief` (`kudbee_quant/agent_brief.py`) and commits
+  `data/agent_brief.md`, `data/agent_brief.json` and `data/trades.csv`. `llms.txt` and `README.md`
+  point there.
+- Results come after fees first, split by period, book, coin, side, confluence and month, with a
+  count of unique signals (core and trend log many of the same ones).
+- The repo is public, so these files are too. They add nothing that `data/journal.json` did not
+  already show. Never put keys, balances or real-money positions in them.

@@ -932,6 +932,13 @@ def _notify_summary(args) -> None:
         print("Telegram send failed (check token/chat id).")
 
 
+def _agent_brief(args) -> None:
+    """Write the files AI agents read: data/agent_brief.{md,json} + data/trades.csv (§101)."""
+    from .agent_brief import write
+    for path in write():
+        print(f"wrote {path}")
+
+
 def _record_run(args) -> None:
     """Stamp the run heartbeat and print scheduler health (gap since last run +
     24h coverage). Called once per hourly scan so dropped runs become visible."""
@@ -1443,6 +1450,9 @@ def main() -> None:
     nses = sub.add_parser("notify-session",
                           help="fire a Telegram session-open alert (Asia/London/NY + key levels)")
     nses.set_defaults(func=_notify_session)
+    ab = sub.add_parser("agent-brief",
+                        help="write data/agent_brief.md/.json + data/trades.csv for AI agents to read")
+    ab.set_defaults(func=_agent_brief)
     rr = sub.add_parser("record-run",
                         help="stamp the run heartbeat (data/heartbeat.json) — scheduler-gap visibility")
     rr.set_defaults(func=_record_run)

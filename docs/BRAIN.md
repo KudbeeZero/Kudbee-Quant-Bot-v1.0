@@ -153,7 +153,8 @@ they can never diverge (the §18 structural win).*
   snapshots the Telegram poller reads, §96), `.github/workflows/worker-deploy.yml`
   (phone-tap Worker redeploy, §97), `.github/workflows/hourly-clock.yml` +
   `scripts/hourly_clock.sh` (starts the scan every hour, §100). Guards:
-  `tests/test_workflow_refs.py`, `tests/test_hourly_clock.py`.
+  `tests/test_workflow_refs.py`, `tests/test_hourly_clock.py`. Outward data for AI agents:
+  `kudbee_quant/agent_brief.py` → `data/agent_brief.*`, `data/trades.csv` (§101).
 - **Subsections:** the cron heartbeat, the Telegram afferent/efferent nerves
   (`telegram_commands.py` + `notifications/`, owner-allow-listed, paper-only `/yes`),
   the D1 level-intelligence store (parked until provisioned, §67).

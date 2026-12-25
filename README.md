@@ -5,6 +5,9 @@ markets — built as the deliberate inverse of the viral "AI trading terminal"
 screenshots. No fake Sharpe ratios, no "low risk / huge return" promises. Every
 signal is a hypothesis to be *measured*; risk is reported as loudly as return.
 
+**AI agents:** start with `data/agent_brief.md` (current results after fees, active trades and
+how to read them), then `data/trades.csv` for every trade. Both refresh after each scan.
+
 This repository is one unit:
 
 | Path | What it is |

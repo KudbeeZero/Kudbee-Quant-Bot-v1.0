@@ -148,6 +148,10 @@ jobs:
         # heartbeat is committed below alongside the journal.
         run: python -m kudbee_quant.cli record-run || true
 
+      - name: Write the data files AI agents read
+        # data/agent_brief.md/.json + data/trades.csv, rebuilt from the journal (§101).
+        run: python -m kudbee_quant.cli agent-brief || true
+
       - name: Telegram hourly summary
         # No-op unless the TELEGRAM_* repo secrets are set; trade-open and
         # resolved pings fire from the scan/journal-check steps above (also

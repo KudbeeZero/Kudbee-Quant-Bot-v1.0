@@ -33,7 +33,7 @@ def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _load_history(path: Path) -> list[str]:
+def load_history(path: Path) -> list[str]:
     try:
         data = json.loads(path.read_text())
     except (OSError, ValueError):
@@ -76,7 +76,7 @@ def health_from_history(history: list[str], *, now: datetime | None = None) -> d
 
 def load_health(*, path: Path | None = None, now: datetime | None = None) -> dict:
     """Read-only run-health from the heartbeat file (safe if it doesn't exist)."""
-    return health_from_history(_load_history(path or HEARTBEAT_PATH), now=now)
+    return health_from_history(load_history(path or HEARTBEAT_PATH), now=now)
 
 
 def record_run(*, path: Path | None = None, now: datetime | None = None) -> dict:
@@ -85,7 +85,7 @@ def record_run(*, path: Path | None = None, now: datetime | None = None) -> dict
     real elapsed drop). Best-effort: a write failure returns health and moves on."""
     path = path or HEARTBEAT_PATH
     now = now or _utcnow()
-    history = _load_history(path)
+    history = load_history(path)
     health = health_from_history(history, now=now)   # gap vs the PREVIOUS run
     history.append(now.isoformat())
     history = history[-_KEEP:]
