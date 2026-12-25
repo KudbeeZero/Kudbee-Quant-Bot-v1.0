@@ -86,6 +86,22 @@ class Prediction:
         return datetime.fromisoformat(self.created_at) + timedelta(days=self.deadline_days)
 
 
+# Setup tag of the "let winners run" TEST book (§100). It takes the same signals as the
+# core book, so it must not count toward the headline numbers, the per-coin risk cap,
+# or per-trade pings. It is scored on its own line instead.
+RUNNER_TAG = "_run"
+
+
+def is_test_book(p) -> bool:
+    """True for trades of the silent side-by-side test book (see RUNNER_TAG)."""
+    return (getattr(p, "setup", None) or "").endswith(RUNNER_TAG)
+
+
+def main_book(predictions) -> list:
+    """Every trade except the test book: the list any headline total should count."""
+    return [p for p in predictions if not is_test_book(p)]
+
+
 def venue_of(p: Prediction) -> str:
     """Which fee venue a trade executes on, from its symbol SPEC. ``yahoo:``
     specs are the zero-fee TradFi promo venue (§26); everything else (bare /
@@ -323,10 +339,11 @@ class TradeJournal:
         """Resolved R-bearing record split by fee VENUE — crypto (pays the §25
         taker) vs tradfi (0-fee promo, §26) — reporting expectancy GROSS and NET
         of fees. This is the honest read on whether the zero-fee TradFi book
-        actually keeps net≈gross while the crypto book bleeds the taker."""
+        actually keeps net≈gross while the crypto book bleeds the taker. The test
+        book is left out (see RUNNER_TAG); the scorecard scores it separately."""
         out = {}
         for venue in ("crypto", "tradfi"):
-            ps = [p for p in self.predictions
+            ps = [p for p in main_book(self.predictions)
                   if p.status in ("hit", "miss") and p.outcome_r is not None
                   and venue_of(p) == venue]
             n = len(ps)
@@ -351,9 +368,9 @@ class TradeJournal:
         vs the engine ('bot'). The honest way to know whose edge is whose."""
         out = {}
         for src in ("bot", "human"):
-            rs = [p.outcome_r for p in self.predictions
+            rs = [p.outcome_r for p in main_book(self.predictions)
                   if p.status in ("hit", "miss") and p.source == src and p.outcome_r is not None]
-            hits = sum(1 for p in self.predictions
+            hits = sum(1 for p in main_book(self.predictions)
                        if p.status == "hit" and p.source == src and p.outcome_r is not None)
             n = len(rs)
             out[src] = {"n": n, "hits": hits,
@@ -371,7 +388,7 @@ class TradeJournal:
         rows = [{"t": p.resolved_at or p.created_at, "r": p.outcome_r,
                  "source": p.source, "setup": p.setup or "(unlabeled)",
                  "id": p.id, "symbol": p.symbol, "timeframe": p.timeframe}
-                for p in self.predictions
+                for p in main_book(self.predictions)
                 if p.status in ("hit", "miss") and p.outcome_r is not None]
         return sorted(rows, key=lambda x: x["t"])
 
@@ -382,7 +399,7 @@ class TradeJournal:
         per-venue round-trip fee (§26), plus ``avg_r_per_trade``,
         ``total_net_r`` and ``pct_of_total_trades``. Sorted by ``net_total_r``
         ASCENDING (worst symbols first)."""
-        resolved = [p for p in self.predictions if p.status in ("hit", "miss")]
+        resolved = [p for p in main_book(self.predictions) if p.status in ("hit", "miss")]
         cols = ["symbol", "n", "hits", "hit_rate", "expectancy_r", "total_r",
                 "net_expectancy_r", "net_total_r", "avg_r_per_trade",
                 "total_net_r", "pct_of_total_trades"]
@@ -428,7 +445,7 @@ class TradeJournal:
         with no trades are omitted; rows follow London→NY Overlap→NY→Asia."""
         order = ["London", "NY Overlap", "NY", "Asia"]
         cols = ["session", "n", "hits", "hit_rate", "expectancy_r", "net_expectancy_r"]
-        resolved = [p for p in self.predictions
+        resolved = [p for p in main_book(self.predictions)
                     if p.status in ("hit", "miss") and p.outcome_r is not None]
         if not resolved:
             return pd.DataFrame(columns=cols)

@@ -151,7 +151,10 @@ they can never diverge (the §18 structural win).*
   `cloudflare/trade-bot-cron/` (external trigger — RETIRED 2026-12-25 per §98, cron off), `data/heartbeat.json` (run telemetry),
   `scripts/commit_journal.sh` (commits journal + telemetry + the levels/vectors
   snapshots the Telegram poller reads, §96), `.github/workflows/worker-deploy.yml`
-  (phone-tap Worker redeploy, §97). Guard: `tests/test_workflow_refs.py`.
+  (phone-tap Worker redeploy, §97), `.github/workflows/hourly-clock.yml` +
+  `scripts/hourly_clock.sh` (starts the scan every hour, §100). Guards:
+  `tests/test_workflow_refs.py`, `tests/test_hourly_clock.py`. Outward data for AI agents:
+  `kudbee_quant/agent_brief.py` → `data/agent_brief.*`, `data/trades.csv` (§101).
 - **Subsections:** the cron heartbeat, the Telegram afferent/efferent nerves
   (`telegram_commands.py` + `notifications/`, owner-allow-listed, paper-only `/yes`),
   the D1 level-intelligence store (parked until provisioned, §67).

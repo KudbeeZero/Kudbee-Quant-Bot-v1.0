@@ -19,6 +19,15 @@
 - Status: Private beta with an open early-access waitlist (free to join)
 - Not financial advice; trading involves substantial risk of loss
 
+## Live paper-trading data (refreshed after every scan)
+
+Start with the brief: it explains the units and gives results after fees.
+
+- Current picture, in plain words: https://raw.githubusercontent.com/KudbeeZero/Kudbee-Quant-Bot-v1.0/main/data/agent_brief.md
+- The same as JSON: https://raw.githubusercontent.com/KudbeeZero/Kudbee-Quant-Bot-v1.0/main/data/agent_brief.json
+- Every trade, one row each: https://raw.githubusercontent.com/KudbeeZero/Kudbee-Quant-Bot-v1.0/main/data/trades.csv
+- What has been tested and learned: https://raw.githubusercontent.com/KudbeeZero/Kudbee-Quant-Bot-v1.0/main/docs/MEMORY.md
+
 ## What it does
 
 - Signal: PVSRA vector candles (Pine Script ported to Python), treated as hypotheses

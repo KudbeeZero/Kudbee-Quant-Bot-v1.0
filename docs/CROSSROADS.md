@@ -154,12 +154,16 @@
   backtested). GitHub's cron delivers ~3-5 scans/day.
 - **Option (recommended):** one long-running Actions job that scans each hour and hands off to
   the next run. No Cloudflare, no new token. Same rules, paper only.
-- **Status:** OPEN.
+- **Decision (2026-12-25, §100):** owner said yes. Built as `hourly-clock.yml`; it starts when its PR
+  reaches `main`.
+- **Status:** BUILT, awaiting merge. Check a day after merge: ~24 of 24 hours scanned.
 
 ### X8 · Paper-test "let winners run"  · **OWNER**
 - **Why (§99):** best lead found, not proven. No 3R cap, 72h exit, same entries and stop.
 - **Option (recommended):** a separately tagged paper book beside the current one.
-- **Status:** OPEN.
+- **Decision (2026-12-25, §100):** owner said yes. Built as the `_run` paper book. Judge it with
+  `cli scorecard` (book `runner(_run)`) against core over the same dates, not on a few big wins.
+- **Status:** BUILT, awaiting merge. Adopting it for the main book is a separate owner decision.
 
 ### X4 · Core-engine fixes from the §83 review (change-gated code)  · **OWNER**
 - **Fork:** the review found real defects in the levels/backtest core, which is

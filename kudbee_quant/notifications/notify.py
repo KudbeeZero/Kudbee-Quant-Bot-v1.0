@@ -97,6 +97,8 @@ def _book_label(setup: str | None) -> str:
     'core'; the separately-tagged experiments split out (§C '_cts' -> trend,
     §A '_lo' -> longs, tradfi venue -> tradfi)."""
     s = setup or ""
+    if s.endswith("_run"):
+        return "test"
     if "_cts" in s:
         return "trend"
     if "_lo" in s:
@@ -110,11 +112,17 @@ def _book_label(setup: str | None) -> str:
 _BOOK_ORDER = ("core", "trend", "longs", "tradfi")
 
 
+def _id_tag(p) -> str:
+    """` #24082a01`: the trade's journal ID, so it can be quoted and looked up."""
+    tid = getattr(p, "id", None)
+    return f" #{tid}" if tid else ""
+
+
 def _opened_line(p: "Prediction") -> str:
     pend = " (limit pending)" if getattr(p, "pending_limit", False) else ""
     tr = f" {p.target_r:g}R" if getattr(p, "target_r", None) is not None else ""
     return (f"• {_side(p)} {p.symbol} [{p.timeframe}]{_book_tag(getattr(p, 'setup', None))} "
-            f"entry {_g(p.entry)} stop {_g(p.stop)} target {_g(p.target)}{tr}{pend}")
+            f"entry {_g(p.entry)} stop {_g(p.stop)} target {_g(p.target)}{tr}{pend}{_id_tag(p)}")
 
 
 def format_trades_opened(preds: list["Prediction"]) -> str:
@@ -132,7 +140,7 @@ def _resolved_line(p: "Prediction") -> str:
     r = getattr(p, "outcome_r", None)
     rtxt = f" {r:+.2f}R" if r is not None else ""
     label = {"hit": "TARGET", "miss": "STOPPED", "cancelled": "cancelled"}.get(p.status, p.status)
-    return f"{icon} {p.symbol} [{p.timeframe}] {_side(p)} {label}{rtxt}"
+    return f"{icon} {p.symbol} [{p.timeframe}] {_side(p)} {label}{rtxt}{_id_tag(p)}"
 
 
 def format_trades_resolved(preds: list["Prediction"]) -> str:
@@ -335,14 +343,34 @@ def _realized_today(predictions: list["Prediction"]) -> dict:
 
 # --- high-level hooks (guarded + non-raising) -------------------------------
 
+def _audible(preds) -> list:
+    """Drop the silent test book (§100): it repeats the core signals, so pinging it
+    would double every message. It reports through its one summary line."""
+    from ..journal import main_book
+    return main_book(preds or [])
+
+
+def test_book_line(predictions) -> str | None:
+    """`Test (let winners run): 2 active · 5 closed (+0.40R/trade net)`; None if unused."""
+    from ..journal import is_test_book, net_outcome_r
+    ps = [p for p in predictions if is_test_book(p)]
+    if not ps:
+        return None
+    active = sum(p.status in ("open", "pending") for p in ps)
+    rs = [net_outcome_r(p) for p in ps if p.status in ("hit", "miss") and p.outcome_r is not None]
+    closed = f"{len(rs)} closed" + (f" ({sum(rs) / len(rs):+.2f}R/trade net)" if rs else "")
+    return f"Test (let winners run): {active} active  ·  {closed}"
+
+
 def notify_trades_opened(preds: list["Prediction"]) -> bool:
+    preds = _audible(preds)
     if not preds or not telegram_enabled():
         return False
     return send_telegram(format_trades_opened(preds))
 
 
 def notify_trades_resolved(preds: list["Prediction"]) -> bool:
-    closed = [p for p in preds if p.status in ("hit", "miss", "cancelled")]
+    closed = [p for p in _audible(preds) if p.status in ("hit", "miss", "cancelled")]
     if not closed or not telegram_enabled():
         return False
     return send_telegram(format_trades_resolved(closed))
@@ -391,10 +419,10 @@ def notify_summary(only_if_open: bool = False) -> bool:
         realized = today_autopsy(j)
         from .heartbeat import load_health               # read-only run-health line
         health = load_health()
-        return send_telegram(format_summary(report, record=record or None,
-                                            realized_today=realized,
-                                            schedule_health=health,
-                                            delta_line=delta_line))
+        text = format_summary(report, record=record or None, realized_today=realized,
+                              schedule_health=health, delta_line=delta_line)
+        test_line = test_book_line(j.predictions)
+        return send_telegram(f"{text}\n{test_line}" if test_line else text)
     except Exception:  # noqa: BLE001 — a summary failure must not break the run
         return False
 
@@ -497,6 +525,8 @@ def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
         if why:
             parts += ["", "Why this fired:", *why]
         parts += ["", f"Book: {trade.get('book', 'core')}  ·  Paper mode"]
+        if trade.get("id"):
+            parts.append(f"Trade ID: {trade['id']}")
         return send_telegram_message(bot_token, chat_id, "\n".join(parts))
     except Exception:  # noqa: BLE001 — never let an alert break the scan
         return False
@@ -536,6 +566,8 @@ def notify_trade_closed(bot_token: str, chat_id: str, trade: dict) -> bool:
             "",
             f"Book: {trade.get('book', 'core')}  ·  Paper",
         ]
+        if trade.get("id"):
+            parts.append(f"Trade ID: {trade['id']}")
         return send_telegram_message(bot_token, chat_id, "\n".join(parts))
     except Exception:  # noqa: BLE001
         return False
@@ -585,6 +617,7 @@ def _is_fresh_event(event_ms: "int | None", *, now_ms: "float | None" = None) ->
 def _open_alert_dict(p) -> dict:
     """Translate a just-logged ``Prediction`` into the open-alert payload."""
     return {
+        "id": getattr(p, "id", None),
         "symbol": p.symbol,
         "direction": "LONG" if (p.direction or 0) > 0 else "SHORT",
         "timeframe": p.timeframe,
@@ -606,6 +639,7 @@ def _close_alert_dict(p) -> dict:
     """
     exit_price = p.target if p.status == "hit" else p.stop
     return {
+        "id": getattr(p, "id", None),
         "symbol": p.symbol,
         "direction": "LONG" if (p.direction or 0) > 0 else "SHORT",
         "timeframe": p.timeframe,
@@ -626,6 +660,7 @@ def notify_trade_open_events(preds) -> int:
     already new-only; this is a backstop so a re-scan can't double-announce).
     Returns the count actually sent. Never raises — a ping must not break a scan.
     """
+    preds = _audible(preds)
     if not preds or not telegram_enabled():
         return 0
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
@@ -653,6 +688,7 @@ def notify_trade_close_events(preds) -> int:
     digest — there is no real entry/exit to report. No-op without creds; deduped
     by close-event freshness. Returns the count sent. Never raises.
     """
+    preds = _audible(preds)
     if not preds or not telegram_enabled():
         return 0
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")

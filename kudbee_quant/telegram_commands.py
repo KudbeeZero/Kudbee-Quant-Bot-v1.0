@@ -28,7 +28,7 @@ from pathlib import Path
 from .alert_inbox import inbox_entry, log_alert, push_inbox_entry
 from .intelligence import local_store
 from .intelligence.d1_client import d1_query
-from .journal import TradeJournal
+from .journal import TradeJournal, main_book
 from .notifications import send_telegram
 from .notifications.notify import _g, format_summary
 from .review import open_trades_report
@@ -53,7 +53,7 @@ def _position_lines(report: dict, journal: TradeJournal) -> list[str]:
     """One line per open trade: 'SOLUSDT LONG @ 72.87 | 4h | est +0.8R'."""
     by_id = {t["id"]: t for t in report.get("trades", [])}
     lines = []
-    for p in journal.predictions:
+    for p in main_book(journal.predictions):
         if p.status not in ("open", "pending") or p.kind != "bracket":
             continue
         t = by_id.get(p.id, {})
@@ -64,7 +64,7 @@ def _position_lines(report: dict, journal: TradeJournal) -> list[str]:
         htxt = f"{hrs:.0f}h" if hrs else "—"
         book = p.setup or ""
         tag = f" #{book}" if book else ""
-        lines.append(f"{p.symbol} {side} @ {_g(p.entry)} | {htxt} | est {rtxt}{tag}")
+        lines.append(f"[{p.id}] {p.symbol} {side} @ {_g(p.entry)} | {htxt} | est {rtxt}{tag}")
     return lines
 
 

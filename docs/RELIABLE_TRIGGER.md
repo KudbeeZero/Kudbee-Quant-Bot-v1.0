@@ -1,5 +1,8 @@
 # Reliable trigger — stop GitHub from dropping ~70% of runs
 
+> **Superseded by `.github/workflows/hourly-clock.yml` (MEMORY §100):** it starts the scan every
+> hour with no outside service or token. The options below are only a fallback.
+
 **The problem (see MEMORY §61):** GitHub Actions' built-in `schedule:` cron is
 best-effort and silently skips a large fraction of scheduled runs. A dropped run =
 no scan = no Telegram. It's a *trigger* problem, not storage — no database fixes it.

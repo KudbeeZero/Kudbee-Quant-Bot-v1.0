@@ -12,7 +12,7 @@ from ..intelligence.event_calendar import (
     is_friday_close_window,
     is_monday_open_window,
 )
-from ..journal import Prediction, TradeJournal
+from ..journal import RUNNER_TAG, Prediction, TradeJournal, is_test_book, main_book
 from ..levels import build_levels
 from ..signals.dxy_regime import dxy_regime, RISK_ON, RISK_OFF, NEUTRAL
 from ..signals.signal_fingerprint import SignalFingerprintDB, make_fingerprint
@@ -35,6 +35,11 @@ _INTERVAL_MIN = {"1m": 1, "3m": 3, "5m": 5, "15m": 15, "30m": 30,
 # 2026-06-24: align the live 1h resolve window with the validated max_bars=24.)
 _DEADLINE_BARS = 24
 _FILL_BARS = 12
+
+# "Let winners run" test book (§99/§100): same entry and stop, no practical profit cap,
+# closed after 72 bars. 99R is what the backtest used; its best trade reached 38R.
+RUNNER_TARGET_R = 99.0
+RUNNER_DEADLINE_BARS = 72
 
 
 def _bars_to_days(interval: str, bars: int) -> float:
@@ -159,6 +164,7 @@ def paper_scan(
     corr_lookback: int = 20,           # bars used for the correlation
     adr_filter: bool = False,          # skip entries once today has consumed most of its ADR ('_adr')
     adr_threshold: float = 0.75,       # block when consumed ADR fraction >= this
+    let_run: bool = False,             # '_run' test book: no 3R cap, 72-bar exit, own risk count (§100)
     dry_run: bool = False,             # compute brackets WITHOUT persisting (read-only preview)
 ) -> list[Prediction]:
     """Log a bracket paper trade for each symbol currently signalling.
@@ -179,6 +185,8 @@ def paper_scan(
     bot-owned ``data/journal.json`` (the data-poisoning vector api_security.py
     was written to close).
     """
+    if let_run:
+        target_r = RUNNER_TARGET_R
     # --- Manual pause kill-switch (Telegram /pause) ---------------------------
     # A phone-set flag in data/control.json halts ALL new entries. Default-off
     # (no file / flag false -> byte-identical scan); read-only here.
@@ -204,7 +212,8 @@ def paper_scan(
         block_event, block_reason = "Monday open gap risk", "Monday open gap risk"
     if block_reason:
         logger.info("SCAN BLOCKED: %s — no new entries", block_reason)
-        if not dry_run:
+        # The hourly job runs one scan per book; only the baseline's scan announces it.
+        if not dry_run and not (clean_trend_stack or let_run):
             from ..notifications import notify_scan_blocked
             notify_scan_blocked(block_event, block_hours)
         return []
@@ -220,12 +229,12 @@ def paper_scan(
     if drawdown_circuit_breaker:
         guard = DrawdownGuard(window=dcb_window, pause_threshold_r=dcb_pause_r,
                               resume_threshold_r=dcb_resume_r)
-        guard.update(j.predictions, persist=not dry_run)
+        guard.update(main_book(j.predictions), persist=not dry_run)
         if guard.is_paused:
             logger.info("SCAN PAUSED: %s", guard.status_message())
             return []
     # Signal-fingerprint expectancy DB + correlation guard, each built ONCE per scan.
-    fp_db = SignalFingerprintDB.from_predictions(j.predictions) if fingerprint_gate else None
+    fp_db = SignalFingerprintDB.from_predictions(main_book(j.predictions)) if fingerprint_gate else None
     corr_guard = (CorrelationGuard(threshold=corr_threshold, lookback=corr_lookback)
                   if correlation_guard else None)
     if biases is None:
@@ -241,7 +250,8 @@ def paper_scan(
     logged = []
     for interval in tf_list:
       # Trade horizon scales with the timeframe unless explicitly overridden.
-      tf_deadline = deadline_days if deadline_days is not None else _bars_to_days(interval, _DEADLINE_BARS)
+      tf_deadline = deadline_days if deadline_days is not None else _bars_to_days(
+          interval, RUNNER_DEADLINE_BARS if let_run else _DEADLINE_BARS)
       tf_fill = fill_deadline_days if fill_deadline_days is not None else _bars_to_days(interval, _FILL_BARS)
       for sym in symbols:
         sym = sym.upper()
@@ -257,7 +267,7 @@ def paper_scan(
                 + ("_dxy" if dxy_gate else "") + ("_fp" if fingerprint_gate else "")
                 + ("_dcb" if drawdown_circuit_breaker else "")
                 + ("_ss" if session_sizing else "") + ("_cg" if correlation_guard else "")
-                + ("_adr" if adr_filter else "") + venue_tag)
+                + ("_adr" if adr_filter else "") + venue_tag + (RUNNER_TAG if let_run else ""))
         if (sym, interval, book) in open_keys:
             continue  # already in a paper trade on this symbol+timeframe+book
         f = build_levels(client.klines(sym, interval=interval, limit=600))
@@ -268,7 +278,7 @@ def paper_scan(
         # never let a persistence hiccup affect the trading scan. Off the validated
         # core — read-only snapshot written AFTER build_levels computes the frame.
         try:
-            from .intelligence import local_store
+            from ..intelligence import local_store
             local_store.persist_levels(f, sym, timeframe=interval)
             local_store.persist_vectors(f, sym, timeframe=interval)
         except Exception as e:  # noqa: BLE001
@@ -354,7 +364,10 @@ def paper_scan(
                           if session_sizing else risk_per_trade)
         # NET-EXPOSURE GUARD: would this new trade push the coin's COMBINED
         # (long+short, all timeframes) gross risk over the ceiling? If so, skip.
-        ex = symbol_exposure(j.predictions, sym, effective_risk)
+        # The test book and the real books are counted apart: a 72h test trade must not
+        # block the books it is being compared with (or the reverse).
+        peers = [q for q in j.predictions if is_test_book(q) == let_run]
+        ex = symbol_exposure(peers, sym, effective_risk)
         if ex.gross_risk + effective_risk > max_symbol_risk + 1e-9:
             continue
         # CORRELATION GUARD (experiment '_cg', default OFF): skip a new entry that is
@@ -362,7 +375,7 @@ def paper_scan(
         # one bet at double size). Opposite-direction overlap is allowed; fail-open.
         if correlation_guard and corr_guard is not None:
             corr_hit, _corr_peer = corr_guard.is_correlated(
-                sym, direction, j.predictions, client, interval=interval)
+                sym, direction, peers, client, interval=interval)
             if corr_hit:
                 _report_skip_if_on(sym, direction, "_cg",
                                    lambda peer=_corr_peer: {"peer": peer, "value": corr_threshold},
@@ -399,14 +412,16 @@ def paper_scan(
                   + ("_dxy" if dxy_gate else "") + ("_fp" if fingerprint_gate else "")
                   + ("_dcb" if drawdown_circuit_breaker else "")
                   + ("_ss" if session_sizing else "") + ("_cg" if correlation_guard else "")
-                  + ("_adr" if adr_filter else "") + venue_tag,
+                  + ("_adr" if adr_filter else "") + venue_tag + (RUNNER_TAG if let_run else ""),
             note=(f"{'BIAS-aligned' if bias is not None else 'Auto'} confluence-R {side} scalp: "
                   f"{pct:.0%} confluence (strength {int(strength)})." +
                   (" [TradFi 0-fee venue]" if is_tradfi else "") +
                   (f" [session-sized risk {effective_risk:.3%}]" if session_sizing else "") +
                   (f" Read: {bias.note}" if bias is not None and bias.note else "") +
                   f" LIMIT {limit:.4g} (retrace {retrace_atr} ATR from {signal_price:.4g}), "
-                  f"stop {stop:.4g}, target {target:.4g} ({target_r}R, maker)." +
+                  f"stop {stop:.4g}, " +
+                  ("no target, exit after 72 bars (maker)." if let_run
+                   else f"target {target:.4g} ({target_r}R, maker).") +
                   (f" TP1 {tp1:.4g} ({tp1_r}R, bank {tp1_frac:.0%})." if tp1 is not None else "")),
         )
         # DRY RUN never touches the journal — preview-only (see docstring).
@@ -414,7 +429,7 @@ def paper_scan(
         logged.append(p)
         # Signal Intelligence Card (F1) — default-off, fail-open; no-op unless
         # TELEGRAM_SIGNAL_CARDS_ENABLED. Built from the in-scope scan context.
-        if not dry_run:
+        if not dry_run and not let_run:
             _maybe_send_card(p, last, f, pct, direction, sd,
                              dxy_state if dxy_gate else None,
                              fp_db if fingerprint_gate else None, adr_threshold)

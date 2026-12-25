@@ -22,7 +22,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 from .ingest import RouterClient
-from .journal import TradeJournal
+from .journal import TradeJournal, main_book
 from .review import _dt, trade_history_report
 
 
@@ -69,7 +69,7 @@ def daily_graph_report(journal: TradeJournal | None = None,
     # Trades that are STILL open but were opened inside the window — context the
     # closed-only equity curve can't show.
     open_in_window = [
-        p for p in j.predictions
+        p for p in main_book(j.predictions)
         if p.status in ("open", "pending")
         and (mode is None or p.mode == mode)
         and (lambda w: w is not None and start_dt <= w <= end_dt)(_dt(p.filled_at or p.created_at))

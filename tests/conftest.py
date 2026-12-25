@@ -27,3 +27,11 @@ def _neutralize_event_gate(monkeypatch):
     monkeypatch.setattr(pp, "get_blocking_event", lambda *a, **k: None, raising=False)
     monkeypatch.setattr(pp, "is_friday_close_window", lambda *a, **k: False, raising=False)
     monkeypatch.setattr(pp, "is_monday_open_window", lambda *a, **k: False, raising=False)
+
+
+@pytest.fixture(autouse=True)
+def _snapshots_in_tmp(monkeypatch, tmp_path):
+    """Scans save level/vector snapshots under data/; keep tests off the bot's real files."""
+    from kudbee_quant.intelligence import local_store
+    monkeypatch.setattr(local_store, "LEVELS_SNAPSHOT", tmp_path / "levels_snapshot.json")
+    monkeypatch.setattr(local_store, "VECTORS_SNAPSHOT", tmp_path / "vectors_snapshot.json")

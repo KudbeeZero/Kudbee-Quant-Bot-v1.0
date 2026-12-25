@@ -207,6 +207,13 @@ def test_corrupt_journal_json_refuses_to_commit(tmp_path: Path) -> None:
     assert "journal.json" in status  # still shows as a dirty working-tree change
 
 
+def test_files_the_scan_writes_are_all_committed() -> None:
+    """The snapshots were once written but never committed; hold the agent files to the same rule."""
+    sh = SCRIPT.read_text()
+    for name in ("agent_brief.md", "agent_brief.json", "trades.csv"):
+        assert sh.count(f"data/{name}") == 2, name      # DATA_PATHS and REGEN_PATHS
+
+
 def test_intelligence_snapshots_are_committed_and_conflicts_auto_resolve(tmp_path: Path) -> None:
     """2026-12-02: data/levels_snapshot.json + data/vectors_snapshot.json are written
     by the paper scan but read by the SEPARATE telegram-poll runner, so they must be

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
+from ..journal import main_book
 from .skip_reporter import count_by_gate, read_skips
 from .telegram import send_telegram, telegram_enabled
 
@@ -30,7 +31,7 @@ def _dxy_line(client) -> str:
 
 
 def _open_positions(journal) -> tuple[int, list[str]]:
-    syms = [p.symbol for p in journal.predictions
+    syms = [p.symbol for p in main_book(journal.predictions)
             if p.status in ("open", "pending") and p.kind == "bracket"]
     return len(syms), sorted(set(syms))
 

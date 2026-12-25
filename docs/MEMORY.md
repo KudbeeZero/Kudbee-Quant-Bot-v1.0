@@ -3010,3 +3010,42 @@ Owner asked for a better strategy from the live data. Brain region: 🧭 Anterio
   +0.31/+0.30, Nov +0.21/+0.27, Dec +0.12/+0.35), so execution isn't broken. But since
   September live logged 365 trades vs 699 available: ~+83R vs ~+211R in the backtest. **Missed
   scans are the largest gap we can measure.** (Backtest assumes every touched limit fills.)
+
+## §100 · Hourly scan clock (no Cloudflare) + "let winners run" paper test book (2026-12-25)
+
+Owner approved both (CROSSROADS X7, X8). Brain region: 🫀 Brainstem (clock), 🧭 Anterior
+cingulate (test book). Paper only; core and `_cts` trading rules unchanged.
+
+- **Clock:** `hourly-clock.yml` runs `scripts/hourly_clock.sh`, which waits inside one job,
+  dispatches the paper scan at :02 each hour, and hands over to a new copy after ~5h20m
+  (GitHub's job limit is 6h). Built-in token, no secret to expire. The 6-hourly cron restarts a
+  broken chain; three failed hours in a row = red run + one Telegram alert, no endless loop.
+- The scan's own cron stays as a backup and skips itself if that hour was already scanned.
+  Scans now check out the newest `main`, not the commit at queue time.
+- **Caveat:** this keeps a GitHub runner waiting around the clock. Free on a public repo, but
+  GitHub could object to always-on jobs; the fallback is the old ~3-5 scans/day.
+- **Test book:** setup suffix `_run` (`paper-scan --let-run`): core's signals, entry and stop, a
+  nominal 99R target (never expected to be hit) and a 72-bar exit.
+- **Kept apart via `main_book()` / `is_test_book()`** in `journal/journal.py`: the test book has its
+  own per-coin risk count (core + `_cts` already fill the 2% cap) and is left out of every headline
+  total and per-trade ping. It shows as one Telegram summary line and its own scorecard row. **Any
+  new code that totals `journal.predictions` must go through `main_book()`.**
+- **Bug fixed on the way:** `paper.py` imported `.intelligence` instead of `..intelligence`, so every
+  scan silently skipped saving the `/levels` and `/vectors` snapshots.
+- Tests: `tests/test_runner_book.py`, `tests/test_hourly_clock.py` (fake GitHub + fake time).
+
+## §101 · Data files for AI agents (2026-12-25)
+
+Owner wants outside agents to have as much of the bot's data as possible. An agent reading the raw
+journal had quoted all-time as −75R; that is before fees, and after fees it is −267R. Brain region:
+🧭 Anterior cingulate.
+
+- Every scan runs `cli agent-brief` (`kudbee_quant/agent_brief.py`) and commits
+  `data/agent_brief.md`, `data/agent_brief.json` and `data/trades.csv`. `llms.txt` and `README.md`
+  point there.
+- Results come after fees first, split by period, book, coin, side, confluence and month, with a
+  count of unique signals (core and trend log many of the same ones).
+- The repo is public, so these files are too. They add nothing that `data/journal.json` did not
+  already show. Never put keys, balances or real-money positions in them.
+- Telegram trade alerts (opened, closed, batched lists, position updates) and `/status` show the
+  trade's journal ID, the same one as in `data/trades.csv`.
