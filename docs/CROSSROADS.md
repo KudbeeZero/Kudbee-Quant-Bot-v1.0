@@ -149,6 +149,18 @@
   and expire between scans are never logged).
 - **Status:** CLOSED — retired.
 
+### X7 · Hourly scans without Cloudflare  · **OWNER**
+- **Why (§99):** since September the bot logged 365 of ~699 available trades (~+83R vs ~+211R
+  backtested). GitHub's cron delivers ~3-5 scans/day.
+- **Option (recommended):** one long-running Actions job that scans each hour and hands off to
+  the next run. No Cloudflare, no new token. Same rules, paper only.
+- **Status:** OPEN.
+
+### X8 · Paper-test "let winners run"  · **OWNER**
+- **Why (§99):** best lead found, not proven. No 3R cap, 72h exit, same entries and stop.
+- **Option (recommended):** a separately tagged paper book beside the current one.
+- **Status:** OPEN.
+
 ### X4 · Core-engine fixes from the §83 review (change-gated code)  · **OWNER**
 - **Fork:** the review found real defects in the levels/backtest core, which is
   off-limits without your sign-off: the **London Brinks box lookahead** +
@@ -223,6 +235,8 @@
   bucket gross in both books — a post-hoc slice, so it must be pre-registered and run
   through the harness, not just switched on); (c) pause paper books.
   **Recommended: (a) now, (b) queued** — no strategy change without a gated test.
+- **2026-12-25 (§99): (b) REJECTED on fresh history.** Live matches the same-month backtest,
+  but caught only about half the available trades since September.
 
 
 ---
