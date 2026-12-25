@@ -117,7 +117,7 @@ def diff_events(prev: dict | None, curr: dict) -> list[dict]:
 
     Only trades present in BOTH snapshots are considered (entries/exits are
     handled by ``notify_trade_{open,close}_events``). Each event is
-    ``{"type", "symbol", "r", "detail"}``; render with :func:`format_event`.
+    ``{"type", "symbol", "r", "detail", "id"}``; render with :func:`format_event`.
     """
     if not prev:
         return []
@@ -127,6 +127,7 @@ def diff_events(prev: dict | None, curr: dict) -> list[dict]:
         p = prev_trades.get(tid)
         if not p:
             continue  # newly opened — the open-event ping covers it
+        first = len(out)
         sym = c.get("symbol") or "?"
         c_ur, p_ur = c.get("ur"), p.get("ur")
         c_health, p_health = c.get("health"), p.get("health")
@@ -172,6 +173,8 @@ def diff_events(prev: dict | None, curr: dict) -> list[dict]:
             elif p_ur >= 0 > c_ur:
                 out.append({"type": "flipped_red", "symbol": sym, "r": c_ur,
                             "detail": "Was green last read; now underwater."})
+        for ev in out[first:]:
+            ev["id"] = tid
     return out
 
 
@@ -184,6 +187,8 @@ def format_event(ev: dict) -> str:
     detail = ev.get("detail")
     if detail:
         lines.append(detail)
+    if ev.get("id"):
+        lines.append(f"Trade ID: {ev['id']}")
     return "\n".join(lines)
 
 

@@ -3047,3 +3047,5 @@ journal had quoted all-time as −75R; that is before fees, and after fees it is
   count of unique signals (core and trend log many of the same ones).
 - The repo is public, so these files are too. They add nothing that `data/journal.json` did not
   already show. Never put keys, balances or real-money positions in them.
+- Telegram trade alerts (opened, closed, batched lists, position updates) and `/status` show the
+  trade's journal ID, the same one as in `data/trades.csv`.

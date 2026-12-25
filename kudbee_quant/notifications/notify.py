@@ -112,11 +112,17 @@ def _book_label(setup: str | None) -> str:
 _BOOK_ORDER = ("core", "trend", "longs", "tradfi")
 
 
+def _id_tag(p) -> str:
+    """` #24082a01`: the trade's journal ID, so it can be quoted and looked up."""
+    tid = getattr(p, "id", None)
+    return f" #{tid}" if tid else ""
+
+
 def _opened_line(p: "Prediction") -> str:
     pend = " (limit pending)" if getattr(p, "pending_limit", False) else ""
     tr = f" {p.target_r:g}R" if getattr(p, "target_r", None) is not None else ""
     return (f"• {_side(p)} {p.symbol} [{p.timeframe}]{_book_tag(getattr(p, 'setup', None))} "
-            f"entry {_g(p.entry)} stop {_g(p.stop)} target {_g(p.target)}{tr}{pend}")
+            f"entry {_g(p.entry)} stop {_g(p.stop)} target {_g(p.target)}{tr}{pend}{_id_tag(p)}")
 
 
 def format_trades_opened(preds: list["Prediction"]) -> str:
@@ -134,7 +140,7 @@ def _resolved_line(p: "Prediction") -> str:
     r = getattr(p, "outcome_r", None)
     rtxt = f" {r:+.2f}R" if r is not None else ""
     label = {"hit": "TARGET", "miss": "STOPPED", "cancelled": "cancelled"}.get(p.status, p.status)
-    return f"{icon} {p.symbol} [{p.timeframe}] {_side(p)} {label}{rtxt}"
+    return f"{icon} {p.symbol} [{p.timeframe}] {_side(p)} {label}{rtxt}{_id_tag(p)}"
 
 
 def format_trades_resolved(preds: list["Prediction"]) -> str:
@@ -519,6 +525,8 @@ def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
         if why:
             parts += ["", "Why this fired:", *why]
         parts += ["", f"Book: {trade.get('book', 'core')}  ·  Paper mode"]
+        if trade.get("id"):
+            parts.append(f"Trade ID: {trade['id']}")
         return send_telegram_message(bot_token, chat_id, "\n".join(parts))
     except Exception:  # noqa: BLE001 — never let an alert break the scan
         return False
@@ -558,6 +566,8 @@ def notify_trade_closed(bot_token: str, chat_id: str, trade: dict) -> bool:
             "",
             f"Book: {trade.get('book', 'core')}  ·  Paper",
         ]
+        if trade.get("id"):
+            parts.append(f"Trade ID: {trade['id']}")
         return send_telegram_message(bot_token, chat_id, "\n".join(parts))
     except Exception:  # noqa: BLE001
         return False
@@ -607,6 +617,7 @@ def _is_fresh_event(event_ms: "int | None", *, now_ms: "float | None" = None) ->
 def _open_alert_dict(p) -> dict:
     """Translate a just-logged ``Prediction`` into the open-alert payload."""
     return {
+        "id": getattr(p, "id", None),
         "symbol": p.symbol,
         "direction": "LONG" if (p.direction or 0) > 0 else "SHORT",
         "timeframe": p.timeframe,
@@ -628,6 +639,7 @@ def _close_alert_dict(p) -> dict:
     """
     exit_price = p.target if p.status == "hit" else p.stop
     return {
+        "id": getattr(p, "id", None),
         "symbol": p.symbol,
         "direction": "LONG" if (p.direction or 0) > 0 else "SHORT",
         "timeframe": p.timeframe,

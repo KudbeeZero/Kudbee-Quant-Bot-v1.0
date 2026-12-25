@@ -40,7 +40,7 @@ def format_trade_update(p, t: dict) -> str:
         tp2_r = p.target_r if p.target_r is not None else (abs(p.target - p.entry) / risk if risk else 0.0)
         tp2_s = f"⏳ ${_g(p.target)} (+{tp2_r:.1f}R)"
         return "\n".join([
-            f"📊 TRADE UPDATE — {p.symbol} {side}",
+            f"📊 TRADE UPDATE — {p.symbol} {side} #{p.id}",
             f"Open since: {_dur(t.get('time_in_trade_hours'))}",
             f"Current P&L: {ur_txt}{pct_txt}",
             f"Stop: ${_g(p.stop)}  {stop_lbl}",

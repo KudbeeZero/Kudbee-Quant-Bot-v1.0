@@ -68,3 +68,24 @@ def test_empty_journal_and_write(tmp_path):
     paths = ab.write(j, tmp_path / "out")
     assert [p.name for p in paths] == ["agent_brief.json", "agent_brief.md", "trades.csv"]
     assert "None." in paths[1].read_text()
+
+
+def test_telegram_alerts_show_the_same_id(journal, monkeypatch):
+    from kudbee_quant.notifications import notify as nt
+    from kudbee_quant.telegram_commands import _position_lines
+    from kudbee_quant.notifications.trade_tracker import format_trade_update
+    sent = []
+    monkeypatch.setattr(nt, "send_telegram", lambda t, *a, **k: sent.append(t) or True)
+    won = journal.predictions[0]
+    pending = next(p for p in journal.predictions if p.status == "pending")
+    assert nt.notify_trade_opened("", "", nt._open_alert_dict(pending))
+    assert nt.notify_trade_closed("", "", nt._close_alert_dict(won))
+    assert sent[0].endswith(f"Trade ID: {pending.id}") and sent[1].endswith(f"Trade ID: {won.id}")
+    assert f"#{pending.id}" in nt.format_trades_opened([pending])
+    assert f"#{won.id}" in nt.format_trades_resolved([won])
+    assert f"#{won.id}" in format_trade_update(won, {})
+    assert _position_lines({}, journal)[0].startswith(f"[{pending.id}] ")
+    from kudbee_quant.notifications import events as ev
+    was = {"trades": {pending.id: {"symbol": "BTCUSDT", "status": "pending"}}}
+    now = {"trades": {pending.id: {"symbol": "BTCUSDT", "status": "open"}}}
+    assert ev.format_event(ev.diff_events(was, now)[0]).endswith(f"Trade ID: {pending.id}")

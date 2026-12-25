@@ -64,7 +64,7 @@ def _position_lines(report: dict, journal: TradeJournal) -> list[str]:
         htxt = f"{hrs:.0f}h" if hrs else "—"
         book = p.setup or ""
         tag = f" #{book}" if book else ""
-        lines.append(f"{p.symbol} {side} @ {_g(p.entry)} | {htxt} | est {rtxt}{tag}")
+        lines.append(f"[{p.id}] {p.symbol} {side} @ {_g(p.entry)} | {htxt} | est {rtxt}{tag}")
     return lines
 
 
