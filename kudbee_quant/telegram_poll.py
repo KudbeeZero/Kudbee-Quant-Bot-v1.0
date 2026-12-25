@@ -62,6 +62,19 @@ def webhook_active(token: str) -> bool:
     return bool((info.get("result") or {}).get("url"))
 
 
+def skip_reason(update: dict) -> str:
+    """Why an update got no reply. Never includes the message text or a chat id (public logs)."""
+    message = update.get("message") or update.get("edited_message") or {}
+    chat_id = str((message.get("chat") or {}).get("id", ""))
+    if not chat_id:
+        return "no message in the update"
+    if chat_id != os.environ.get("TELEGRAM_CHAT_ID", ""):
+        return "sent from a chat other than TELEGRAM_CHAT_ID"
+    if not (message.get("text") or "").strip().startswith("/"):
+        return "not a slash command"
+    return "handler returned no reply"
+
+
 def poll_once(*, handler=None) -> int:
     """One fetch→dispatch→ack cycle. Returns the number of updates processed.
 
@@ -100,6 +113,8 @@ def poll_once(*, handler=None) -> int:
         try:
             if handler(u) is not None:
                 handled += 1
+            else:
+                print(f"telegram-poll: skipped an update: {skip_reason(u)}.")
         except Exception as exc:  # noqa: BLE001 — one bad update must not block the rest
             print(f"telegram-poll: update {u.get('update_id')} failed: {type(exc).__name__}")
     if last_id is not None:
