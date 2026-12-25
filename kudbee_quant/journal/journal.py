@@ -74,6 +74,8 @@ class Prediction:
     # trail the stop at `trailing_atr * atr_at_entry` behind the favourable extreme.
     trailing_atr: float | None = None
     atr_at_entry: float | None = None
+    # unrecovered vector zone within 2 ATR ahead at signal time (§102); record only.
+    zone_ahead: bool | None = None
 
     def __post_init__(self):
         if self.kind not in KINDS:

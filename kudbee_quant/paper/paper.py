@@ -17,6 +17,7 @@ from ..levels import build_levels
 from ..signals.dxy_regime import dxy_regime, RISK_ON, RISK_OFF, NEUTRAL
 from ..signals.signal_fingerprint import SignalFingerprintDB, make_fingerprint
 from ..signals.adr_filter import adr_gate, adr_consumed_pct
+from ..signals.vector_zones import zone_ahead
 from ..risk.drawdown_guard import DrawdownGuard
 from ..risk.session_sizer import sized_risk
 from ..risk.correlation_guard import CorrelationGuard
@@ -396,8 +397,10 @@ def paper_scan(
         target = limit + direction * sd * target_r
         tp1 = (limit + direction * sd * tp1_r) if tp1_r is not None else None
         side = "long" if direction > 0 else "short"
+        zone = None if is_tradfi else zone_ahead(client, sym, interval, direction, atr)
         pred = Prediction(
             symbol=sym, kind="bracket", level=limit, entry=limit, stop=stop,
+            zone_ahead=zone,
             target=target, direction=direction, target_r=target_r,
             tp1=tp1, tp1_frac=tp1_frac, be_after_tp1=be_after_tp1,
             trailing_atr=trailing_atr,

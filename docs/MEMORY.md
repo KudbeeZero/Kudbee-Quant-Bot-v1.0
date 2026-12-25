@@ -3063,4 +3063,6 @@ journal had quoted all-time as −75R; that is before fees, and after fees it is
   loses total R (+214R vs +549R on the confirmation window).
 - The PVSRA shift(1) A/B (before/after #145) was PnL-neutral (+0.0004R/trade); that run used the
   engine that skips the fill candle, so its +0.109R level is slightly flattering.
+- Owner asked (2026-12-25) to record it: new 1h crypto paper trades carry `zone_ahead` (journal + trades.csv),
+  computed on 10k bars. It changes no trading decision. Re-judge only on trades tagged from now on.
 - Untested: higher-timeframe zones, zones stacked in one band, zone + FVG overlap.

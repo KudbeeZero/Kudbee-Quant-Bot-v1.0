@@ -28,37 +28,8 @@ from fresh_window_test import BOOT, LISTED, WINDOWS, boot, line, trades  # noqa:
 from kudbee_quant.config.validated_defaults import MIN_PCT  # noqa: E402
 from kudbee_quant.confluence.stack import confluence_position, confluence_score  # noqa: E402
 from kudbee_quant.ingest.binance import BinanceClient  # noqa: E402
-from kudbee_quant.intelligence.vector_tracker import BULLISH_TYPES, VECTOR_TYPES  # noqa: E402
 from kudbee_quant.levels import build_levels  # noqa: E402
-from kudbee_quant.signals.pvsra import pvsra_vector_candles  # noqa: E402
-
-NEAR_ATR = 2.0
-LEADS = ("support", "backstop", "ahead")
-
-
-def zone_flags(df: pd.DataFrame, sig: pd.Series) -> pd.DataFrame:
-    """Per signal bar: the three proximity conditions for that bar's direction."""
-    vec = pvsra_vector_candles(df)["vector"].to_numpy()
-    op, hi, lo, cl, atr = (df[c].to_numpy() for c in ("open", "high", "low", "close", "atr"))
-    s = sig.fillna(0).to_numpy()
-    out = np.zeros((len(df), len(LEADS)), dtype=bool)
-    # columns: top, bottom, bullish, top already hit, bottom already hit
-    z = np.empty((0, 5))
-    for t in range(len(df)):
-        z[:, 3] = np.maximum(z[:, 3], hi[t] >= z[:, 0])
-        z[:, 4] = np.maximum(z[:, 4], lo[t] <= z[:, 1])
-        z = z[~((z[:, 3] == 1) & (z[:, 4] == 1))]
-        if s[t] and atr[t] > 0 and len(z):
-            top, bot, bull = z[:, 0], z[:, 1], z[:, 2] == 1
-            below = (bot <= cl[t]) & (cl[t] - top <= NEAR_ATR * atr[t])
-            above = (top >= cl[t]) & (bot - cl[t] <= NEAR_ATR * atr[t])
-            behind, ahead = (below, above) if s[t] > 0 else (above, below)
-            same = bull if s[t] > 0 else ~bull
-            out[t] = (behind & same).any(), behind.any(), ahead.any()
-        if vec[t] in VECTOR_TYPES:
-            z = np.vstack([z, [max(op[t], cl[t]), min(op[t], cl[t]), vec[t] in BULLISH_TYPES, 0, 0]])
-    return pd.DataFrame(out, columns=list(LEADS), index=df.index)
-
+from kudbee_quant.signals.vector_zones import FLAGS as LEADS, zone_flags  # noqa: E402
 
 def work(job):
     sym, a, b = job
