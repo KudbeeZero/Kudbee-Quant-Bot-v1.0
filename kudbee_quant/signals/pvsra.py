@@ -6,8 +6,8 @@ high volume (and volume x spread) suggests large-player activity.
 
 Classification (the canonical Traders Reality rules):
     spread          = high - low
-    av              = sma(volume, lookback)            # avg volume
-    climax_product  = highest(volume * spread, lookback)
+    av              = sma(volume[1:], lookback)         # avg of PREVIOUS N bars
+    climax_product  = highest(volume * spread, lookback)[1:]  # ditto
 
     A bar is a CLIMAX / "vector" candle when:
         volume >= climax_mult * av
@@ -67,12 +67,17 @@ def pvsra_vector_candles(df: pd.DataFrame, config: VectorCandleConfig | None = N
 
     out = df.copy()
     spread = out["high"] - out["low"]
-    av = out["volume"].rolling(config.lookback, min_periods=1).mean()
-    vol_spread = out["volume"] * spread
-    climax_product = vol_spread.rolling(config.lookback, min_periods=1).max()
+    vol = out["volume"]
+    vol_spread = vol * spread
 
-    is_climax = (out["volume"] >= config.climax_mult * av) | (vol_spread >= climax_product)
-    is_rising = (~is_climax) & (out["volume"] >= config.rising_mult * av)
+    # Canonical TR Pine: lookback covers the PREVIOUS N bars, excluding the
+    # current one.  Without shift(1) the current bar inflates the mean and
+    # the climax_product, making the 2x/1.5x tests stricter than intended.
+    av = vol.shift(1).rolling(config.lookback, min_periods=1).mean()
+    climax_product = vol_spread.shift(1).rolling(config.lookback, min_periods=1).max()
+
+    is_climax = (vol >= config.climax_mult * av) | (vol_spread >= climax_product)
+    is_rising = (~is_climax) & (vol >= config.rising_mult * av)
     is_bull = out["close"] > out["open"]
 
     vector = np.select(
