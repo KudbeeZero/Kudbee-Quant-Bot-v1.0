@@ -6,6 +6,7 @@ Pins vector tracking: the store must hold only still-UNRECOVERED vector candles
 """
 from __future__ import annotations
 
+import json
 import pandas as pd
 import pytest
 
@@ -88,3 +89,22 @@ def test_levels_roundtrip_one_row_per_date():
     ls.persist_levels(df, "BTCUSDT")
     rows = ls.get_levels("BTCUSDT")
     assert len(rows) == 1 and rows[0]["pivot_pp"] == 101.0 and rows[0]["mlevel_m0"] is None
+
+
+def test_brief_command_reads_the_real_brief_shape(tmp_path, monkeypatch):
+    from kudbee_quant import agent_brief
+    from kudbee_quant.journal import TradeJournal
+    from kudbee_quant.telegram_commands import cmd_brief
+
+    j = TradeJournal(path=tmp_path / "j.json")
+    agent_brief.write(j, out_dir=tmp_path / "data")
+    brief = tmp_path / "data" / "agent_brief.json"
+    d = json.loads(brief.read_text())
+    d["active_trades"] = [{"status": "open"}, {"status": "pending"}]
+    d["results"]["current_rules"] = {"closed": 4, "win_rate": 0.25, "avg_r_after_fees": 0.1}
+    brief.write_text(json.dumps(d))
+    monkeypatch.chdir(tmp_path)
+
+    out = cmd_brief(j)
+    assert "Open: 1  |  Pending: 1" in out
+    assert "Current rules: 4 closed, 25% win, +0.100R/trade" in out
