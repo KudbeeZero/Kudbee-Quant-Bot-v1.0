@@ -3100,3 +3100,12 @@ clean trend -0.026, high volatility -0.009, flow absorption -0.034, stretched-fr
 None passed. BTC alignment looked backwards (against BTC better, seen after the run), so it got one
 holdout test (2024-06 to 2026-12): it reversed (against -0.022R vs with +0.091R, p=0.95). Rejected.
 **Lesson:** an effect found after looking needs the holdout; this one flipped. Don't re-add these.
+
+## §107 · 4R target: not adopted; real drawdown of the 3R rules (2026-12-25)
+
+`scripts/target_4r_study.py`. Deciding sample: ten coins never tested before (LTC BCH TRX ETC XLM ATOM
+UNI NEAR FIL AAVE), rules fixed first. 4R vs 3R: net +0.050 vs +0.042R/trade, total diff +122R
+(95% -88 to +343, p=0.13), 2024-26 slightly worse (+0.030 vs +0.032). FAIL: 3R stays.
+**Risk fact:** taking every signal on the ten live coins (2019-2026, ~3,200 trades/yr) the 3R rules hit a
+max drawdown of 214R, a 46-loss run, 36% losing months, worst month -106R. Unseen coins: +0.042R only.
+Never suggest 0.5-1% risk per trade on the whole book; at 1% that drawdown is ruinous.
