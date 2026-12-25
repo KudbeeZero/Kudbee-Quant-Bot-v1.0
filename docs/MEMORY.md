@@ -3049,3 +3049,20 @@ journal had quoted all-time as −75R; that is before fees, and after fees it is
   already show. Never put keys, balances or real-money positions in them.
 - Telegram trade alerts (opened, closed, batched lists, position updates) and `/status` show the
   trade's journal ID, the same one as in `data/trades.csv`.
+
+## §102 · Vector-zone proximity: no filter adopted (2026-12-25)
+
+`scripts/vector_zone_study.py`, live rules, taker fees, fill-candle stops counted, causal zones,
+2 ATR, three conditions fixed before the first run (10 coins, 1h).
+
+- 2019→2024 (14,941 trades): a same-colour zone BEHIND the entry adds nothing (+0.012R, p=0.34);
+  any-colour behind, nothing (-0.016R). A zone AHEAD was worse (-0.103R, p=0.0025, both windows).
+- Confirmation 2024-06→2026-12 (8,486 trades): ahead -0.027R, p=0.28, worse on 6/10 coins.
+  **Did not confirm.** No filter, no live change.
+- ~70% of signals have a zone ahead and those trades are still net positive, so skipping them
+  loses total R (+214R vs +549R on the confirmation window).
+- The PVSRA shift(1) A/B (before/after #145) was PnL-neutral (+0.0004R/trade); that run used the
+  engine that skips the fill candle, so its +0.109R level is slightly flattering.
+- Owner asked (2026-12-25) to record it: new 1h crypto paper trades carry `zone_ahead` (journal + trades.csv),
+  computed on 10k bars. It changes no trading decision. Re-judge only on trades tagged from now on.
+- Untested: higher-timeframe zones, zones stacked in one band, zone + FVG overlap.

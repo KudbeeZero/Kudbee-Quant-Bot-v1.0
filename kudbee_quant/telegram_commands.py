@@ -403,8 +403,8 @@ def cmd_vectors(text: str) -> str:
     if not rows:
         try:
             rows = d1_query(
-                "SELECT candle_type, candle_high, candle_low, body_close, "
-                "body_top, body_bot, days_open, candle_time FROM unrecovered_vectors "
+                "SELECT candle_type, candle_high, candle_low, body_open, body_close, "
+                "days_open, candle_time FROM unrecovered_vectors "
                 "WHERE symbol = ? AND active = 1 ORDER BY days_open DESC LIMIT 10", [symbol])
         except Exception:  # noqa: BLE001
             rows = []
@@ -417,8 +417,9 @@ def cmd_vectors(text: str) -> str:
     for r in rows:
         ctype = r.get("candle_type") or "?"
         icon = _VECTOR_ICONS.get(ctype, "•")
-        bt = r.get("body_top") or r.get("candle_high")
-        bb = r.get("body_bot") or r.get("candle_low")
+        body = [v for v in (r.get("body_open"), r.get("body_close")) if v is not None]
+        bt = r.get("body_top") or (max(body) if body else r.get("candle_high"))
+        bb = r.get("body_bot") or (min(body) if body else r.get("candle_low"))
         zone = f"{_fmt(bb)}–{_fmt(bt)}"
         days_open = r.get("days_open")
         days_txt = f"{days_open}d" if days_open is not None else "—"
@@ -436,31 +437,22 @@ def cmd_brief(journal: TradeJournal) -> str:
         if not brief_path.exists():
             return "No agent brief yet — runs after the next scan."
         data = json.loads(brief_path.read_text())
-        snap = data.get("snapshot", {})
-        perf = data.get("performance", {})
-        since_rules = perf.get("since_current_rules", {})
+        active = data.get("active_trades", [])
+        n_open = sum(t.get("status") == "open" for t in active)
         lines = [
             "⬡ KUDBEE QUANT — Agent Brief",
-            f"Open: {snap.get('open_trades', 0)}  |  "
-            f"Unrealized: {snap.get('unrealized_r', 0):+.2f}R",
+            f"As of {data.get('generated_utc', '?')[:16]} UTC",
+            f"Open: {n_open}  |  Pending: {len(active) - n_open}",
         ]
-        if since_rules:
-            wr = since_rules.get("win_rate")
-            wr_txt = f"{wr:.0f}%" if wr is not None else "—"
-            lines.append(
-                f"Since rules v{data.get('rules_version', '?')}: "
-                f"{since_rules.get('total_trades', 0)} trades, "
-                f"{wr_txt} win, "
-                f"{since_rules.get('net_expectancy_r', 0):+.2f}R/trade"
-            )
-        health = data.get("health", {})
-        if health.get("runs_24h") is not None:
-            lines.append(f"Scan health: {health['runs_24h']} runs last 24h")
-        notes = data.get("notes", [])
-        if notes:
-            lines.append("─" * 22)
-            for note in notes[:3]:
-                lines.append(f"▸ {note}")
+        for label, key in (("Last 7 days", "last_7d"), ("Current rules", "current_rules")):
+            st = data.get("results", {}).get(key) or {}
+            if st.get("closed"):
+                lines.append(
+                    f"{label}: {st['closed']} closed, {st['win_rate']:.0%} win, "
+                    f"{st['avg_r_after_fees']:+.3f}R/trade after fees")
+        hours = data.get("scans", {}).get("hours_scanned_last_24")
+        if hours is not None:
+            lines.append(f"Scans: {hours} of the last 24 hours")
         return "\n".join(lines)
     except Exception as e:  # noqa: BLE001
         return f"⚠️ Brief unavailable: {type(e).__name__}"

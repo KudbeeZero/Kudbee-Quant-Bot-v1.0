@@ -25,7 +25,7 @@ CURRENT_RULES_SINCE = "2026-07-01"      # last change to entry/exit rules (§76)
 OUT_DIR = Path("data")
 CSV_COLS = ["id", "symbol", "side", "book", "confluence_pct", "status", "opened_utc",
             "filled_utc", "closed_utc", "entry", "stop", "target", "result_r_before_fees",
-            "result_r_after_fees"]
+            "result_r_after_fees", "zone_ahead"]
 
 NOTES = [
     "Paper trading only. No real money is traded.",
@@ -94,6 +94,7 @@ def _row(p: Prediction) -> dict:
         "stop": p.stop, "target": None if is_test_book(p) else p.target,
         "result_r_before_fees": None if p.outcome_r is None else round(float(p.outcome_r), 3),
         "result_r_after_fees": None if net is None else round(net, 3),
+        "zone_ahead": p.zone_ahead,
     }
 
 
