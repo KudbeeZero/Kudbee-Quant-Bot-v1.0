@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T07:03:05+00:00",
+ "generated_utc": "2026-12-26T08:03:08+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -327,7 +327,7 @@
   "avg_r_after_fees": -1.073,
   "total_r_before_fees": -4.0,
   "avg_r_before_fees": -1.0,
-  "active": 7
+  "active": 8
  },
  "active_trades": [
   {
@@ -374,7 +374,7 @@
    "confluence_pct": "60",
    "status": "pending",
    "opened_utc": "2026-12-26T04:02:39.912006+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-26 07:00:00+00:00",
    "closed_utc": null,
    "entry": 0.805667857142857,
    "stop": 0.8162749999999999,
@@ -428,7 +428,7 @@
    "confluence_pct": "60",
    "status": "pending",
    "opened_utc": "2026-12-26T06:02:48.508778+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-26 07:00:00+00:00",
    "closed_utc": null,
    "entry": 49098.863750000004,
    "stop": 49675.30625000001,
@@ -455,6 +455,42 @@
    "result_r_after_fees": null,
    "zone_ahead": false,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
+  },
+  {
+   "id": "f381eb47",
+   "symbol": "LINKUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T08:02:48.521209+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 7.832999999999999,
+   "stop": 7.922999999999999,
+   "target": 7.563,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "af65ca08",
+   "symbol": "DOTUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T08:03:03.894102+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.5414464285714286,
+   "stop": 0.550125,
+   "target": 0.5154107142857144,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   }
  ],
  "last_20_closed": [
@@ -820,9 +856,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-26T07:03:05.357566+00:00",
-  "hours_scanned_last_24": 23,
-  "hours_scanned_last_72": 31
+  "last_scan_utc": "2026-12-26T08:03:07.991325+00:00",
+  "hours_scanned_last_24": 24,
+  "hours_scanned_last_72": 32
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
