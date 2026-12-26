@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T01:03:28+00:00",
+ "generated_utc": "2026-12-26T02:03:11+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -326,7 +326,7 @@
   "avg_r_after_fees": -1.073,
   "total_r_before_fees": -3.0,
   "avg_r_before_fees": -1.0,
-  "active": 2
+  "active": 3
  },
  "active_trades": [
   {
@@ -359,6 +359,23 @@
    "entry": 0.5615892857142858,
    "stop": 0.571125,
    "target": 0.5329821428571431,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true
+  },
+  {
+   "id": "f61c628a",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T02:02:54.172813+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 1587.2608928571428,
+   "stop": 1567.58625,
+   "target": 1646.2848214285714,
    "result_r_before_fees": null,
    "result_r_after_fees": null,
    "zone_ahead": true
@@ -707,9 +724,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-26T01:03:28.085926+00:00",
-  "hours_scanned_last_24": 18,
-  "hours_scanned_last_72": 26
+  "last_scan_utc": "2026-12-26T02:03:10.765058+00:00",
+  "hours_scanned_last_24": 19,
+  "hours_scanned_last_72": 27
  },
  "more": {
   "every trade": "data/trades.csv",

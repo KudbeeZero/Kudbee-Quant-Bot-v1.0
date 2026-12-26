@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T01:03:27.542902+00:00",
+  "generated_at": "2026-12-26T02:03:10.175197+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -473,6 +473,20 @@
       }
     ],
     "DOGEUSDT:1h": [
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.0605,
+        "candle_low": 0.05997,
+        "body_open": 0.06041,
+        "body_close": 0.05998,
+        "body_top": 0.06041,
+        "body_bot": 0.05998,
+        "candle_time": "2026-12-01 04:00:00+00:00",
+        "days_open": 25,
+        "recovered": false
+      },
       {
         "symbol": "DOGEUSDT",
         "timeframe": "1h",
@@ -954,20 +968,6 @@
         "candle_time": "2026-12-25 14:00:00+00:00",
         "days_open": 1,
         "recovered": false
-      },
-      {
-        "symbol": "DOTUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_rising",
-        "candle_high": 0.563,
-        "candle_low": 0.557,
-        "body_open": 0.561,
-        "body_close": 0.56,
-        "body_top": 0.561,
-        "body_bot": 0.56,
-        "candle_time": "2026-12-26 00:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
       }
     ],
     "XRPUSDT:1h": [
@@ -1209,20 +1209,6 @@
         "body_bot": 1589.4,
         "candle_time": "2026-12-25 13:00:00+00:00",
         "days_open": 1,
-        "recovered": false
-      },
-      {
-        "symbol": "ETHUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_rising",
-        "candle_high": 1593.47,
-        "candle_low": 1577.44,
-        "body_open": 1589.22,
-        "body_close": 1588.51,
-        "body_top": 1589.22,
-        "body_bot": 1588.51,
-        "candle_time": "2026-12-26 00:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ]

@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-26T01:03:28+00:00. All times UTC.
+Written by the bot at 2026-12-26T02:03:11+00:00. All times UTC.
 
 ## How to read this
 
@@ -75,10 +75,11 @@ Written by the bot at 2026-12-26T01:03:28+00:00. All times UTC.
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 122 | 36 (30%) | -5.9R | -0.048R | +0.2R |
 
-## Active trades (2)
+## Active trades (3)
 
 - `2b4686d4` ADAUSDT short (core), entry 0.130321, stop 0.13225, target 0.124536, limit order not filled yet
 - `b8c4b4b1` DOTUSDT short (core), entry 0.561589, stop 0.571125, target 0.532982, limit order not filled yet
+- `f61c628a` ETHUSDT long (core), entry 1587.26, stop 1567.59, target 1646.28, limit order not filled yet
 
 ## Last 20 closed
 
@@ -105,7 +106,7 @@ Written by the bot at 2026-12-26T01:03:28+00:00. All times UTC.
 
 ## Scans
 
-Last scan: 2026-12-26T01:03:28.085926+00:00. The bot scanned in 18 of the last 24 hours and 26 of the last 72. The goal is every hour.
+Last scan: 2026-12-26T02:03:10.765058+00:00. The bot scanned in 19 of the last 24 hours and 27 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
