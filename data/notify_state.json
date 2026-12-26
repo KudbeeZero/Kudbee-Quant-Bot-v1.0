@@ -1,9 +1,9 @@
 {
   "agg": {
-    "losers": 4,
+    "losers": 1,
     "n": 9,
-    "unrealized_r": 4.3129,
-    "winners": 5
+    "unrealized_r": 5.5065,
+    "winners": 8
   },
   "trades": {
     "2b4686d4": {
@@ -14,7 +14,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.4111111111111114
+      "ur": 1.6185185185185085
     },
     "2b74d191": {
       "dl_soon": false,
@@ -24,7 +24,7 @@
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.5042241854130991
+      "ur": -0.3191580253017273
     },
     "32355000": {
       "dl_soon": false,
@@ -34,7 +34,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9962962962963049
+      "ur": 1.2185185185185359
     },
     "4d74d533": {
       "dl_soon": false,
@@ -44,7 +44,7 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.23662551440329846
+      "ur": 0.03703703703702832
     },
     "5c3d976e": {
       "dl_soon": false,
@@ -54,7 +54,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.031313131313145184
+      "ur": 0.13838383838382742
     },
     "af65ca08": {
       "dl_soon": false,
@@ -64,7 +64,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.2818930041152201
+      "ur": 0.05144032921810044
     },
     "b8c4b4b1": {
       "dl_soon": false,
@@ -74,7 +74,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 2.3689138576779274
+      "ur": 2.1591760299625697
     },
     "dff27431": {
       "dl_soon": false,
@@ -84,7 +84,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.049081364829395915
+      "ur": 0.31364829396325383
     },
     "f381eb47": {
       "dl_soon": false,
@@ -94,7 +94,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.02222222222222968
+      "ur": 0.28888888888887726
     }
   }
 }
