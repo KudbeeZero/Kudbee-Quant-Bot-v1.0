@@ -1,5 +1,7 @@
 # Kudbee Quant
 
+> **AI agents:** start at [AGENTS.md](AGENTS.md).
+
 An **honest** quantitative trading research toolkit for crypto and prediction
 markets — built as the deliberate inverse of the viral "AI trading terminal"
 screenshots. No fake Sharpe ratios, no "low risk / huge return" promises. Every

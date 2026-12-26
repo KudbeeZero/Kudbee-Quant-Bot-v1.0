@@ -3109,3 +3109,9 @@ UNI NEAR FIL AAVE), rules fixed first. 4R vs 3R: net +0.050 vs +0.042R/trade, to
 **Risk fact:** taking every signal on the ten live coins (2019-2026, ~3,200 trades/yr) the 3R rules hit a
 max drawdown of 214R, a 46-loss run, 36% losing months, worst month -106R. Unseen coins: +0.042R only.
 Never suggest 0.5-1% risk per trade on the whole book; at 1% that drawdown is ruinous.
+
+## §108 · Agent entry point and clearer Telegram logs (2026-12-26)
+
+`AGENTS.md` is the one start page for any agent. The agent brief now carries the strategy text and each
+trade's factor votes. Run logs name each answered command (never its arguments) and say whether
+"Trade detail" was delivered. Add new data sources to `AGENTS.md`.

@@ -105,3 +105,13 @@ def test_skip_reason_never_leaks_text_or_chat_id(monkeypatch):
     assert tp.skip_reason(other) == "sent from a chat other than TELEGRAM_CHAT_ID"
     assert tp.skip_reason(plain) == "not a slash command"
     assert tp.skip_reason({}) == "no message in the update"
+
+
+def test_logs_command_name_but_not_arguments(monkeypatch, capsys):
+    ups = [{"update_id": 1, "message": {"chat": {"id": 1}, "text": "/analyze@bot SECRET"}},
+           {"update_id": 2, "message": {"chat": {"id": 1}, "text": "/hunter2"}}]
+    _fake_api(monkeypatch, updates=ups)
+    tp.poll_once(handler=lambda u: "Unknown command. Try /help." if u["update_id"] == 2 else "ok")
+    out = capsys.readouterr().out
+    assert "answered /analyze." in out and "answered an unknown command." in out
+    assert "SECRET" not in out and "hunter2" not in out

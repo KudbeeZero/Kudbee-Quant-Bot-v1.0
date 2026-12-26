@@ -75,6 +75,14 @@ def skip_reason(update: dict) -> str:
     return "handler returned no reply"
 
 
+def command_name(update: dict, reply: str) -> str:
+    """The answered command, for the log. Arguments and unrecognised words are never printed."""
+    if str(reply).startswith("Unknown command"):
+        return "an unknown command"
+    words = str((update.get("message") or update.get("edited_message") or {}).get("text") or "").split()
+    return words[0].split("@")[0].lower() if words else "a command"
+
+
 def poll_once(*, handler=None) -> int:
     """One fetch→dispatch→ack cycle. Returns the number of updates processed.
 
@@ -111,8 +119,10 @@ def poll_once(*, handler=None) -> int:
     for u in updates:
         last_id = u.get("update_id", last_id)
         try:
-            if handler(u) is not None:
+            reply = handler(u)
+            if reply is not None:
                 handled += 1
+                print(f"telegram-poll: answered {command_name(u, reply)}.")
             else:
                 print(f"telegram-poll: skipped an update: {skip_reason(u)}.")
         except Exception as exc:  # noqa: BLE001 — one bad update must not block the rest
