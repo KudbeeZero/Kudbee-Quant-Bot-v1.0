@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T00:02:59+00:00",
+ "generated_utc": "2026-12-26T01:03:28+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -326,7 +326,7 @@
   "avg_r_after_fees": -1.073,
   "total_r_before_fees": -3.0,
   "avg_r_before_fees": -1.0,
-  "active": 1
+  "active": 2
  },
  "active_trades": [
   {
@@ -345,6 +345,23 @@
    "result_r_before_fees": null,
    "result_r_after_fees": null,
    "zone_ahead": null
+  },
+  {
+   "id": "b8c4b4b1",
+   "symbol": "DOTUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T01:03:19.256731+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.5615892857142858,
+   "stop": 0.571125,
+   "target": 0.5329821428571431,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true
   }
  ],
  "last_20_closed": [
@@ -690,9 +707,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-26T00:02:59.483155+00:00",
-  "hours_scanned_last_24": 17,
-  "hours_scanned_last_72": 25
+  "last_scan_utc": "2026-12-26T01:03:28.085926+00:00",
+  "hours_scanned_last_24": 18,
+  "hours_scanned_last_72": 26
  },
  "more": {
   "every trade": "data/trades.csv",

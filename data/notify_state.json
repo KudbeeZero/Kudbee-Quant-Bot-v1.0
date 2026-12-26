@@ -1,8 +1,8 @@
 {
   "agg": {
     "losers": 1,
-    "n": 1,
-    "unrealized_r": -0.1963,
+    "n": 2,
+    "unrealized_r": -0.0926,
     "winners": 0
   },
   "trades": {
@@ -14,7 +14,17 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.1962962962962914
+      "ur": -0.09259259259258566
+    },
+    "b8c4b4b1": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "DOTUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     }
   }
 }
