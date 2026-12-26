@@ -312,7 +312,10 @@
   function status(msg) { $("tf-status").textContent = msg; }
 
   function apiError(e) {
-    status("This interactive demo needs the live engine — it's offline right now. Please check back soon.");
+    // The other tabs need the engine; show the walkthrough, which does not.
+    var walk = document.querySelector('.tf-tab[data-tab="walkthrough"]');
+    document.querySelectorAll(".tf-tab").forEach(function (t) { if (t !== walk) t.style.display = "none"; });
+    walk.click();
     if (window.console && console.warn) {
       console.warn("Kudbee trade-flow: backend error (" + e.message +
         "). Run the engine locally with: uvicorn kudbee_quant.api:app");

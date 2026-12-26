@@ -3151,3 +3151,7 @@ file up: `functions/track-record.js` reads it from `main` at request time. It ho
 target or id (same reason `/data/*` is blocked at the edge). Trade Flow and parts of the Lab still
 need the API. Home hero: `.scene--hero` had zeroed the top padding, hiding the pill under the nav.
 The journal has no trades closed 2026-08-23 to 09-12 or 09-29 to 11-03; the page says so.
+Site data audit (2026-12-26): Lab data rebuilt with the live trend filter and 0.09% fee
+(`scripts/generate_lab_data.py`; needs Yahoo for stocks). Lab charts are static, so rerun the script
+to refresh them. Trade Flow falls back to the walkthrough while the API is down. June reports are
+labelled as old snapshots. Product claims (no-code builder, live signals) were not changed: owner call.
