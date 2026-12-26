@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T12:02:59+00:00",
+ "generated_utc": "2026-12-26T13:03:23+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -349,24 +349,6 @@
    "factors": null
   },
   {
-   "id": "b8c4b4b1",
-   "symbol": "DOTUSDT",
-   "side": "short",
-   "book": "core",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2026-12-26T01:03:19.256731+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 0.5615892857142858,
-   "stop": 0.571125,
-   "target": 0.5329821428571431,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": true,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:+0 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
-  },
-  {
    "id": "5c3d976e",
    "symbol": "XRPUSDT",
    "side": "short",
@@ -487,6 +469,60 @@
    "entry": 0.5414464285714286,
    "stop": 0.550125,
    "target": 0.5154107142857144,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "de665304",
+   "symbol": "ADAUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T13:02:58.805946+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.12709642857142855,
+   "stop": 0.128875,
+   "target": 0.12176071428571426,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "a49910d5",
+   "symbol": "DOGEUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T13:03:03.432227+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.04920517857142857,
+   "stop": 0.04977625,
+   "target": 0.04749196428571428,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "17dca0f4",
+   "symbol": "AVAXUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T13:03:08.089845+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 5.729071428571428,
+   "stop": 5.7955,
+   "target": 5.529785714285714,
    "result_r_before_fees": null,
    "result_r_after_fees": null,
    "zone_ahead": false,
@@ -856,9 +892,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-26T12:02:59.437679+00:00",
+  "last_scan_utc": "2026-12-26T13:03:23.122384+00:00",
   "hours_scanned_last_24": 24,
-  "hours_scanned_last_72": 35
+  "hours_scanned_last_72": 36
  },
  "more": {
   "start here (all sources)": "AGENTS.md",

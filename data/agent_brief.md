@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-26T12:02:59+00:00. All times UTC.
+Written by the bot at 2026-12-26T13:03:23+00:00. All times UTC.
 
 ## How to read this
 
@@ -101,10 +101,9 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 123 | 36 (29%) | -7.0R | -0.057R | -0.8R |
 
-## Active trades (9)
+## Active trades (11)
 
 - `2b4686d4` ADAUSDT short (core), entry 0.130321, stop 0.13225, target 0.124536, limit order not filled yet
-- `b8c4b4b1` DOTUSDT short (core), entry 0.561589, stop 0.571125, target 0.532982, limit order not filled yet
 - `5c3d976e` XRPUSDT short (core), entry 0.805668, stop 0.816275, target 0.773846, limit order not filled yet
 - `dff27431` DOGEUSDT short (core), entry 0.0494534, stop 0.0501337, target 0.0474123, limit order not filled yet
 - `32355000` AVAXUSDT short (core), entry 5.80725, stop 5.87475, target 5.60475, limit order not filled yet
@@ -112,6 +111,9 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `4d74d533` SOLUSDT short (core), entry 60.0457, stop 60.74, target 57.9629, limit order not filled yet
 - `f381eb47` LINKUSDT short (core), entry 7.833, stop 7.923, target 7.563, limit order not filled yet
 - `af65ca08` DOTUSDT short (trend(_cts)), entry 0.541446, stop 0.550125, target 0.515411, limit order not filled yet
+- `de665304` ADAUSDT short (trend(_cts)), entry 0.127096, stop 0.128875, target 0.121761, limit order not filled yet
+- `a49910d5` DOGEUSDT short (trend(_cts)), entry 0.0492052, stop 0.0497763, target 0.047492, limit order not filled yet
+- `17dca0f4` AVAXUSDT short (trend(_cts)), entry 5.72907, stop 5.7955, target 5.52979, limit order not filled yet
 
 ## Last 20 closed
 
@@ -138,7 +140,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-26T12:02:59.437679+00:00. The bot scanned in 24 of the last 24 hours and 35 of the last 72. The goal is every hour.
+Last scan: 2026-12-26T13:03:23.122384+00:00. The bot scanned in 24 of the last 24 hours and 36 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
