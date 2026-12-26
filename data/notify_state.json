@@ -1,8 +1,8 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 6,
-    "unrealized_r": 0.7144,
+    "losers": 0,
+    "n": 5,
+    "unrealized_r": 2.8892,
     "winners": 2
   },
   "trades": {
@@ -14,7 +14,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9444444444444429
+      "ur": 1.3592592592592514
     },
     "32355000": {
       "dl_soon": false,
@@ -44,7 +44,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.0056179775281018
+      "ur": 1.5299625468164963
     },
     "dff27431": {
       "dl_soon": false,
@@ -55,16 +55,6 @@
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
-    },
-    "f61c628a": {
-      "dl_soon": false,
-      "health": "near stop",
-      "status": "pending",
-      "stop_touched": true,
-      "symbol": "ETHUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -1.235645954727806
     }
   }
 }
