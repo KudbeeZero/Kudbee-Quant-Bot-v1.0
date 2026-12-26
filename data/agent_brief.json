@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T15:03:16+00:00",
+ "generated_utc": "2026-12-26T16:02:59+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -367,24 +367,6 @@
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   },
   {
-   "id": "32355000",
-   "symbol": "AVAXUSDT",
-   "side": "short",
-   "book": "core",
-   "confluence_pct": "60",
-   "status": "pending",
-   "opened_utc": "2026-12-26T04:02:48.872477+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 5.807250000000001,
-   "stop": 5.874750000000001,
-   "target": 5.60475,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": false,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:-1 v_fvg:+0"
-  },
-  {
    "id": "2b74d191",
    "symbol": "BTCUSDT",
    "side": "short",
@@ -518,7 +500,7 @@
    "confluence_pct": "50",
    "status": "pending",
    "opened_utc": "2026-12-26T14:03:06.376585+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-26 15:00:00+00:00",
    "closed_utc": null,
    "entry": 0.5413928571428572,
    "stop": 0.5497500000000001,
@@ -545,6 +527,24 @@
    "result_r_after_fees": null,
    "zone_ahead": false,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
+  },
+  {
+   "id": "b247100a",
+   "symbol": "ADAUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T16:02:46.673234+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.12757321428571428,
+   "stop": 0.12921249999999998,
+   "target": 0.12265535714285714,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   }
  ],
  "last_20_closed": [
@@ -910,9 +910,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-26T15:03:16.128933+00:00",
-  "hours_scanned_last_24": 24,
-  "hours_scanned_last_72": 38
+  "last_scan_utc": "2026-12-26T16:02:59.046099+00:00",
+  "hours_scanned_last_24": 25,
+  "hours_scanned_last_72": 39
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
