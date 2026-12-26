@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T05:03:04+00:00",
+ "generated_utc": "2026-12-26T06:03:07+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -327,7 +327,7 @@
   "avg_r_after_fees": -1.073,
   "total_r_before_fees": -4.0,
   "avg_r_before_fees": -1.0,
-  "active": 5
+  "active": 7
  },
  "active_trades": [
   {
@@ -419,6 +419,42 @@
    "result_r_after_fees": null,
    "zone_ahead": false,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:-1 v_fvg:+0"
+  },
+  {
+   "id": "2b74d191",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-26T06:02:48.508778+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 49098.863750000004,
+   "stop": 49675.30625000001,
+   "target": 47369.53625,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:+1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:-1"
+  },
+  {
+   "id": "4d74d533",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-26T06:02:53.578373+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 60.04571428571428,
+   "stop": 60.739999999999995,
+   "target": 57.96285714285714,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
   }
  ],
  "last_20_closed": [
@@ -784,9 +820,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-26T05:03:04.377332+00:00",
-  "hours_scanned_last_24": 21,
-  "hours_scanned_last_72": 29
+  "last_scan_utc": "2026-12-26T06:03:07.259591+00:00",
+  "hours_scanned_last_24": 22,
+  "hours_scanned_last_72": 30
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
