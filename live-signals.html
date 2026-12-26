@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#141109" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'" />
-  <title>Live Signals — Kudbee Quant</title>
-  <meta name="description" content="Live confluence signals from the Kudbee Quant engine: 1h, ≥50% confluence, 3R limit-retrace setup. Directional reads, not advice." />
-  <meta name="robots" content="noindex, follow" />
+  <title>Track Record — Kudbee Quant</title>
+  <meta name="description" content="Every paper trade the Kudbee Quant bot has closed under its current rules, after fees, losses included. Updated hourly." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kudbeex.xyz/live-signals.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kudbee Quant" />
-  <meta property="og:title" content="Live Signals — directional reads from the Kudbee Quant engine" />
-  <meta property="og:description" content="Live 1h confluence signals: ≥50% confluence, 3R limit-retrace bracket, long and short. Directional reads from the engine — not financial advice." />
+  <meta property="og:title" content="Track Record — Kudbee Quant" />
+  <meta property="og:description" content="Every paper trade the Kudbee Quant bot has closed under its current rules, after fees, losses included. Updated hourly." />
   <meta property="og:url" content="https://kudbeex.xyz/live-signals.html" />
   <meta property="og:image" content="https://kudbeex.xyz/assets/img/og-cover.png" />
   <meta property="og:image:width" content="1200" />
@@ -20,8 +20,8 @@
   <meta property="og:image:type" content="image/png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@KudbeeZero" />
-  <meta name="twitter:title" content="Live Signals — Kudbee Quant" />
-  <meta name="twitter:description" content="Live 1h confluence reads from the engine — long and short, with the full 3R bracket. Directional reads, not advice." />
+  <meta name="twitter:title" content="Track Record — Kudbee Quant" />
+  <meta name="twitter:description" content="Every paper trade the Kudbee Quant bot has closed under its current rules, after fees, losses included. Updated hourly." />
   <meta name="twitter:image" content="https://kudbeex.xyz/assets/img/og-cover.png" />
   <meta name="twitter:image:alt" content="Kudbee Quant — autonomous crypto quant trading platform" />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
@@ -29,25 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css?v=3" />
-  <style>
-    .signals-wrap { max-width: 1080px; margin: 0 auto; padding: 5rem 1.25rem 4rem; }
-    .signals-head { display:flex; flex-wrap:wrap; gap:1rem; align-items:baseline; justify-content:space-between; }
-    .signals-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin-top:1.5rem; }
-    .signal-card { background:#111726; border:1px solid #1e2740; border-radius:14px; padding:1.1rem 1.2rem; }
-    .signal-card__head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.6rem; }
-    .signal-card__sym { font-family:'Fraunces',sans-serif; font-weight:700; font-size:1.1rem; }
-    .signal-card__price { font-family:'JetBrains Mono',monospace; color:#9fb0d0; }
-    .signal-card__row { display:flex; justify-content:space-between; font-size:.92rem; padding:.22rem 0; color:#c4d0e6; }
-    .signal-card__muted { color:#6f7da0; }
-    .signal-card__bracket { margin-top:.6rem; padding-top:.6rem; border-top:1px dashed #2a3550; font-family:'JetBrains Mono',monospace; font-size:.85rem; }
-    .signal-card__bracket div { display:flex; justify-content:space-between; padding:.15rem 0; color:#c4d0e6; }
-    .dir--up { color:#3ddc84; } .dir--down { color:#ff5d5d; } .dir--flat { color:#9fb0d0; }
-    .signals-disc { margin-top:1.6rem; font-size:.85rem; color:#7a88aa; border-left:3px solid #E8842C; padding-left:.9rem; }
-    @media (max-width:680px) {
-      .signals-wrap { padding: 5.5rem 1rem 3rem; }
-      .signals-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/track-record.css?v=1" />
 </head>
 <body>
   <header class="nav scrolled" id="nav">
@@ -58,7 +40,7 @@
       <nav class="nav__links" aria-label="Primary">
         <a href="index.html#features">Features</a>
         <a href="methodology.html">Methodology</a>
-        <a href="live-signals.html" aria-current="page">Live Signals</a>
+        <a href="live-signals.html" aria-current="page">Track Record</a>
         <a href="lab.html">The Lab</a>
         <a href="blog/">Blog</a>
       </nav>
@@ -67,28 +49,35 @@
     </div>
   </header>
 
-  <main class="signals-wrap">
-    <div class="signals-head">
-      <div>
-        <h1>Live Signals</h1>
-        <p id="signals-status">Loading live signals…</p>
+  <main class="container record">
+    <header class="record__head">
+      <h1>Track record</h1>
+      <p class="record__lede">Every paper trade closed under the current rules, after fees, losses included. No real money is traded.</p>
+      <p class="record__status" id="status" role="status">Loading…</p>
+    </header>
+
+    <div id="record" hidden>
+      <dl class="stats" id="stats"></dl>
+
+      <section class="card">
+        <h2>Running total after fees</h2>
+        <p class="card__note">In R: 1R is the amount risked on one trade. One point per day.</p>
+        <div class="chart" id="chart"></div>
+      </section>
+
+      <div class="split">
+        <section class="card"><h2>By month</h2><div class="table-wrap"><table id="months"></table></div></section>
+        <section class="card"><h2>Open and waiting</h2><div class="table-wrap"><table id="active"></table></div>
+          <p class="card__note">Entry, stop and target stay private while a trade is live.</p></section>
       </div>
-      <button id="signals-refresh" class="btn btn--primary btn--sm">Refresh</button>
+
+      <section class="card"><h2>Last 20 closed</h2><div class="table-wrap"><table id="recent"></table></div></section>
     </div>
 
-    <div id="signals-grid" class="signals-grid"></div>
-
-    <p class="signals-disc">
-      These are the engine's directional reads on the 1-hour timeframe using the
-      validated config (≥50% confluence, 3R target, 0.25-ATR limit-retrace entry,
-      maker fills). A read is <strong>not a trade signal and not advice</strong>.
-      The edge is modest, regime-dependent, and execution-gated; size small and
-      paper-test before risking capital. Markets do not offer high return at low
-      risk.
-    </p>
+    <p class="record__disc">Results are simulated fills on live prices, so real trading would likely do worse. Past results do not predict future ones. Not financial advice. <a href="methodology.html">How it is measured</a></p>
   </main>
 
   <script src="assets/js/main.js?v=3" defer></script>
-  <script src="assets/js/live-signals.js"></script>
+  <script src="assets/js/track-record.js?v=1" defer></script>
 </body>
 </html>

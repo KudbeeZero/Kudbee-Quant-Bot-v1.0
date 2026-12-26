@@ -39,7 +39,8 @@ set -uo pipefail
 # (create-only; renames/deletions) are staged too.
 DATA_PATHS=(data/journal.json data/alert_inbox data/heartbeat.json data/notify_state.json
             data/levels_snapshot.json data/vectors_snapshot.json
-            data/agent_brief.md data/agent_brief.json data/trades.csv)
+            data/agent_brief.md data/agent_brief.json data/trades.csv
+            assets/data/track-record.json)
 # Regenerable telemetry — safe to auto-resolve to THIS run's version on conflict
 # (heartbeat is bounded pure observability; notify_state is a last-read snapshot;
 # the levels/vectors snapshots are rebuilt from the engine every scan and are what
@@ -48,7 +49,8 @@ DATA_PATHS=(data/journal.json data/alert_inbox data/heartbeat.json data/notify_s
 # The agent_brief/trades files are rebuilt from the journal every scan (§101).
 REGEN_PATHS=(data/heartbeat.json data/notify_state.json
              data/levels_snapshot.json data/vectors_snapshot.json
-             data/agent_brief.md data/agent_brief.json data/trades.csv)
+             data/agent_brief.md data/agent_brief.json data/trades.csv
+            assets/data/track-record.json)
 MAX_ATTEMPTS="${COMMIT_JOURNAL_ATTEMPTS:-5}"
 
 _is_regen() {
