@@ -3141,3 +3141,17 @@ trading smaller). Cap 2 was best on 2019-2024 live coins and beat no cap there a
 coins (4.82 vs 4.52), but lost on the 2024-06+ holdout (3.17 vs 3.87). FAIL. Caps do cut drawdown
 (holdout 142R to 70R at cap 2) but also cut return (+549R to +223R), so trading smaller does as well
 or better. Cap 3 lost on the unseen coins (2.98 vs 4.52).
+
+## §112 · Website track record replaces Live Signals (2026-12-26)
+
+The Fly API behind `/api/*` was not answering (HTTP 530), so Live Signals showed "offline".
+`live-signals.html` is now a track record built from `assets/data/track-record.json`, which
+`agent_brief.write` rebuilds each scan. Bot commits carry `[skip ci]`, so a deploy never picks the
+file up: `functions/track-record.js` reads it from `main` at request time. It holds no entry, stop,
+target or id (same reason `/data/*` is blocked at the edge). Trade Flow and parts of the Lab still
+need the API. Home hero: `.scene--hero` had zeroed the top padding, hiding the pill under the nav.
+The journal has no trades closed 2026-08-23 to 09-12 or 09-29 to 11-03; the page says so.
+Site data audit (2026-12-26): Lab data rebuilt with the live trend filter and 0.09% fee
+(`scripts/generate_lab_data.py`; needs Yahoo for stocks). Lab charts are static, so rerun the script
+to refresh them. Trade Flow falls back to the walkthrough while the API is down. June reports are
+labelled as old snapshots. Product claims (no-code builder, live signals) were not changed: owner call.

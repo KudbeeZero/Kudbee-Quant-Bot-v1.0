@@ -144,7 +144,7 @@
           { anchor: "middle", fill: v < 0 ? C.red : C.text, size: 9.5 }));
       });
     });
-    s.appendChild(txt(padL, H - 6, "round-trip fee  →  taker (0.20%) nearly kills the edge",
+    s.appendChild(txt(padL, H - 6, "round-trip fee  →  nothing left by 0.20%",
       { fill: C.muted, size: 10.5 }));
     // legend
     groups.forEach(function (g, i) {
@@ -237,30 +237,6 @@
     sel.addEventListener("change", render); render();
   }
 
-  /* ---- Live forward track record (resolved trades) + bot vs human ---- */
-  function loadForward() {
-    var status = document.getElementById("fwd-status"), host = document.getElementById("chart-forward");
-    if (!host) return;
-    var API = (window.KUDBEE_API_BASE || "") + "/api";
-    fetch(API + "/journal").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (j) {
-      var bs = (j.by_source || {});
-      function srcTxt(o) { return (o && o.n) ? ((o.expectancy_r >= 0 ? "+" : "") + o.expectancy_r.toFixed(3) + "R (n=" + o.n + ")") : "no data yet"; }
-      setText("src-bot", srcTxt(bs.bot)); setText("src-human", srcTxt(bs.human));
-      var ser = j.resolved_series || [];
-      if (ser.length < 2) { status.textContent = "Only " + ser.length + " resolved trade(s) so far — the curve fills in as trades close."; host.innerHTML = ""; return; }
-      var eq = [0], cum = 0;
-      ser.forEach(function (t) { cum += t.r; eq.push(cum); });
-      host.innerHTML = "";
-      lineCurves(host, [{ name: "cumulative R", data: eq, color: C.honey, sub: (cum >= 0 ? "+" : "") + cum.toFixed(1) + "R" }],
-        { baseline: 0, xLabel: "resolved trade #" });
-      status.textContent = "Live · " + ser.length + " resolved trades · updated " + new Date().toLocaleTimeString();
-    }).catch(function () {
-      status.textContent = "Engine offline — your live forward record appears when the API is running. The backtests above are the prior; this becomes the posterior.";
-      host.innerHTML = "";
-    });
-  }
-
   function fill(id, fn) { var h = document.getElementById(id); if (h) try { fn(h); } catch (e) { h.textContent = "chart error"; } }
   function setText(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
 
@@ -289,36 +265,6 @@
       calcBox("a 3R winner makes", "$" + (dollarRisk * 3).toLocaleString(undefined, { maximumFractionDigits: 2 }), "co--good");
   }
 
-  /* ---- Live book exposure (same-origin API; graceful fallback) ---- */
-  function loadExposure() {
-    var status = document.getElementById("exp-status");
-    var host = document.getElementById("exp-table");
-    if (!host) return;
-    var API = (window.KUDBEE_API_BASE || "") + "/api";
-    fetch(API + "/journal").then(function (r) {
-      if (!r.ok) throw new Error(r.status); return r.json();
-    }).then(function (j) {
-      var ex = j.exposure || [];
-      if (!ex.length) { status.textContent = "No open risk right now — flat book."; host.innerHTML = ""; return; }
-      var cap = 2; // % gross cap per coin (matches the engine default)
-      var rows = ex.map(function (e) {
-        var pctW = Math.min(100, (e.gross_risk_pct / (cap * 1.5)) * 100);
-        var col = e.gross_risk_pct > cap ? C.red : (e.gross_risk_pct >= cap ? C.honey : C.mint);
-        var dir = e.net_direction > 0 ? "net long" : (e.net_direction < 0 ? "net short" : "flat");
-        return '<div class="exp-row"><span class="exp-sym">' + e.symbol + '</span>' +
-          '<span class="exp-bar"><i style="width:' + pctW.toFixed(0) + '%;background:' + col + '"></i></span>' +
-          '<span class="exp-amt">' + e.gross_risk_pct.toFixed(0) + '% <span style="color:#847B6B">' + dir + '</span></span></div>';
-      }).join("");
-      host.innerHTML = rows;
-      status.textContent = "Live · " + (j.total_gross_risk_pct || 0) + "% whole-book gross risk · cap " +
-        cap + "%/coin · updated " + new Date().toLocaleTimeString();
-    }).catch(function (e) {
-      status.textContent = "Engine offline — exposure shows when the API is running " +
-        "(uvicorn kudbee_quant.api:app). Your two-sided risk guard still runs in the bot.";
-      host.innerHTML = "";
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
     fill("chart-equity", equityChart);
     fill("chart-survival", survivalChart);
@@ -332,7 +278,6 @@
       setText("ls-both", sgn(ls.both.exp));
     }
     venueWidget();
-    loadForward();
     var sm = D.equity.sample;
     setText("stat-exp", (sm.exp >= 0 ? "+" : "") + sm.exp + "R");
     setText("stat-win", sm.win + "%");
@@ -349,6 +294,5 @@
     });
     runCalc();
     // Live book exposure (graceful fallback if the engine API is offline).
-    loadExposure();
   });
 })();

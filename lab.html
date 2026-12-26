@@ -119,7 +119,7 @@
       <nav class="nav__links" aria-label="Primary">
         <a href="index.html#features">Features</a>
         <a href="methodology.html">Methodology</a>
-        <a href="live-signals.html">Live Signals</a>
+        <a href="live-signals.html">Track Record</a>
         <a href="lab.html" aria-current="page">The Lab</a>
         <a href="blog/">Blog</a>
       </nav>
@@ -132,15 +132,16 @@
     <section class="lab__hero">
       <span class="tag">REAL BACKTEST DATA · NOT A SIMULATION OF HOPE</span>
       <h1>The Lab</h1>
-      <p>Every chart below is generated from the live engine on real market data —
-        the validated config (1-hour, ≥50% confluence, 1.5-ATR stop, 3R target,
-        0.25-ATR limit-retrace maker entry) across the top crypto majors and a
-        basket of commission-free stocks. We show risk as loudly as return,
-        because that is the only honest way to show an edge.</p>
+      <p>Backtests, not live results: the 1-hour rules with the trend filter
+        (≥50% confluence, 1.5-ATR stop, 3R target, 0.25-ATR limit entry) on the
+        most recent 4,000 hourly bars of ten crypto coins and six US stocks, after
+        a 0.09% round-trip fee unless a chart says otherwise. For what the bot has
+        actually recorded, see the <a href="live-signals.html">track record</a>,
+        which can look much worse than a backtest.</p>
     </section>
 
     <a href="leverage-report.html" style="display:block;margin:0 0 26px;padding:24px 26px;border-radius:16px;background:linear-gradient(180deg,rgba(232,132,44,.10),rgba(255,255,255,.03));border:1px solid rgba(232,132,44,.35);transition:border-color .2s;">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:#F2A65A;">NEW · INVESTOR RESEARCH BRIEF →</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:#F2A65A;">JUNE 2026 SNAPSHOT · RESEARCH BRIEF →</span>
       <h2 style="font-family:'Fraunces',sans-serif;font-size:1.45rem;margin:.4rem 0 .5rem;color:#F4EFE6;">Leverage &amp; break-even viability — the full write-up</h2>
       <p style="color:#B7AC99;max-width:70ch;line-height:1.6;margin:0;">Does tiny-stake, high-leverage, move-to-break-even management actually survive real fees and liquidation? 497 trades, pre-registered. 50× is a ruin machine; a marginal edge survives only at near-zero maker fees and ≤10× — and only if maker fills are real. Read the honest, gated brief.</p>
     </a>
@@ -161,27 +162,26 @@
         even is. Note the log scale.</p>
       <div class="chart-wrap"><div id="chart-equity"></div></div>
       <div class="takeaway">10× leverage is a <strong>cap</strong>, not a bet size.
-        To risk ~2% of the account with a ~1.4% stop you use roughly <strong>1.4×</strong>
-        your equity in position — not 10×. On crypto we'd run <strong>1% risk per
-        trade</strong>; the drawdowns are real even then.</div>
+        To risk ~2% of the account with a ~1.9% stop you use roughly <strong>1.05×</strong>
+        your equity in position — not 10×. This short sample flatters the sizing: the bot's own record has
+        fallen more than 200R from a high, so we would risk <strong>0.1% or
+        less</strong> per trade.</div>
     </section>
 
     <section class="panel">
       <h2>Long AND short — the system trades both sides</h2>
       <p class="sub">The engine takes longs <em>and</em> shorts (whichever way
         confluence points). Here's every trade split by direction, each as its own
-        $100 equity curve at 1% risk. Over this window shorts carried it — crypto
-        was weak — but that's the point: a two‑sided system <strong>adapts to the
-        regime</strong> instead of betting the market only goes up.</p>
+        $100 equity curve at 1% risk. Which side does better changes from one
+        window to the next.</p>
       <div class="stats" style="margin:.2rem 0 1rem;">
         <div class="stat"><div class="stat__v" id="ls-long">—</div><div class="stat__l">LONG trades — expectancy</div></div>
         <div class="stat"><div class="stat__v" id="ls-short">—</div><div class="stat__l">SHORT trades — expectancy</div></div>
         <div class="stat"><div class="stat__v" id="ls-both">—</div><div class="stat__l">BOTH combined — expectancy</div></div>
       </div>
       <div class="chart-wrap"><div id="chart-longshort"></div></div>
-      <div class="takeaway">Don't assume shorts always win — it's
-        <strong>regime‑dependent</strong>. In a bull window longs carry it. Trading
-        both sides is what kept this green while the assets themselves fell.</div>
+      <div class="takeaway">Don't assume either side always wins — it's
+        <strong>regime‑dependent</strong>.</div>
     </section>
 
     <section class="panel">
@@ -200,13 +200,11 @@
     <section class="panel">
       <h2>The edge is fee-sensitive — this is the whole game</h2>
       <p class="sub">Mean expectancy per trade at different round-trip costs. The
-        edge is real at maker fees (0–0.04%) and <strong>nearly dies at taker
-        fees (0.20%)</strong>. This is why the entry is a limit/maker order and why
-        low-fee venues matter more than any indicator setting.</p>
+        average falls as fees rise and is <strong>gone by 0.20%</strong>. The bot's
+        record charges 0.09%.</p>
       <div class="chart-wrap"><div id="chart-fee"></div></div>
-      <div class="takeaway">Trade as a <strong>maker</strong>, or don't trade this
-        edge at all. Commission-free stocks and 0%-maker crypto venues are where
-        it lives.</div>
+      <div class="takeaway">Fees decide whether anything is left. Cheaper
+        venues matter more than small setting changes.</div>
     </section>
 
     <section class="panel">
@@ -220,22 +218,20 @@
       </label>
       <div id="venue-out" class="calc-out"></div>
       <div class="takeaway">Same strategy, same trades — only the venue changed. A
-        0%‑maker venue keeps the whole edge; a 0.20%+ taker venue erases it.</div>
+        0% venue keeps the most; at 0.20% or more nothing is left.</div>
     </section>
 
     <section class="panel">
       <h2>Double-top / double-bottom — the neckline break</h2>
-      <p class="sub">Trading the classic M/W pattern honestly: fading the equal
-        highs/lows barely beats random, but waiting for the <strong>neckline
-        break</strong> (a confirmed close through structure) is a genuine, if
-        secondary, edge — tested with the same maker execution.</p>
+      <p class="sub">The classic M/W pattern, traded on the <strong>neckline
+        break</strong> (a confirmed close through structure), on the crypto coins.</p>
       <div class="stats" style="margin:.4rem 0 0;">
         <div class="stat"><div class="stat__v" id="stat-pattern">—</div><div class="stat__l">mean expectancy / trade</div></div>
         <div class="stat"><div class="stat__v" id="stat-pattern-pos">—</div><div class="stat__l">of assets positive</div></div>
-        <div class="stat"><div class="stat__v" id="stat-assets">—</div><div class="stat__l">universe tested</div></div>
+        <div class="stat"><div class="stat__v" id="stat-assets">—</div><div class="stat__l">markets in the Lab (pattern: crypto only)</div></div>
       </div>
-      <div class="takeaway">Confirms the project's core lesson: trade the
-        <strong>break</strong>, not the touch. The confirmation <em>is</em> the edge.</div>
+      <div class="takeaway">A small average, not tested for statistical
+        significance. It is not proof of an edge.</div>
     </section>
 
     <section class="panel">
@@ -247,61 +243,34 @@
         or below&nbsp;1×.</p>
       <div class="calc">
         <label>Account ($)<input id="c-acct" type="number" value="1000" min="1" step="50" /></label>
-        <label>Risk per trade (%)<input id="c-risk" type="number" value="1" min="0.1" max="10" step="0.1" /></label>
+        <label>Risk per trade (%)<input id="c-risk" type="number" value="0.1" min="0.1" max="10" step="0.1" /></label>
         <label>Stop distance (% of price)<input id="c-stop" type="number" value="1.5" min="0.1" max="20" step="0.1" /></label>
       </div>
       <div id="calc-out" class="calc-out"></div>
-      <div class="takeaway">Rule of thumb from the data: <strong>1% risk</strong>, and if
-        the calculator shows leverage above ~1.5× you're either risking too much or
-        your stop is too tight — back off, don't borrow.</div>
+      <div class="takeaway">Keep risk at <strong>0.1% or less</strong> per trade and
+        leverage at or below 1×. Back off rather than borrow.</div>
     </section>
 
     <section class="panel">
-      <h2>Your forward track record — live, no cherry‑picking</h2>
-      <p class="sub">This is the honest scoreboard: the actual resolved paper trades
-        from the live journal, plotted as a running equity curve in R. It's empty or
-        thin until enough trades resolve — that's the point. A backtest is a promise;
-        <strong>this</strong> is the receipt.</p>
-      <p id="fwd-status" class="sub" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;">Loading forward record…</p>
-      <div class="chart-wrap"><div id="chart-forward"></div></div>
-      <div class="stats" style="margin-top:1rem;">
-        <div class="stat"><div class="stat__v" id="src-bot">—</div><div class="stat__l">BOT edge (resolved, R)</div></div>
-        <div class="stat"><div class="stat__v" id="src-human">—</div><div class="stat__l">YOUR reads (resolved, R)</div></div>
-      </div>
-      <div class="takeaway">Your discretionary reads (logged with <code>read-add</code>)
-        are scored <strong>separately</strong> from the bot — so we find out whose
-        edge is whose, honestly.</div>
-    </section>
-
-    <section class="panel">
-      <h2>Live book exposure — your two‑sided risk guard</h2>
-      <p class="sub">You can hold a 1h long and a 5m short on the same coin at once —
-        but two trades mean two risks. This reads your live journal and shows the
-        <strong>combined</strong> long+short risk per coin, so running both sides
-        can't quietly over‑expose you. Gross = worst case if everything loses; net =
-        your true directional bet.</p>
-      <p id="exp-status" class="sub" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;">Loading live exposure…</p>
-      <div id="exp-table"></div>
-      <div class="takeaway">The engine <strong>blocks</strong> a new trade if it would
-        push a coin's gross risk past your cap (default 2%). This panel is the
-        eyeball version of that seatbelt.</div>
+      <h2>What actually happened</h2>
+      <p class="sub">Every closed paper trade under the current rules, after fees,
+        losses included: <a href="live-signals.html">see the track record</a>.</p>
     </section>
 
     <p class="lab__disc">
       <strong>Read this.</strong> These are backtests and forward paper results, not
-      a track record of real money. The edge is modest, regime-dependent, and
-      execution-gated — it survives only at maker fees and only with disciplined
-      position sizing. Drawdowns of 40–65% appear even in the "good" sizing. Past
+      a track record of real money. Any edge is modest and depends on the market and
+      on fees. Live falls have been far deeper than these short backtests show. Past
       performance does not predict future results. Nothing here is financial advice.
       Markets do not offer high return at low risk, and anyone who tells you
       otherwise is selling something.
     </p>
-    <p class="lab__foot">Generated from live data on <span id="gen-date">—</span> ·
+    <p class="lab__foot">Backtest charts built on <span id="gen-date">—</span> ·
       Kudbee Quant engine · the honesty layer is the product.</p>
   </main>
 
   <script src="assets/js/main.js?v=3" defer></script>
-  <script src="assets/js/lab-data.js"></script>
-  <script src="assets/js/lab.js"></script>
+  <script src="assets/js/lab-data.js?v=4"></script>
+  <script src="assets/js/lab.js?v=4"></script>
 </body>
 </html>

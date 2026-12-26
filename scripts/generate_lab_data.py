@@ -9,12 +9,13 @@ from kudbee_quant.confluence.stack import confluence_position
 from kudbee_quant.backtest.money import trade_log, simulate_account
 from kudbee_quant.backtest.bracket import bracket_backtest, bracket_excursions
 from kudbee_quant.scenarios.patterns import double_top_bottom_break
+from kudbee_quant.config.validated_defaults import TAKER_FEE_PCT
 
 CRYPTO=["binance:BTCUSDT","binance:ETHUSDT","binance:BNBUSDT","binance:SOLUSDT",
         "binance:XRPUSDT","binance:ADAUSDT","binance:DOGEUSDT","binance:AVAXUSDT",
         "binance:LINKUSDT","binance:DOTUSDT"]
 STOCKS=["yahoo:SPY","yahoo:AAPL","yahoo:NVDA","yahoo:MSFT","yahoo:TSLA","yahoo:AMZN"]
-INT="1h"; LIM=4000; STOP=1.5; TR=3.0; RETR=0.25; MINPCT=0.5; FEE=0.0004
+INT="1h"; LIM=4000; STOP=1.5; TR=3.0; RETR=0.25; MINPCT=0.5; FEE=TAKER_FEE_PCT  # the fee the journal and track record charge
 
 def frames(specs):
     out={}
@@ -34,7 +35,7 @@ def ds(arr,k=160):  # downsample to <=k points
 # --- Equity curves (confluence trades, last 300) ---
 logs=[]
 for s,df in FC.items():
-    lg=trade_log(df,confluence_position(df,min_pct=MINPCT),stop_atr=STOP,target_r=TR,
+    lg=trade_log(df,confluence_position(df,min_pct=MINPCT,trend_align=True),stop_atr=STOP,target_r=TR,
                  fee_pct=FEE,limit_retrace_atr=RETR); logs.append(lg)
 allt=pd.concat(logs,ignore_index=True).sort_values("timestamp").reset_index(drop=True)
 sample=allt.tail(300).reset_index(drop=True)
@@ -54,7 +55,7 @@ equity["sample"]={"n":len(sample),"exp":round(float(sample["net_r"].mean()),3),
 
 # --- MFE survival (TP1 vs TP2) ---
 def survival(F):
-    ex=pd.concat([bracket_excursions(df,confluence_position(df,min_pct=MINPCT),
+    ex=pd.concat([bracket_excursions(df,confluence_position(df,min_pct=MINPCT,trend_align=True),
         stop_atr=STOP,limit_retrace_atr=RETR) for df in F.values()],ignore_index=True)
     m=ex["mfe_r"].to_numpy()
     return {"n":int(len(m)),"pts":[[X,round(float((m>=X).mean())*100,0)]
@@ -64,10 +65,10 @@ surv={"crypto":survival(FC),"stocks":survival(FS)}
 # --- Expectancy by fee (pooled) ---
 def exp_by_fee(F):
     out={}
-    for lbl,fee in [("0%",0.0),("0.02%",0.0002),("0.04%",0.0004),("0.20%",0.0020)]:
+    for lbl,fee in [("0%",0.0),("0.02%",0.0002),("0.04%",0.0004),("0.09%",0.0009),("0.20%",0.0020)]:
         tr=[]
         for df in F.values():
-            tr+=list(bracket_backtest(df,confluence_position(df,min_pct=MINPCT),
+            tr+=list(bracket_backtest(df,confluence_position(df,min_pct=MINPCT,trend_align=True),
                 stop_atr=STOP,target_r=TR,fee_pct=fee,limit_retrace_atr=RETR,
                 entry_window=6).trades)
         out[lbl]=round(float(np.mean(tr)),3)

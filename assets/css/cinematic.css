@@ -64,7 +64,7 @@
 .scene { padding-block: clamp(72px, 12vh, 160px); }
 .scene--hero {
   min-height: 100svh; display: grid; align-items: center;
-  padding-block: 0; overflow: clip;
+  padding-block: 88px 0; overflow: clip; /* 88px keeps the top clear of the fixed nav */
 }
 
 /* ---- Scroll-reveal primitives (opt-in via .cin on <html>) ----

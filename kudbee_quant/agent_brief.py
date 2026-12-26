@@ -24,6 +24,8 @@ from .scorecard import book_of
 
 CURRENT_RULES_SINCE = "2026-07-01"      # last change to entry/exit rules (§76)
 OUT_DIR = Path("data")
+# Published by the website, so it holds no entry, stop or target of any trade.
+SITE_FILE = Path("assets/data/track-record.json")
 CSV_COLS = ["id", "symbol", "side", "book", "confluence_pct", "status", "opened_utc",
             "filled_utc", "closed_utc", "entry", "stop", "target", "result_r_before_fees",
             "result_r_after_fees", "zone_ahead", "factors"]
@@ -197,6 +199,37 @@ def to_csv(journal: TradeJournal) -> str:
     return buf.getvalue()
 
 
+def public_record(journal: TradeJournal, *, scans: dict | None = None,
+                  now: datetime | None = None) -> dict:
+    """The website's track record: current rules only, after fees."""
+    now = now or datetime.now(timezone.utc)
+    main = main_book([p for p in journal.predictions
+                      if p.kind == "bracket" and (p.created_at or "") >= CURRENT_RULES_SINCE])
+    done = sorted((p for p in main if p.status in ("hit", "miss") and p.outcome_r is not None),
+                  key=lambda p: p.resolved_at or p.created_at or "")
+    total = peak = drawdown = 0.0
+    curve = {}  # one point per day: the running total at that day's last close
+    for p in done:
+        total += net_outcome_r(p)
+        peak = max(peak, total)
+        drawdown = max(drawdown, peak - total)
+        curve[(p.resolved_at or p.created_at)[:10]] = round(total, 2)
+    active = sorted((p for p in main if p.status in ("open", "pending")),
+                    key=lambda p: p.created_at or "", reverse=True)
+    return {
+        "generated_utc": now.isoformat(timespec="seconds"),
+        "since": CURRENT_RULES_SINCE,
+        "totals": {**_stats(done), "max_drawdown_r": round(drawdown, 2)},
+        "curve": [{"day": d, "total_r": r} for d, r in curve.items()],
+        "months": _group(done, lambda p: (p.resolved_at or p.created_at or "")[:7]),
+        "active": [{"coin": p.symbol, "side": _side(p), "opened_utc": p.created_at,
+                    "state": "open" if p.status == "open" else "waiting to fill"} for p in active],
+        "recent": [{"coin": p.symbol, "side": _side(p), "closed_utc": p.resolved_at,
+                    "result_r_after_fees": round(net_outcome_r(p), 2)} for p in reversed(done[-20:])],
+        "hours_scanned_last_24": (scans or {}).get("hours_scanned_last_24"),
+    }
+
+
 def scan_stats(history: list[str], now: datetime) -> dict:
     def hours(n: int) -> int:
         cut = now - timedelta(hours=n)
@@ -211,9 +244,13 @@ def write(journal: TradeJournal | None = None, out_dir: Path | None = None) -> l
     out = Path(out_dir or OUT_DIR)
     out.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
-    brief = build(j, scans=scan_stats(load_history(HEARTBEAT_PATH), now), now=now)
+    scans = scan_stats(load_history(HEARTBEAT_PATH), now)
+    brief = build(j, scans=scans, now=now)
     files = {"agent_brief.json": json.dumps(brief, indent=1) + "\n",
              "agent_brief.md": to_markdown(brief), "trades.csv": to_csv(j)}
     for name, text in files.items():
         (out / name).write_text(text)
-    return [out / n for n in files]
+    site = out / SITE_FILE.name if out_dir else SITE_FILE
+    site.parent.mkdir(parents=True, exist_ok=True)
+    site.write_text(json.dumps(public_record(j, scans=scans, now=now)) + "\n")
+    return [out / n for n in files] + [site]

@@ -66,7 +66,8 @@ def test_markdown_and_csv(journal):
 def test_empty_journal_and_write(tmp_path):
     j = TradeJournal(path=tmp_path / "none.json", client=object())
     paths = ab.write(j, tmp_path / "out")
-    assert [p.name for p in paths] == ["agent_brief.json", "agent_brief.md", "trades.csv"]
+    assert [p.name for p in paths] == ["agent_brief.json", "agent_brief.md", "trades.csv",
+                                        "track-record.json"]
     assert "None." in paths[1].read_text()
 
 
@@ -89,3 +90,13 @@ def test_telegram_alerts_show_the_same_id(journal, monkeypatch):
     was = {"trades": {pending.id: {"symbol": "BTCUSDT", "status": "pending"}}}
     now = {"trades": {pending.id: {"symbol": "BTCUSDT", "status": "open"}}}
     assert ev.format_event(ev.diff_events(was, now)[0]).endswith(f"Trade ID: {pending.id}")
+
+
+def test_public_record_hides_levels_and_tracks_drawdown(journal):
+    d = ab.public_record(journal, now=NOW)
+    assert d["totals"]["closed"] == 3                  # current rules, no side test
+    assert d["curve"][-1]["total_r"] == d["totals"]["total_r_after_fees"]
+    assert d["totals"]["max_drawdown_r"] >= 0
+    assert d["active"]
+    text = json.dumps(d)
+    assert not any(k in text for k in ('"entry"', '"stop"', '"target"', '"id"', "factors"))
