@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-26T03:03:01+00:00. All times UTC.
+Written by the bot at 2026-12-26T04:03:01+00:00. All times UTC.
 
 ## How to read this
 
@@ -14,6 +14,32 @@ Written by the bot at 2026-12-26T03:03:01+00:00. All times UTC.
 - The 'runner(_run)' book is a side test. It is left out of every total here except its own row.
 - The breakdowns describe the past; they are not advice. '50% confluence beats 60%+' was tested on 2019-2024 prices and did not hold, so do not suggest dropping the 60%+ trades (MEMORY §99).
 - Cancelled = a limit order that never filled. It is not a loss.
+
+## Strategy
+
+⬡ KUDBEE QUANT — What we do and why (paper only)
+
+RULES
+▸ 10 factors vote long or short; we act at 50% net agreement or more
+▸ Never against the 800 EMA (the big trend)
+▸ Limit entry on a 0.25 ATR pullback, so we don't chase
+▸ Stop 1.5 ATR (= 1R), target 3R, time exit after 24 bars
+
+WHY
+▸ No single setup has proved itself here; stacking them is what we test
+▸ Most trades lose. At 3R, break-even is about a 25% win rate before fees
+▸ Fees matter: judge results after fees
+
+WHAT THE TESTS SAY (after fees, 10 coins, 1h)
+▸ 2019–2024: about +0.10R per trade
+▸ 2024-06 to 2026-12: about +0.07R, and could be zero (95% range -0.01 to +0.15)
+▸ Vector zones: no filter proven
+
+TINO / TRADERS REALITY
+We borrow his vector candles and EMAs. This is not his system and he does not endorse it.
+“When you see a green vector candle appearing at the highs, understand that it's the market maker running retail shorts — price is coming back down. The vector candle is not your signal to buy.”
+— Tino, Lesson 1 (2022-08-02), as quoted in a third-party transcript digest; not checked against the video.
+We tested letting vector candles vote his way: no measurable difference, so the bot's vote is unchanged.
 
 ## Results
 
@@ -75,11 +101,14 @@ Written by the bot at 2026-12-26T03:03:01+00:00. All times UTC.
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 122 | 36 (30%) | -5.9R | -0.048R | +0.2R |
 
-## Active trades (3)
+## Active trades (6)
 
 - `2b4686d4` ADAUSDT short (core), entry 0.130321, stop 0.13225, target 0.124536, limit order not filled yet
 - `b8c4b4b1` DOTUSDT short (core), entry 0.561589, stop 0.571125, target 0.532982, limit order not filled yet
 - `f61c628a` ETHUSDT long (core), entry 1587.26, stop 1567.59, target 1646.28, limit order not filled yet
+- `5c3d976e` XRPUSDT short (core), entry 0.805668, stop 0.816275, target 0.773846, limit order not filled yet
+- `dff27431` DOGEUSDT short (core), entry 0.0494534, stop 0.0501337, target 0.0474123, limit order not filled yet
+- `32355000` AVAXUSDT short (core), entry 5.80725, stop 5.87475, target 5.60475, limit order not filled yet
 
 ## Last 20 closed
 
@@ -106,10 +135,11 @@ Written by the bot at 2026-12-26T03:03:01+00:00. All times UTC.
 
 ## Scans
 
-Last scan: 2026-12-26T03:03:01.393785+00:00. The bot scanned in 19 of the last 24 hours and 28 of the last 72. The goal is every hour.
+Last scan: 2026-12-26T04:03:00.758690+00:00. The bot scanned in 20 of the last 24 hours and 29 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
+- start here (all sources): `AGENTS.md`
 - every trade: `data/trades.csv`
 - raw journal: `data/journal.json`
 - what has been tested and learned: `docs/MEMORY.md (newest sections last)`

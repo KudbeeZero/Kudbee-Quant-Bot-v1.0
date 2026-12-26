@@ -1,8 +1,8 @@
 {
   "agg": {
-    "losers": 0,
-    "n": 3,
-    "unrealized_r": 0.9602,
+    "losers": 1,
+    "n": 6,
+    "unrealized_r": 0.7144,
     "winners": 2
   },
   "trades": {
@@ -14,7 +14,27 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.37407407407408294
+      "ur": 0.9444444444444429
+    },
+    "32355000": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "AVAXUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    },
+    "5c3d976e": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "XRPUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "b8c4b4b1": {
       "dl_soon": false,
@@ -24,17 +44,27 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.5861423220973861
+      "ur": 1.0056179775281018
     },
-    "f61c628a": {
+    "dff27431": {
       "dl_soon": false,
       "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "ETHUSDT",
+      "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
+    },
+    "f61c628a": {
+      "dl_soon": false,
+      "health": "near stop",
+      "status": "pending",
+      "stop_touched": true,
+      "symbol": "ETHUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -1.235645954727806
     }
   }
 }

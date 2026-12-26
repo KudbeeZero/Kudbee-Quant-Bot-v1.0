@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T03:03:01+00:00",
+ "generated_utc": "2026-12-26T04:03:01+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -12,6 +12,7 @@
   "The breakdowns describe the past; they are not advice. '50% confluence beats 60%+' was tested on 2019-2024 prices and did not hold, so do not suggest dropping the 60%+ trades (MEMORY \u00a799).",
   "Cancelled = a limit order that never filled. It is not a loss."
  ],
+ "strategy": "\u2b21 KUDBEE QUANT \u2014 What we do and why (paper only)\n\nRULES\n\u25b8 10 factors vote long or short; we act at 50% net agreement or more\n\u25b8 Never against the 800 EMA (the big trend)\n\u25b8 Limit entry on a 0.25 ATR pullback, so we don't chase\n\u25b8 Stop 1.5 ATR (= 1R), target 3R, time exit after 24 bars\n\nWHY\n\u25b8 No single setup has proved itself here; stacking them is what we test\n\u25b8 Most trades lose. At 3R, break-even is about a 25% win rate before fees\n\u25b8 Fees matter: judge results after fees\n\nWHAT THE TESTS SAY (after fees, 10 coins, 1h)\n\u25b8 2019\u20132024: about +0.10R per trade\n\u25b8 2024-06 to 2026-12: about +0.07R, and could be zero (95% range -0.01 to +0.15)\n\u25b8 Vector zones: no filter proven\n\nTINO / TRADERS REALITY\nWe borrow his vector candles and EMAs. This is not his system and he does not endorse it.\n\u201cWhen you see a green vector candle appearing at the highs, understand that it's the market maker running retail shorts \u2014 price is coming back down. The vector candle is not your signal to buy.\u201d\n\u2014 Tino, Lesson 1 (2022-08-02), as quoted in a third-party transcript digest; not checked against the video.\nWe tested letting vector candles vote his way: no measurable difference, so the bot's vote is unchanged.",
  "results": {
   "last_24h": {
    "closed": 5,
@@ -326,7 +327,7 @@
   "avg_r_after_fees": -1.073,
   "total_r_before_fees": -3.0,
   "avg_r_before_fees": -1.0,
-  "active": 3
+  "active": 6
  },
  "active_trades": [
   {
@@ -344,7 +345,8 @@
    "target": 0.12453571428571428,
    "result_r_before_fees": null,
    "result_r_after_fees": null,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "b8c4b4b1",
@@ -361,7 +363,8 @@
    "target": 0.5329821428571431,
    "result_r_before_fees": null,
    "result_r_after_fees": null,
-   "zone_ahead": true
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:+0 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
   },
   {
    "id": "f61c628a",
@@ -371,14 +374,69 @@
    "confluence_pct": "50",
    "status": "pending",
    "opened_utc": "2026-12-26T02:02:54.172813+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-26 03:00:00+00:00",
    "closed_utc": null,
    "entry": 1587.2608928571428,
    "stop": 1567.58625,
    "target": 1646.2848214285714,
    "result_r_before_fees": null,
    "result_r_after_fees": null,
-   "zone_ahead": true
+   "zone_ahead": true,
+   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "5c3d976e",
+   "symbol": "XRPUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-26T04:02:39.912006+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.805667857142857,
+   "stop": 0.8162749999999999,
+   "target": 0.7738464285714285,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:+1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:-1 v_sweep:+0 v_vector:-1 v_fvg:+0"
+  },
+  {
+   "id": "dff27431",
+   "symbol": "DOGEUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T04:02:44.395045+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.049453392857142855,
+   "stop": 0.05013375,
+   "target": 0.04741232142857143,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "32355000",
+   "symbol": "AVAXUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-26T04:02:48.872477+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 5.807250000000001,
+   "stop": 5.874750000000001,
+   "target": 5.60475,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:-1 v_fvg:+0"
   }
  ],
  "last_20_closed": [
@@ -397,7 +455,8 @@
    "target": 1651.103214285714,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.07,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "215595e9",
@@ -414,7 +473,8 @@
    "target": 0.8515642857142857,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.067,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "1472cfb5",
@@ -431,7 +491,8 @@
    "target": 1651.103214285714,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.07,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "0bce0105",
@@ -448,7 +509,8 @@
    "target": 8.296446428571429,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.076,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "8cc7ad11",
@@ -465,7 +527,8 @@
    "target": 52228.64571428571,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.069,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "172ca9ee",
@@ -482,7 +545,8 @@
    "target": 1597.2839285714283,
    "result_r_before_fees": 3.0,
    "result_r_after_fees": 2.937,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "43a83718",
@@ -499,7 +563,8 @@
    "target": 0.10918571428571427,
    "result_r_before_fees": -0.64,
    "result_r_after_fees": -0.659,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "990cc5e8",
@@ -516,7 +581,8 @@
    "target": 5.316321428571428,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.04,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "3586ae27",
@@ -533,7 +599,8 @@
    "target": 0.49589285714285725,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.032,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "31857a52",
@@ -550,7 +617,8 @@
    "target": 5.262321428571428,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.035,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "35899a95",
@@ -567,7 +635,8 @@
    "target": 0.05467125,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.038,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "cb03316b",
@@ -584,7 +653,8 @@
    "target": 1391.0619642857146,
    "result_r_before_fees": -1.0,
    "result_r_after_fees": -1.049,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "4b465c1a",
@@ -601,7 +671,8 @@
    "target": 5.579285714285714,
    "result_r_before_fees": 3.0,
    "result_r_after_fees": 2.91,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "70563d6a",
@@ -618,7 +689,8 @@
    "target": 0.5270178571428572,
    "result_r_before_fees": 3.0,
    "result_r_after_fees": 2.941,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "3777ca79",
@@ -635,7 +707,8 @@
    "target": 7.415571428571429,
    "result_r_before_fees": 1.606,
    "result_r_after_fees": 1.538,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "052a1f1f",
@@ -652,7 +725,8 @@
    "target": 5.566589285714285,
    "result_r_before_fees": 3.0,
    "result_r_after_fees": 2.925,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "6c600674",
@@ -669,7 +743,8 @@
    "target": 0.04615249999999999,
    "result_r_before_fees": 0.115,
    "result_r_after_fees": 0.042,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "3d00f74e",
@@ -686,7 +761,8 @@
    "target": 0.12184642857142862,
    "result_r_before_fees": 3.0,
    "result_r_after_fees": 2.929,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "b95639cf",
@@ -703,7 +779,8 @@
    "target": 0.5270178571428572,
    "result_r_before_fees": 3.0,
    "result_r_after_fees": 2.941,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   },
   {
    "id": "98978d69",
@@ -720,15 +797,17 @@
    "target": 7.415571428571429,
    "result_r_before_fees": 1.606,
    "result_r_after_fees": 1.538,
-   "zone_ahead": null
+   "zone_ahead": null,
+   "factors": null
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-26T03:03:01.393785+00:00",
-  "hours_scanned_last_24": 19,
-  "hours_scanned_last_72": 28
+  "last_scan_utc": "2026-12-26T04:03:00.758690+00:00",
+  "hours_scanned_last_24": 20,
+  "hours_scanned_last_72": 29
  },
  "more": {
+  "start here (all sources)": "AGENTS.md",
   "every trade": "data/trades.csv",
   "raw journal": "data/journal.json",
   "what has been tested and learned": "docs/MEMORY.md (newest sections last)",
