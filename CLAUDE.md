@@ -6,6 +6,7 @@
 > every route to every memory layer, organized by brain region).
 
 ## Required reading at session start
+`AGENTS.md` lists every data source and log. Then:
 1. `docs/HANDOFF.md` — the baton: what the last chat did, the audit status, and
    THIS chat's branch + scope. (The SessionStart hook prints it for you.)
 2. `docs/MEMORY.md` — never re-derive or re-break settled work; honor its caveats.

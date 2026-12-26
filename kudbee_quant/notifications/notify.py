@@ -437,13 +437,15 @@ def _send_hourly_detail(journal, report) -> None:
         from ..config.feature_toggles import is_enabled
         from ..journal import main_book
         if not is_enabled("hourly_detail", default=True):
+            print("Trade detail: off (/enable hourly_detail).")
             return
         now = {t["id"]: t.get("unrealized_r") for t in report.get("trades", [])}
         hour = datetime.datetime.now(datetime.timezone.utc).hour
-        send_telegram(hourly_detail(main_book(journal.predictions), now, hour),
-                      disable_notification=True)
-    except Exception:  # noqa: BLE001 — detail must never break the summary
-        pass
+        ok = send_telegram(hourly_detail(main_book(journal.predictions), now, hour),
+                           disable_notification=True)
+        print(f"Trade detail: {'sent' if ok else 'NOT delivered'}.")
+    except Exception as exc:  # noqa: BLE001 — detail must never break the summary
+        print(f"Trade detail: failed ({type(exc).__name__}).")
 
 
 def notify_scan_blocked(event_name: str, hours_until: float) -> bool:

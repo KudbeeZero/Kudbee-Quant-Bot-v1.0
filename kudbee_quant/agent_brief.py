@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .journal import Prediction, TradeJournal, is_test_book, main_book, net_outcome_r
+from .notifications.explain import strategy_text
 from .notifications.heartbeat import HEARTBEAT_PATH, health_from_history, load_history
 from .scorecard import book_of
 
@@ -25,7 +26,7 @@ CURRENT_RULES_SINCE = "2026-07-01"      # last change to entry/exit rules (§76)
 OUT_DIR = Path("data")
 CSV_COLS = ["id", "symbol", "side", "book", "confluence_pct", "status", "opened_utc",
             "filled_utc", "closed_utc", "entry", "stop", "target", "result_r_before_fees",
-            "result_r_after_fees", "zone_ahead"]
+            "result_r_after_fees", "zone_ahead", "factors"]
 
 NOTES = [
     "Paper trading only. No real money is traded.",
@@ -95,6 +96,7 @@ def _row(p: Prediction) -> dict:
         "result_r_before_fees": None if p.outcome_r is None else round(float(p.outcome_r), 3),
         "result_r_after_fees": None if net is None else round(net, 3),
         "zone_ahead": p.zone_ahead,
+        "factors": None if not p.factors else " ".join(f"{k}:{v:+d}" for k, v in p.factors.items()),
     }
 
 
@@ -117,6 +119,7 @@ def build(journal: TradeJournal, *, scans: dict | None = None,
     return {
         "generated_utc": now.isoformat(timespec="seconds"),
         "how_to_read": NOTES,
+        "strategy": strategy_text(),
         "results": {
             "last_24h": _stats(within(1)), "last_7d": _stats(within(7)),
             "last_30d": _stats(within(30)), "current_rules": _stats(current),
@@ -136,6 +139,7 @@ def build(journal: TradeJournal, *, scans: dict | None = None,
         "last_20_closed": [_row(p) for p in reversed(done[-20:])],
         "scans": scans or {},
         "more": {
+            "start here (all sources)": "AGENTS.md",
             "every trade": "data/trades.csv", "raw journal": "data/journal.json",
             "what has been tested and learned": "docs/MEMORY.md (newest sections last)",
             "open decisions": "docs/CROSSROADS.md",
@@ -165,6 +169,7 @@ def to_markdown(b: dict) -> str:
     out = ["# Kudbee paper bot: current picture", "",
            f"Written by the bot at {b['generated_utc']}. All times UTC.", "",
            "## How to read this", "", *[f"- {n}" for n in b["how_to_read"]], "",
+           "## Strategy", "", b["strategy"], "",
            "## Results", "", *head, line("Last 24 hours", r["last_24h"]),
            line("Last 7 days", r["last_7d"]), line("Last 30 days", r["last_30d"]),
            line(f"Current rules (since {b['current_rules_since']})", r["current_rules"]),

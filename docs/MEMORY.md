@@ -3090,3 +3090,46 @@ his full method (sessions, levels, zone reactions).
 
 After each hourly summary a second, silent message lists every open/pending trade with its factor
 votes and one rotating strategy note. On by default; `/disable hourly_detail` turns it off.
+
+## §106 · Outside-the-box confluences: none adopted (2026-12-25)
+
+`scripts/confluence_lab.py`, 1h top-10, live rules, fill-candle stops, taker fees. Eight tests
+fixed in advance on 2019 to 2024-06 (14,941 trades, bar p<0.05/8 and same sign in both windows):
+relative strength +0.033R, market breadth +0.055, BTC-aligned -0.120, big average trade size +0.055,
+clean trend -0.026, high volatility -0.009, flow absorption -0.034, stretched-from-800-EMA +0.040.
+None passed. BTC alignment looked backwards (against BTC better, seen after the run), so it got one
+holdout test (2024-06 to 2026-12): it reversed (against -0.022R vs with +0.091R, p=0.95). Rejected.
+**Lesson:** an effect found after looking needs the holdout; this one flipped. Don't re-add these.
+
+## §107 · 4R target: not adopted; real drawdown of the 3R rules (2026-12-25)
+
+`scripts/target_4r_study.py`. Deciding sample: ten coins never tested before (LTC BCH TRX ETC XLM ATOM
+UNI NEAR FIL AAVE), rules fixed first. 4R vs 3R: net +0.050 vs +0.042R/trade, total diff +122R
+(95% -88 to +343, p=0.13), 2024-26 slightly worse (+0.030 vs +0.032). FAIL: 3R stays.
+**Risk fact:** taking every signal on the ten live coins (2019-2026, ~3,200 trades/yr) the 3R rules hit a
+max drawdown of 214R, a 46-loss run, 36% losing months, worst month -106R. Unseen coins: +0.042R only.
+Never suggest 0.5-1% risk per trade on the whole book; at 1% that drawdown is ruinous.
+
+## §108 · Agent entry point and clearer Telegram logs (2026-12-26)
+
+`AGENTS.md` is the one start page for any agent. The agent brief now carries the strategy text and each
+trade's factor votes. Run logs name each answered command (never its arguments) and say whether
+"Trade detail" was delivered. Add new data sources to `AGENTS.md`.
+
+## §109 · Fill assumption and indicator research (2026-12-26)
+
+`reports/Crypto indicators worth testing next.md`. Evidence does not support adding more price
+indicators. `scripts/fill_through_study.py`: net R/trade is +0.085 on a bare touch, +0.071 if price
+must pass the limit by 3bp, +0.062 by 5bp, +0.033 by 10bp (2024 on: +0.065/+0.045/+0.034/+0.001).
+Quote a range, not +0.085. Binance futures positioning history (open interest, long/short ratios) is
+reachable via `s3-ap-northeast-1.amazonaws.com/data.binance.vision`; untested so far.
+
+## §110 · Binance futures positioning: none adopted (2026-12-26)
+
+`scripts/positioning_study.py`, ten live coins, rules fixed first. Discovery 2022-24 (9,815 trades,
+bar p<0.01 and both halves): top-vs-all ratio gap +0.091R (p=0.049, 71% coverage), top-trader 24h
+trend -0.069, **crowd leaning against the trade +0.096R (p=0.014, halves +0.074/+0.119: near miss)**,
+crowd heavily with the trade -0.246R (p=0.002), open interest rising +0.045 (p=0.09). Only
+crowd-extreme passed; on the 2025-26 holdout it reversed to +0.011 (p=0.54). Rejected.
+The holdout has NOT been looked at for crowd_against: keep it that way until a new pre-registered
+test on later data. Files are published daily, so new data needs no live code.
