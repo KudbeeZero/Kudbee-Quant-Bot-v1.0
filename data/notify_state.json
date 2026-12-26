@@ -1,9 +1,9 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 11,
-    "unrealized_r": 4.0625,
-    "winners": 7
+    "losers": 4,
+    "n": 12,
+    "unrealized_r": 1.9302,
+    "winners": 4
   },
   "trades": {
     "17dca0f4": {
@@ -24,17 +24,17 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.82592592592592
+      "ur": 1.5148148148148028
     },
     "2b74d191": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "warning",
       "status": "pending",
       "stop_touched": false,
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.27955303434426965
+      "ur": -0.6200379916470279
     },
     "32355000": {
       "dl_soon": false,
@@ -44,7 +44,17 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.3222222222222348
+      "ur": 1.2037037037037162
+    },
+    "48064957": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "DOTUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "4d74d533": {
       "dl_soon": false,
@@ -54,7 +64,7 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.03703703703702832
+      "ur": -0.2942386831275772
     },
     "5c3d976e": {
       "dl_soon": false,
@@ -64,7 +74,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.18552188552188004
+      "ur": -0.2292929292929431
     },
     "a49910d5": {
       "dl_soon": false,
@@ -104,7 +114,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.5047244094488156
+      "ur": 0.2107611548556413
     },
     "f381eb47": {
       "dl_soon": false,
@@ -114,7 +124,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.2999999999999921
+      "ur": -0.02222222222222968
     }
   }
 }

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T13:03:23+00:00",
+ "generated_utc": "2026-12-26T14:03:17+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -15,13 +15,13 @@
  "strategy": "\u2b21 KUDBEE QUANT \u2014 What we do and why (paper only)\n\nRULES\n\u25b8 10 factors vote long or short; we act at 50% net agreement or more\n\u25b8 Never against the 800 EMA (the big trend)\n\u25b8 Limit entry on a 0.25 ATR pullback, so we don't chase\n\u25b8 Stop 1.5 ATR (= 1R), target 3R, time exit after 24 bars\n\nWHY\n\u25b8 No single setup has proved itself here; stacking them is what we test\n\u25b8 Most trades lose. At 3R, break-even is about a 25% win rate before fees\n\u25b8 Fees matter: judge results after fees\n\nWHAT THE TESTS SAY (after fees, 10 coins, 1h)\n\u25b8 2019\u20132024: about +0.10R per trade\n\u25b8 2024-06 to 2026-12: about +0.07R, and could be zero (95% range -0.01 to +0.15)\n\u25b8 Vector zones: no filter proven\n\nTINO / TRADERS REALITY\nWe borrow his vector candles and EMAs. This is not his system and he does not endorse it.\n\u201cWhen you see a green vector candle appearing at the highs, understand that it's the market maker running retail shorts \u2014 price is coming back down. The vector candle is not your signal to buy.\u201d\n\u2014 Tino, Lesson 1 (2022-08-02), as quoted in a third-party transcript digest; not checked against the video.\nWe tested letting vector candles vote his way: no measurable difference, so the bot's vote is unchanged.",
  "results": {
   "last_24h": {
-   "closed": 6,
-   "unique_signals": 5,
+   "closed": 4,
+   "unique_signals": 3,
    "wins": 0,
    "win_rate": 0.0,
-   "total_r_after_fees": -6.43,
-   "avg_r_after_fees": -1.071,
-   "total_r_before_fees": -6.0,
+   "total_r_after_fees": -4.28,
+   "avg_r_after_fees": -1.07,
+   "total_r_before_fees": -4.0,
    "avg_r_before_fees": -1.0
   },
   "last_7d": {
@@ -527,6 +527,24 @@
    "result_r_after_fees": null,
    "zone_ahead": false,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "48064957",
+   "symbol": "DOTUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-26T14:03:06.376585+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.5413928571428572,
+   "stop": 0.5497500000000001,
+   "target": 0.5163214285714287,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   }
  ],
  "last_20_closed": [
@@ -892,9 +910,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-26T13:03:23.122384+00:00",
+  "last_scan_utc": "2026-12-26T14:03:17.118483+00:00",
   "hours_scanned_last_24": 24,
-  "hours_scanned_last_72": 36
+  "hours_scanned_last_72": 37
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
