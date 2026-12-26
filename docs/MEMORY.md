@@ -3115,3 +3115,11 @@ Never suggest 0.5-1% risk per trade on the whole book; at 1% that drawdown is ru
 `AGENTS.md` is the one start page for any agent. The agent brief now carries the strategy text and each
 trade's factor votes. Run logs name each answered command (never its arguments) and say whether
 "Trade detail" was delivered. Add new data sources to `AGENTS.md`.
+
+## §109 · Fill assumption and indicator research (2026-12-26)
+
+`reports/Crypto indicators worth testing next.md`. Evidence does not support adding more price
+indicators. `scripts/fill_through_study.py`: net R/trade is +0.085 on a bare touch, +0.071 if price
+must pass the limit by 3bp, +0.062 by 5bp, +0.033 by 10bp (2024 on: +0.065/+0.045/+0.034/+0.001).
+Quote a range, not +0.085. Binance futures positioning history (open interest, long/short ratios) is
+reachable via `s3-ap-northeast-1.amazonaws.com/data.binance.vision`; untested so far.
