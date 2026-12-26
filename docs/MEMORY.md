@@ -3133,3 +3133,11 @@ crowd heavily with the trade -0.246R (p=0.002), open interest rising +0.045 (p=0
 crowd-extreme passed; on the 2025-26 holdout it reversed to +0.011 (p=0.54). Rejected.
 The holdout has NOT been looked at for crowd_against: keep it that way until a new pre-registered
 test on later data. Files are published daily, so new data needs no live code.
+
+## §111 · Limit on same-direction trades: not adopted (2026-12-26)
+
+`scripts/trade_cap_study.py`, replay across coins, measure = total R / max drawdown (unchanged by
+trading smaller). Cap 2 was best on 2019-2024 live coins and beat no cap there and on ten unseen
+coins (4.82 vs 4.52), but lost on the 2024-06+ holdout (3.17 vs 3.87). FAIL. Caps do cut drawdown
+(holdout 142R to 70R at cap 2) but also cut return (+549R to +223R), so trading smaller does as well
+or better. Cap 3 lost on the unseen coins (2.98 vs 4.52).
