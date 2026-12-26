@@ -1,9 +1,9 @@
 {
   "agg": {
-    "losers": 12,
+    "losers": 10,
     "n": 13,
-    "unrealized_r": -2.7343,
-    "winners": 1
+    "unrealized_r": -1.8986,
+    "winners": 3
   },
   "trades": {
     "17dca0f4": {
@@ -14,7 +14,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.42043010752688076
+      "ur": -0.31505376344086394
     },
     "48064957": {
       "dl_soon": false,
@@ -24,7 +24,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.07264957264956669
+      "ur": 0.16666666666667332
     },
     "4d74d533": {
       "dl_soon": false,
@@ -44,7 +44,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.18215488215489048
+      "ur": -0.13501683501684836
     },
     "78886e17": {
       "dl_soon": false,
@@ -54,7 +54,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.6393206678180712
+      "ur": -0.5264824409902118
     },
     "a49910d5": {
       "dl_soon": false,
@@ -64,7 +64,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.02595372107566878
+      "ur": -0.06097560975609267
     },
     "af65ca08": {
       "dl_soon": false,
@@ -74,7 +74,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.06378600823045939
+      "ur": 0.16666666666666027
     },
     "b247100a": {
       "dl_soon": false,
@@ -114,7 +114,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.34304461942257025
+      "ur": 0.31364829396325383
     },
     "f381eb47": {
       "dl_soon": false,
@@ -124,7 +124,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.18888888888889305
+      "ur": -0.1111111111111188
     },
     "f692b4a4": {
       "dl_soon": false,
@@ -134,7 +134,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.3940809968847335
+      "ur": -0.30685358255451994
     }
   }
 }
