@@ -3123,3 +3123,13 @@ indicators. `scripts/fill_through_study.py`: net R/trade is +0.085 on a bare tou
 must pass the limit by 3bp, +0.062 by 5bp, +0.033 by 10bp (2024 on: +0.065/+0.045/+0.034/+0.001).
 Quote a range, not +0.085. Binance futures positioning history (open interest, long/short ratios) is
 reachable via `s3-ap-northeast-1.amazonaws.com/data.binance.vision`; untested so far.
+
+## §110 · Binance futures positioning: none adopted (2026-12-26)
+
+`scripts/positioning_study.py`, ten live coins, rules fixed first. Discovery 2022-24 (9,815 trades,
+bar p<0.01 and both halves): top-vs-all ratio gap +0.091R (p=0.049, 71% coverage), top-trader 24h
+trend -0.069, **crowd leaning against the trade +0.096R (p=0.014, halves +0.074/+0.119: near miss)**,
+crowd heavily with the trade -0.246R (p=0.002), open interest rising +0.045 (p=0.09). Only
+crowd-extreme passed; on the 2025-26 holdout it reversed to +0.011 (p=0.54). Rejected.
+The holdout has NOT been looked at for crowd_against: keep it that way until a new pre-registered
+test on later data. Files are published daily, so new data needs no live code.
