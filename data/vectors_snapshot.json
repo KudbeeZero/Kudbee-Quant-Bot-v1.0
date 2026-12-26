@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T08:03:07.200292+00:00",
+  "generated_at": "2026-12-26T09:03:01.821081+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -712,6 +712,20 @@
         "candle_time": "2026-12-26 03:00:00+00:00",
         "days_open": 0,
         "recovered": false
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_rising",
+        "candle_high": 5.768,
+        "candle_low": 5.745,
+        "body_open": 5.768,
+        "body_close": 5.752,
+        "body_top": 5.768,
+        "body_bot": 5.752,
+        "candle_time": "2026-12-26 08:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "LINKUSDT:1h": [
@@ -894,20 +908,6 @@
         "body_top": 7.892,
         "body_bot": 7.837,
         "candle_time": "2026-12-26 03:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
-      },
-      {
-        "symbol": "LINKUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 7.838,
-        "candle_low": 7.761,
-        "body_open": 7.836,
-        "body_close": 7.812,
-        "body_top": 7.836,
-        "body_bot": 7.812,
-        "candle_time": "2026-12-26 04:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -1197,6 +1197,20 @@
       }
     ],
     "ETHUSDT:1h": [
+      {
+        "symbol": "ETHUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_rising",
+        "candle_high": 1709.07,
+        "candle_low": 1687.07,
+        "body_open": 1708.61,
+        "body_close": 1699.32,
+        "body_top": 1708.61,
+        "body_bot": 1699.32,
+        "candle_time": "2026-12-01 15:00:00+00:00",
+        "days_open": 25,
+        "recovered": false
+      },
       {
         "symbol": "ETHUSDT",
         "timeframe": "1h",

@@ -1,9 +1,9 @@
 {
   "agg": {
-    "losers": 1,
+    "losers": 2,
     "n": 9,
-    "unrealized_r": 4.4128,
-    "winners": 6
+    "unrealized_r": 4.7209,
+    "winners": 5
   },
   "trades": {
     "2b4686d4": {
@@ -24,7 +24,7 @@
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.2279607246169248
+      "ur": -0.07445018366965381
     },
     "32355000": {
       "dl_soon": false,
@@ -34,7 +34,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.5814814814814957
+      "ur": 0.8185185185185333
     },
     "4d74d533": {
       "dl_soon": false,
@@ -44,7 +44,7 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.1810699588477304
+      "ur": -0.006172839506173092
     },
     "5c3d976e": {
       "dl_soon": false,
@@ -74,7 +74,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 2.264044943820249
+      "ur": 2.3689138576779274
     },
     "dff27431": {
       "dl_soon": false,
