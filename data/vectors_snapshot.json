@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T17:02:59.735435+00:00",
+  "generated_at": "2026-12-26T00:02:59.006243+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -183,6 +183,20 @@
         "body_bot": 47820.6,
         "candle_time": "2026-12-24 08:00:00+00:00",
         "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 50299.0,
+        "candle_low": 49691.21,
+        "body_open": 49823.65,
+        "body_close": 49939.94,
+        "body_top": 49939.94,
+        "body_bot": 49823.65,
+        "candle_time": "2026-12-25 22:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],
@@ -412,6 +426,20 @@
         "candle_time": "2026-12-25 13:00:00+00:00",
         "days_open": 0,
         "recovered": false
+      },
+      {
+        "symbol": "SOLUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_climax",
+        "candle_high": 61.87,
+        "candle_low": 61.11,
+        "body_open": 61.24,
+        "body_close": 61.34,
+        "body_top": 61.34,
+        "body_bot": 61.24,
+        "candle_time": "2026-12-25 22:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "ADAUSDT:1h": [
@@ -454,6 +482,20 @@
         "body_top": 0.1324,
         "body_bot": 0.1312,
         "candle_time": "2026-12-25 13:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "ADAUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 0.1305,
+        "candle_low": 0.1289,
+        "body_open": 0.129,
+        "body_close": 0.1297,
+        "body_top": 0.1297,
+        "body_bot": 0.129,
+        "candle_time": "2026-12-25 21:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -568,6 +610,20 @@
         "body_top": 0.05096,
         "body_bot": 0.05048,
         "candle_time": "2026-12-25 13:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 0.05063,
+        "candle_low": 0.05002,
+        "body_open": 0.05009,
+        "body_close": 0.05019,
+        "body_top": 0.05019,
+        "body_bot": 0.05009,
+        "candle_time": "2026-12-25 22:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
