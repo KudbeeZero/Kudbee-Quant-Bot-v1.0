@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-27T18:03:16+00:00. All times UTC.
+Written by the bot at 2026-12-27T19:02:51+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,13 +45,13 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 17 | 8 (47%) | -5.3R | -0.309R | -3.9R |
+| Last 24 hours | 16 | 8 (50%) | -4.2R | -0.262R | -2.9R |
 | Last 7 days | 50 | 21 (42%) | -0.4R | -0.008R | +3.1R |
 | Last 30 days | 164 | 47 (29%) | -27.8R | -0.170R | -18.2R |
 | Current rules (since 2026-07-01) | 1191 | 387 (32%) | -46.4R | -0.039R | +56.5R |
 | All time | 1864 | 553 (30%) | -276.9R | -0.149R | -83.1R |
 | Side test: let winners run | 9 | 0 (0%) | -9.7R | -1.081R | -9.0R |
-| Side test: no zone ahead | 4 | 0 (0%) | -4.4R | -1.097R | -4.0R |
+| Side test: no zone ahead | 5 | 0 (0%) | -5.5R | -1.091R | -5.0R |
 
 ## Current rules by book
 
@@ -134,7 +134,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-27T18:03:15.780820+00:00. The bot scanned in 24 of the last 24 hours and 60 of the last 72. The goal is every hour.
+Last scan: 2026-12-27T19:02:51.356339+00:00. The bot scanned in 25 of the last 24 hours and 61 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
