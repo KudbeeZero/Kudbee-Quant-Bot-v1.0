@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T20:02:54.856169+00:00",
+  "generated_at": "2026-12-27T21:03:18.829898+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -325,20 +325,6 @@
         "body_bot": 453.8,
         "candle_time": "2026-12-24 05:00:00+00:00",
         "days_open": 3,
-        "recovered": false
-      },
-      {
-        "symbol": "BNBUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_rising",
-        "candle_high": 471.7,
-        "candle_low": 467.7,
-        "body_open": 468.0,
-        "body_close": 469.4,
-        "body_top": 469.4,
-        "body_bot": 468.0,
-        "candle_time": "2026-12-27 14:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ],
@@ -756,34 +742,6 @@
         "candle_time": "2026-12-23 15:00:00+00:00",
         "days_open": 4,
         "recovered": false
-      },
-      {
-        "symbol": "LINKUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 7.931,
-        "candle_low": 7.828,
-        "body_open": 7.832,
-        "body_close": 7.865,
-        "body_top": 7.865,
-        "body_bot": 7.832,
-        "candle_time": "2026-12-27 14:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
-      },
-      {
-        "symbol": "LINKUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_rising",
-        "candle_high": 7.952,
-        "candle_low": 7.885,
-        "body_open": 7.899,
-        "body_close": 7.932,
-        "body_top": 7.932,
-        "body_bot": 7.899,
-        "candle_time": "2026-12-27 18:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
       }
     ],
     "DOTUSDT:1h": [
@@ -897,6 +855,20 @@
         "body_bot": 0.547,
         "candle_time": "2026-12-26 04:00:00+00:00",
         "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "DOTUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_rising",
+        "candle_high": 0.542,
+        "candle_low": 0.534,
+        "body_open": 0.541,
+        "body_close": 0.535,
+        "body_top": 0.541,
+        "body_bot": 0.535,
+        "candle_time": "2026-12-27 20:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],
