@@ -1,7 +1,6 @@
-name: Paper-trade status ping (hourly, read-only)
+name: Paper-trade status ping (manual, read-only)
 
-# READ-ONLY open-position reminder, once per hour (owner request 2026-08-21: was
-# every 5 minutes, felt too noisy). The validated scan (paper-trade.yml) OWNS new
+# READ-ONLY open-position reminder, on demand. The validated scan (paper-trade.yml) OWNS new
 # trades, journal resolution and the journal commit; this job ONLY re-sends the
 # portfolio snapshot (notify-summary) with fresh live marks — it does NOT scan,
 # resolve, or write data/journal.json, so the cadence can never race the bot or
@@ -11,10 +10,7 @@ name: Paper-trade status ping (hourly, read-only)
 # No-op (silent) unless the TELEGRAM_* repo secrets are set.
 
 on:
-  schedule:
-    # HOURLY (owner request): one "your trades are open" reminder at the top of each
-    # hour. READ-ONLY (no scan/write), --only-if-open, so silent when flat (no spam).
-    - cron: "0 * * * *"
+  # No schedule since 2026-12-27 (§117): it repeated the Live Read the scan already sends.
   workflow_dispatch:           # manual run button
 
 permissions:

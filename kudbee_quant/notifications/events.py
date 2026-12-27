@@ -192,6 +192,16 @@ def format_event(ev: dict) -> str:
     return "\n".join(lines)
 
 
+def minutes_since_sent() -> float:
+    """Minutes since the last Live Read. Infinite when unknown, so a read is never lost."""
+    from datetime import datetime, timezone
+    try:
+        sent = datetime.fromisoformat((load_state() or {})["sent_at"])
+        return (datetime.now(timezone.utc) - sent).total_seconds() / 60
+    except (KeyError, TypeError, ValueError):
+        return float("inf")
+
+
 def delta_summary(prev: dict | None, curr: dict) -> str:
     """One-line "since last read" header, or '' when there's nothing to say.
 

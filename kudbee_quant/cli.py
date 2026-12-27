@@ -923,11 +923,14 @@ def _notify_summary(args) -> None:
         print("Telegram is not configured — no summary sent.")
         return
     only_if_open = getattr(args, "only_if_open", False)
-    sent = notify_summary(only_if_open=only_if_open)
+    every = getattr(args, "every_minutes", 0)
+    sent = notify_summary(only_if_open=only_if_open, every_minutes=every)
     if sent:
         print("Summary sent.")
     elif only_if_open:
         print("No open positions — reminder skipped (silent when flat).")
+    elif every:
+        print("No summary sent this run (not due yet, or the send failed).")
     else:
         print("Telegram send failed (check token/chat id).")
 
@@ -1463,6 +1466,8 @@ def main() -> None:
     nsum = sub.add_parser("notify-summary", help="send the portfolio snapshot to Telegram")
     nsum.add_argument("--only-if-open", action="store_true", dest="only_if_open",
                       help="skip sending when there are no open positions (silent when flat)")
+    nsum.add_argument("--every-minutes", type=int, default=0,
+                      help="skip if the last summary is more recent than this many minutes")
     nsum.set_defaults(func=_notify_summary)
     nses = sub.add_parser("notify-session",
                           help="fire a Telegram session-open alert (Asia/London/NY + key levels)")

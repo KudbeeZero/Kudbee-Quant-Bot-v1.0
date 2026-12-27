@@ -3196,3 +3196,10 @@ coins liked it (+356R, p=0.012). Not adopted, no paper book.
 +7.7R; 20% ended negative. Banking early gives nothing up or down on average.
 Live since July: 377 of 408 trend trades overlapped a core trade on the same coin and side, so the two books
 are nearly one bet. Live Read now says when every filled trade is on one side, and on how many coins.
+
+## §117 · Half as many Telegram messages (2026-12-27)
+Owner asked to cut notifications in half. The scan stays hourly. Live Read and Trade detail now go out every two hours
+(`notify-summary --every-minutes 110`, timed from `sent_at` in `data/notify_state.json`, so backup runs no
+longer repeat them). Trade changes (filled, near stop, recovered) arrive with that read, as one message. The
+status ping is manual only, and the heartbeat speaks only if no scan ran for 12+ hours. Trade opened/closed
+alerts are still sent straight away.
