@@ -68,6 +68,7 @@ def test_open_one_losing(tmp_path):
     rep = open_trades_report(_journal(tmp_path, [p]), client=cl)
     t = rep["trades"][0]
     assert t["unrealized_r"] < 0 and rep["portfolio"]["losers_open"] == 1
+    assert t["direction"] == "LONG"          # the one-sided line in Telegram needs it
 
 def test_open_tp1_touched_not_filled(tmp_path):
     p = _open(tp1=101.0)                      # TARGET ONE at 101; never banked
