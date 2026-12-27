@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-27T22:03:18+00:00. All times UTC.
+Written by the bot at 2026-12-27T23:03:17+00:00. All times UTC.
 
 ## How to read this
 
@@ -102,7 +102,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 141 | 45 (32%) | -10.7R | -0.076R | -3.2R |
 
-## Active trades (7)
+## Active trades (8)
 
 - `c13c0f98` XRPUSDT short (core), entry 0.803489, stop 0.810625, target 0.782082, limit order not filled yet
 - `f3da81c4` ETHUSDT long (core), entry 1591.4, stop 1574.48, target 1642.17, limit order not filled yet
@@ -111,6 +111,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `8164c24b` DOGEUSDT short (core), entry 0.0486509, stop 0.0493162, target 0.0466548, limit order not filled yet
 - `1334b77f` LINKUSDT short (core), entry 7.80038, stop 7.90463, target 7.48763, limit order not filled yet
 - `47b26f6b` DOTUSDT short (core), entry 0.535446, stop 0.544125, target 0.509411, limit order not filled yet
+- `5249c329` ADAUSDT short (trend(_cts)), entry 0.125137, stop 0.127162, target 0.119062, limit order not filled yet
 
 ## Last 20 closed
 
@@ -137,7 +138,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-27T22:03:18.391768+00:00. The bot scanned in 24 of the last 24 hours and 64 of the last 72. The goal is every hour.
+Last scan: 2026-12-27T23:03:16.986976+00:00. The bot scanned in 24 of the last 24 hours and 64 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
