@@ -548,7 +548,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 }
 @media (max-width: 680px) {
   .nav__links, .nav__cta { display: none; }
-  .nav__toggle { display: flex; }
+  .nav__toggle { display: flex; margin-left: auto; }
   /* Mobile menu drops below the 72px nav bar */
   .nav.open .nav__links {
     display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0;
@@ -561,10 +561,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
     min-height: 44px; display: flex; align-items: center;
   }
   .nav.open .nav__links a:last-child { border-bottom: 0; }
-  /* CTA flows inline after links, not positioned absolutely */
-  .nav.open .nav__cta {
-    display: flex; margin-top: 18px; width: 100%; justify-content: center;
-  }
+  /* The waitlist button joins the bar while the menu is open */
+  .nav .brand { flex-shrink: 0; }
+  .nav.open .nav__cta { display: flex; width: auto; margin-left: auto; padding: 9px 12px; white-space: nowrap; }
+  .nav.open .nav__toggle { margin-left: 0; }
   /* Prevent page body scroll when menu is open */
   body.nav-open { overflow: hidden; }
 
@@ -619,6 +619,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
   .glossary-cta { padding: 32px 20px; }
   /* Article: reduce side padding at narrow widths */
   .article__head { padding-inline: 16px; }
+}
+@media (max-width: 385px) {
+  .nav.open .nav__cta { display: none; }   /* no room beside the close icon */
+  .nav.open .nav__toggle { margin-left: auto; }
 }
 
 /* ===== Extra-narrow (360px) safety net ===== */

@@ -200,10 +200,10 @@
   if ('IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in', 'is-visible'); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
     io.observe(grid);
   } else {
-    grid.classList.add('is-visible');
+    grid.classList.add('in', 'is-visible');
   }
 })();

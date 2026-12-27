@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#141109" />
 
   <!-- Security (header-based equivalents also set in _headers / netlify.toml) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Primary SEO -->
@@ -51,10 +51,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="assets/css/style.css?v=6" />
   <link rel="stylesheet" href="assets/css/cinematic.css?v=6" />
   <link rel="stylesheet" href="assets/css/trade-story.css" />
   <link rel="stylesheet" href="assets/css/confluence-engine.css" />
+  <link rel="stylesheet" href="assets/css/track-record.css?v=2" />
 
   <!-- Structured Data (single @graph for AI & search engines) -->
   <script type="application/ld+json">
@@ -158,36 +159,24 @@
       <a href="#hero" class="brand" aria-label="Kudbee Quant home">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="28" height="28">
+            <defs><linearGradient id="hexgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#E8842C"/></linearGradient></defs>
             <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="url(#hexgrad)"/>
             <polygon points="16,8 23,12 23,20 16,24 9,20 9,12" fill="#141109"/>
             <polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="url(#hexgrad)"/>
-            <defs>
-              <linearGradient id="hexgrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#F2A65A"/>
-                <stop offset="1" stop-color="#E8842C"/>
-              </linearGradient>
-            </defs>
           </svg>
         </span>
         <span class="brand__name">Kudbee<span class="brand__accent">Quant</span></span>
       </a>
-
       <nav class="nav__links" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#setups">Setups</a>
-        <a href="#how">How it works</a>
         <a href="live-signals.html">Track Record</a>
+        <a href="#how">How it works</a>
         <a href="methodology.html">Methodology</a>
         <a href="lab.html">The Lab</a>
         <a href="blog/">Blog</a>
         <a href="#faq">FAQ</a>
       </nav>
-
       <a href="#waitlist" class="btn btn--primary btn--sm nav__cta">Join the waitlist</a>
-
-      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -255,45 +244,26 @@
       </div>
     </section>
 
-    <!-- ===== LOGOS / TRUST ===== -->
-    <section class="trust container">
-      <p class="trust__label">Built for traders who treat the markets like a science</p>
-      <div class="trust__row">
-        <span>PVSRA vector candles</span><span class="dot">•</span>
-        <span>Market-maker context</span><span class="dot">•</span>
-        <span>Walk-forward + Monte Carlo</span><span class="dot">•</span>
-        <span>Risk reported loudly</span>
+
+    <!-- ===== LIVE RECORD (real numbers, read from the bot) ===== -->
+    <section class="section" id="live-record">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">The record</span>
+          <h2>What the bot has actually done.</h2>
+          <p>Every closed paper trade under the current rules, after fees, losses included. No real money is traded.</p>
+        </div>
+        <p class="record__status" id="status" role="status">Loading…</p>
+        <div id="record" hidden>
+          <dl class="stats" id="stats"></dl>
+          <div class="card"><h3>Running total after fees</h3>
+            <p class="card__note">In R: 1R is the amount risked on one trade. One point per day.</p>
+            <div class="chart" id="chart"></div></div>
+        </div>
+        <p class="faq__more"><a href="live-signals.html">See every month and the latest trades</a></p>
       </div>
     </section>
 
-    <!-- ===== WHAT IS (definitional / AEO) ===== -->
-    <section class="section define scene" id="what" data-scene="honey">
-      <div class="container container--narrow">
-        <div class="section__head reveal">
-          <span class="eyebrow">The short version</span>
-          <h2>What is Kudbee Quant?</h2>
-        </div>
-        <p class="define__lead reveal">
-          <strong>Kudbee Quant is an honest quantitative research toolkit</strong> for crypto and
-          prediction markets. It takes the discretionary <strong>Traders Reality PVSRA</strong> method —
-          vector candles and market-maker-cycle context — quantifies it as testable features, and
-          <strong>measures whether it actually has an edge</strong>.
-        </p>
-        <p class="define__body reveal">
-          It is the deliberate inverse of the viral "AI trading terminal" screenshots — the ones with
-          Sharpe 4.9 and 41,000% APY that don't reconcile with reality. Kudbee contains
-          <em>no hardcoded performance numbers</em>. Every figure is computed from real data, every
-          signal is a hypothesis to be tested, and a strategy that loses is reported honestly. The
-          edge isn't a promise — it's the honesty about uncertainty.
-        </p>
-        <div class="define__facts reveal">
-          <div><span class="k">Category</span><b>Honest quant research toolkit</b></div>
-          <div><span class="k">Method</span><b>Traders Reality · PVSRA</b></div>
-          <div><span class="k">Markets</span><b>Crypto · Prediction markets</b></div>
-          <div><span class="k">Default mode</span><b>Paper-trading</b></div>
-        </div>
-      </div>
-    </section>
 
     <!-- ===== FEATURES ===== -->
     <section class="section scene" id="features" data-scene="cool">
@@ -348,64 +318,6 @@
       </div>
     </section>
 
-    <!-- ===== SETUPS (the full playbook) ===== -->
-    <section class="section setups scene" id="setups" data-scene="violet">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">The playbook</span>
-          <h2>The setups we read.</h2>
-          <p>Eight repeatable patterns the engine knows how to interpret — four long, four short.
-            Each one is a structured read, not a hunch: a liquidity event, a vector, a structure
-            check, then a defined risk plan. Watch any of them play out bar-by-bar in the
-            <a href="trade-story.html">animated trade story</a>.</p>
-        </div>
-
-        <div class="setups__grid">
-          <article class="setup-card setup-card--long reveal">
-            <div class="setup-card__top"><span class="setup-tag setup-tag--long">Long</span><span class="setup-card__num">01</span></div>
-            <h3>W · liquidity sweep</h3>
-            <p>Price sweeps the prior low to grab stops, then a bull vector reclaims it — a double-bottom (W) built off the swept liquidity.</p>
-          </article>
-          <article class="setup-card setup-card--short reveal">
-            <div class="setup-card__top"><span class="setup-tag setup-tag--short">Short</span><span class="setup-card__num">02</span></div>
-            <h3>Fade · psych-high</h3>
-            <p>A rally stalls into a round-number psych-high with no follow-through; fade the failed breakout back toward the daily open.</p>
-          </article>
-          <article class="setup-card setup-card--long reveal">
-            <div class="setup-card__top"><span class="setup-tag setup-tag--long">Long</span><span class="setup-card__num">03</span></div>
-            <h3>Asian sweep · London</h3>
-            <p>London runs the Asian-range low for liquidity, then reverses — the session stop-hunt that flips the bias up.</p>
-          </article>
-          <article class="setup-card setup-card--short reveal">
-            <div class="setup-card__top"><span class="setup-tag setup-tag--short">Short</span><span class="setup-card__num">04</span></div>
-            <h3>PDH sweep · reclaim</h3>
-            <p>Price runs the prior-day high to take buy-stops, fails to hold, and reclaims back inside the range — a rotation short.</p>
-          </article>
-          <article class="setup-card setup-card--long reveal">
-            <div class="setup-card__top"><span class="setup-tag setup-tag--long">Long</span><span class="setup-card__num">05</span></div>
-            <h3>Confluence stack</h3>
-            <p>The high-conviction gate: sweep, vector and structure all agree and at least half the engine votes before anything fires.</p>
-          </article>
-          <article class="setup-card setup-card--short reveal">
-            <div class="setup-card__top"><span class="setup-tag setup-tag--short">Short</span><span class="setup-card__num">06</span></div>
-            <h3>Trend short · lower-high</h3>
-            <p>In a downtrend, a pullback into a lower high gets rejected — sell the continuation, not the bottom.</p>
-          </article>
-          <article class="setup-card setup-card--short reveal">
-            <div class="setup-card__top"><span class="setup-tag setup-tag--short">Short</span><span class="setup-card__num">07</span></div>
-            <h3>Breakdown · retest</h3>
-            <p>Structure breaks down, price retests the broken level from below and rejects — continuation with confirmation, not a guess.</p>
-          </article>
-          <article class="setup-card setup-card--long reveal">
-            <div class="setup-card__top"><span class="setup-tag setup-tag--long">Long</span><span class="setup-card__num">08</span></div>
-            <h3>Trend long · pullback</h3>
-            <p>In an uptrend, a pullback into support or a fresh vector holds — buy the dip with structure behind it.</p>
-          </article>
-        </div>
-
-        <p class="setups__note reveal">Illustrative reads — how the system <em>interprets</em> each pattern, with a fixed risk plan. They are not live signals, not predictions, and not a track record.</p>
-      </div>
-    </section>
 
     <!-- ===== HOW IT WORKS ===== -->
     <section class="section section--alt scene" id="how" data-scene="cool">
@@ -441,185 +353,10 @@
       </div>
     </section>
 
-    <!-- ===== WHO IT'S FOR ===== -->
-    <section class="section" id="who">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">Who it's for</span>
-          <h2>Built for traders who want an edge they can prove.</h2>
-          <p>Whether you're scaling a system or just tired of trading on vibes, Kudbee meets you where you are.</p>
-        </div>
-        <div class="grid grid--personas">
-          <article class="persona reveal">
-            <div class="persona__icon" aria-hidden="true">🧪</div>
-            <h3>The systematic trader</h3>
-            <p>You think in rules and probabilities. We are building toward a place to build, backtest and refine strategies with a quant desk's rigor, without the quant team.</p>
-          </article>
-          <article class="persona reveal">
-            <div class="persona__icon" aria-hidden="true">⏱️</div>
-            <h3>The busy part-timer</h3>
-            <p>You can't watch charts all day. The plan: tested strategies do the watching and alert you when one of their setups appears.</p>
-          </article>
-          <article class="persona reveal">
-            <div class="persona__icon" aria-hidden="true">📈</div>
-            <h3>The discretionary trader</h3>
-            <p>You trade on read and feel. The aim is for Kudbee's analytics and confidence scores to be a second opinion to confirm — or veto — your bias before you size in.</p>
-          </article>
-          <article class="persona reveal">
-            <div class="persona__icon" aria-hidden="true">🎓</div>
-            <h3>The serious learner</h3>
-            <p>You want to get good, fast. Backtesting turns every idea into a feedback loop, so you learn what actually works instead of guessing.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ===== BACKTEST SHOWCASE ===== -->
-    <section class="section" id="backtest">
-      <div class="container split">
-        <div class="split__copy reveal">
-          <span class="eyebrow">Backtesting engine</span>
-          <h2>The engine that tells you when there's no edge.</h2>
-          <p>
-            The first time we backtested the raw PVSRA read on BTC, it <strong>lost money</strong> —
-            and the engine said so out loud. That's the whole point. An event-driven backtester with
-            fees, slippage and no lookahead, plus walk-forward and Monte Carlo, exists to find the
-            reasons a strategy will fail <em>before</em> your capital does.
-          </p>
-          <ul class="checklist">
-            <li>Event-driven, fees &amp; slippage, no lookahead</li>
-            <li>Walk-forward &amp; out-of-sample validation</li>
-            <li>Monte Carlo: the probability your edge is noise</li>
-            <li>Multi-asset checks, correlation-adjusted</li>
-          </ul>
-          <a href="methodology.html" class="btn btn--primary">Read the methodology</a>
-        </div>
 
-        <div class="split__visual reveal">
-          <div class="glass equity">
-            <div class="equity__head">
-              <span>Naive PVSRA — first backtest</span>
-              <span class="badge badge--down">illustrative · 1000h BTC</span>
-            </div>
-            <svg viewBox="0 0 460 240" class="equity__chart" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="eqfill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="rgba(232,132,44,.30)"/>
-                  <stop offset="1" stop-color="rgba(232,132,44,0)"/>
-                </linearGradient>
-              </defs>
-              <g class="equity__grid" stroke="rgba(255,255,255,.06)">
-                <line x1="0" y1="60" x2="460" y2="60"/>
-                <line x1="0" y1="120" x2="460" y2="120"/>
-                <line x1="0" y1="180" x2="460" y2="180"/>
-              </g>
-              <path id="eqFill" fill="url(#eqfill)" d=""/>
-              <path id="eqLine" fill="none" stroke="#E8842C" stroke-width="3" stroke-linejoin="round" d=""/>
-            </svg>
-            <div class="equity__legend">
-              <div><span class="k">Return</span><b class="down">-12.9%</b></div>
-              <div><span class="k">Sharpe</span><b class="down">-2.79</b></div>
-              <div><span class="k">Max DD</span><b class="down">-18.8%</b></div>
-              <div><span class="k">P(profit)</span><b class="down">~12%</b></div>
-            </div>
-            <p class="dash__note">The raw read lost money — and the engine reported it honestly. Filtering by market-maker context flipped this small sample; the caveats matter more than the result.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ===== SIGNALS / ANALYTICS SHOWCASE ===== -->
-    <section class="section section--alt scene" id="signals" data-scene="mint">
-      <div class="container split split--rev">
-        <div class="split__visual reveal">
-          <div class="glass signals">
-            <div class="signals__head">Signals are hypotheses, not promises · illustrative</div>
-            <ul class="signals__list">
-              <li>
-                <span class="sym">SOL/USDT</span>
-                <span class="badge badge--up">▲ EDGE</span>
-                <span class="conf">OOS ✓</span>
-                <span class="meta">bull vector at M0 pivot + swept lows</span>
-              </li>
-              <li>
-                <span class="sym">BTC/USDT</span>
-                <span class="badge badge--neutral">● TEST</span>
-                <span class="conf">p 21%</span>
-                <span class="meta">bull vector, London — measuring edge</span>
-              </li>
-              <li>
-                <span class="sym">ETH/USDT</span>
-                <span class="badge badge--down">▼ SKIP</span>
-                <span class="conf">p 64%</span>
-                <span class="meta">bear vector, no sweep — likely noise</span>
-              </li>
-              <li>
-                <span class="sym">POLY · event</span>
-                <span class="badge badge--neutral">● WATCH</span>
-                <span class="conf">—</span>
-                <span class="meta">prediction-market CLOB mispricing</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="split__copy reveal">
-          <span class="eyebrow">Signals &amp; verdicts</span>
-          <h2>Every signal is a hypothesis to be measured.</h2>
-          <p>
-            A PVSRA vector candle isn't a buy — it's a question. Kudbee answers it with the
-            market-maker context that fired it, the estimated edge, and the Monte Carlo probability
-            it's just noise. Sometimes the honest verdict is <em>skip</em>, and that's a feature.
-          </p>
-          <ul class="checklist">
-            <li>Each read tied to its PVSRA + MM-context trigger</li>
-            <li>Edge estimate with a confidence interval</li>
-            <li>P(noise) so you know when to walk away</li>
-            <li>Crypto and prediction markets</li>
-          </ul>
-          <a href="#waitlist" class="btn btn--primary">Join the waitlist</a>
-        </div>
-      </div>
-    </section>
 
-    <!-- ===== WHY / COMPARISON ===== -->
-    <section class="section" id="why">
-      <div class="container container--narrow">
-        <div class="section__head reveal">
-          <span class="eyebrow">Why Kudbee</span>
-          <h2>The whole workflow, in one hive.</h2>
-          <p>Most traders stitch together a charting tool, a signals group, and a spreadsheet. Kudbee aims to replace all three.</p>
-        </div>
-        <div class="compare reveal">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">What you need</th>
-                <th scope="col">The usual way</th>
-                <th scope="col" class="compare__us">With Kudbee</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Trade signals</th><td>Paid Discord/Telegram, no track record</td><td>PVSRA reads, measured and backtested</td></tr>
-              <tr><th scope="row">Performance claims</th><td>Screenshots: "Sharpe 4.9 · 41,000% APY"</td><td>No hardcoded numbers — computed from real data</td></tr>
-              <tr><th scope="row">Validation</th><td>Hindsight &amp; cherry-picked charts</td><td>Walk-forward + Monte Carlo, no lookahead</td></tr>
-              <tr><th scope="row">Risk</th><td>Buried or never mentioned</td><td>Drawdown, CVaR &amp; risk-of-ruin up front</td></tr>
-              <tr><th scope="row">When there's no edge</th><td>You find out with real money</td><td>The engine tells you, and says skip</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="faq__more reveal">See the full breakdown vs. signal groups and spreadsheets on our <a href="compare.html">comparison page</a>.</p>
-      </div>
-    </section>
-
-    <!-- ===== STATS BAND (honest facts only) ===== -->
-    <section class="band">
-      <div class="container band__inner">
-        <div class="reveal"><strong data-count="3">0</strong><span>Data sources: Binance · Yahoo · Polymarket</span></div>
-        <div class="reveal"><strong data-count="0">0</strong><span>Hardcoded performance numbers</span></div>
-        <div class="reveal"><strong data-count="5">0</strong><span>Honesty-contract rules enforced in code</span></div>
-        <div class="reveal"><strong data-count="100" data-suffix="%">0</strong><span>Figures computed from real data</span></div>
-      </div>
-    </section>
 
     <!-- ===== HONESTY CONTRACT ===== -->
     <section class="section scene" id="honesty" data-scene="honey">
@@ -664,37 +401,6 @@
       </div>
     </section>
 
-    <!-- ===== ABOUT / TRUST ===== -->
-    <section class="section section--alt" id="about">
-      <div class="container split">
-        <div class="split__copy reveal">
-          <span class="eyebrow">Our approach</span>
-          <h2>Built by traders who got tired of guessing.</h2>
-          <p>
-            Kudbee Quant started with a simple frustration: the tools that give real
-            statistical edges were locked inside hedge funds and prop desks, while everyone
-            else was sold hype, screenshots, and signal groups with no track record.
-          </p>
-          <p>
-            We're closing that gap. Our mission is to put institutional-grade rigor — honest
-            backtests, real risk metrics, and explainable signals — in the hands of every
-            serious trader, with none of the gatekeeping.
-          </p>
-          <ul class="values">
-            <li><b>Evidence over hype.</b> Results are published, losses included: see the <a href="live-signals.html">track record</a>.</li>
-            <li><b>You stay in control.</b> We inform decisions; we never trade behind your back.</li>
-            <li><b>Transparency by default.</b> Confidence scores and the reasoning behind every call.</li>
-          </ul>
-        </div>
-        <div class="split__visual reveal">
-          <div class="principles">
-            <div class="principle glass"><span class="principle__n">01</span><h3>Honest backtests</h3><p>Fees, slippage, and out-of-sample validation modeled in — no cherry-picking.</p></div>
-            <div class="principle glass"><span class="principle__n">02</span><h3>Explainable signals</h3><p>The goal: plain-English reasoning and a confidence score on every call.</p></div>
-            <div class="principle glass"><span class="principle__n">03</span><h3>Risk first</h3><p>Drawdown and exposure front and center, because survival compounds.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ===== PRICING PREVIEW ===== -->
     <section class="section" id="pricing">
@@ -720,7 +426,6 @@
           </article>
 
           <article class="price price--featured reveal">
-            <span class="price__badge">Most popular</span>
             <h3 class="price__name">Trader</h3>
             <div class="price__amt">Pro<span>early-bird at launch</span></div>
             <p class="price__desc">For active traders who want the full toolkit.</p>
@@ -828,40 +533,41 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a href="#hero" class="brand">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="24" height="24">
-              <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="url(#hexgrad2)"/>
-              <polygon points="16,8 23,12 23,20 16,24 9,20 9,12" fill="#141109"/>
-              <polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="url(#hexgrad2)"/>
-              <defs><linearGradient id="hexgrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#E8842C"/></linearGradient></defs>
-            </svg>
-          </span>
-          <span class="brand__name">Kudbee<span class="brand__accent">Quant</span></span>
-        </a>
-        <p>The honest quant toolkit for crypto and prediction markets. Traders Reality PVSRA, measured.</p>
+      <a href="#hero" class="brand" aria-label="Kudbee Quant home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <defs><linearGradient id="hexgrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#E8842C"/></linearGradient></defs>
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="url(#hexgrad2)"/>
+            <polygon points="16,8 23,12 23,20 16,24 9,20 9,12" fill="#141109"/>
+            <polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="url(#hexgrad2)"/>
+          </svg>
+        </span>
+        <span class="brand__name">Kudbee<span class="brand__accent">Quant</span></span>
+      </a>
+        <p>Honest quant research for crypto. Paper trading, published with its losses.</p>
       </div>
       <nav class="footer__col" aria-label="Product">
         <h4>Product</h4>
-        <a href="#features">Features</a>
+        <a href="live-signals.html">Track record</a>
         <a href="#how">How it works</a>
         <a href="methodology.html">Methodology</a>
         <a href="lab.html">The Lab</a>
         <a href="#pricing">Pricing</a>
         <a href="compare.html">Compare</a>
       </nav>
+      <nav class="footer__col" aria-label="Learn">
+        <h4>Learn</h4>
+        <a href="start-here.html">Start here</a>
+        <a href="blog/">Blog</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="trade-story.html">How a trade is read</a>
+      </nav>
       <nav class="footer__col" aria-label="Company">
         <h4>Company</h4>
         <a href="about.html">About</a>
-        <a href="start-here.html">Start here</a>
-        <a href="blog/">Blog</a>
-        <a href="glossary.html">Quant glossary</a>
         <a href="contact.html">Contact</a>
+        <a href="#waitlist">Join the waitlist</a>
       </nav>
-      <div class="footer__col">
-        <h4>Stay in the loop</h4>
-        <a href="#waitlist" class="btn btn--ghost btn--sm">Join the waitlist</a>
-      </div>
     </div>
     <div class="container footer__bottom">
       <p>© <span id="year">2026</span> Kudbee Quant. All rights reserved.</p>
@@ -872,9 +578,10 @@
   <script src="assets/js/vendor/gsap.min.js" defer></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/track-record.js?v=2" defer></script>
   <script src="assets/js/trade-story.js" defer></script>
-  <script src="assets/js/confluence-engine.js" defer></script>
+  <script src="assets/js/confluence-engine.js?v=6" defer></script>
   <script src="assets/js/hero-fx.js?v=5" defer></script>
   <script src="assets/js/cinematic.js?v=5" defer></script>
 </body>

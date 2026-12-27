@@ -3154,4 +3154,13 @@ The journal has no trades closed 2026-08-23 to 09-12 or 09-29 to 11-03; the page
 Site data audit (2026-12-26): Lab data rebuilt with the live trend filter and 0.09% fee
 (`scripts/generate_lab_data.py`; needs Yahoo for stocks). Lab charts are static, so rerun the script
 to refresh them. Trade Flow falls back to the walkthrough while the API is down. June reports are
-labelled as old snapshots. Product claims (no-code builder, live signals) were not changed: owner call.
+labelled as old snapshots. Product claims (no-code builder, live signals) are worded as planned since PR #152.
+
+## §113 · Website: blocked forms and an invisible section (2026-12-27)
+Two faults that no test or page load showed. (1) The security policy allowed connections only to the
+site itself, so the browser blocked every waitlist and contact submission to Formspree. The policy is
+set in three places: `_headers`, `netlify.toml` and the page's own meta tag; all must allow the host.
+(2) The home page's Confluence Engine never appeared: its script added `is-visible`, but the fade-in
+needs `in`. `tests/test_site.py` guards both, plus dead local links and menus out of step.
+Menus and footers come from `scripts/sync_site_chrome.py`: edit there, not in the pages.
+**Lesson:** submit the form and look at the section; a page that loads is not a page that works.
