@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-27T00:02:50+00:00. All times UTC.
+Written by the bot at 2026-12-27T01:03:37+00:00. All times UTC.
 
 ## How to read this
 
@@ -11,7 +11,7 @@ Written by the bot at 2026-12-27T00:02:50+00:00. All times UTC.
 - Core and trend often log the same signal, so their trades are not independent. 'unique_signals' counts each signal once.
 - 7- and 30-day results are mostly luck at this sample size. Do not call a trend from them.
 - All-time totals mix in old setups that were dropped. Use 'current_rules' to judge the bot today.
-- The 'runner(_run)' book is a side test. It is left out of every total here except its own row.
+- 'runner(_run)' (let winners run) and 'zone-clear(_zc)' (skips trades with a vector zone ahead) are side tests. They are left out of every total here except their own rows.
 - The breakdowns describe the past; they are not advice. '50% confluence beats 60%+' was tested on 2019-2024 prices and did not hold, so do not suggest dropping the 60%+ trades (MEMORY §99).
 - Cancelled = a limit order that never filled. It is not a loss.
 
@@ -51,6 +51,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | Current rules (since 2026-07-01) | 1175 | 379 (32%) | -42.2R | -0.036R | +59.4R |
 | All time | 1848 | 545 (30%) | -272.8R | -0.148R | -80.2R |
 | Side test: let winners run | 5 | 0 (0%) | -5.4R | -1.073R | -5.0R |
+| Side test: no zone ahead | 0 | - | - | - | - |
 
 ## Current rules by book
 
@@ -142,7 +143,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-27T00:02:50.197846+00:00. The bot scanned in 25 of the last 24 hours and 45 of the last 72. The goal is every hour.
+Last scan: 2026-12-27T01:03:37.113297+00:00. The bot scanned in 24 of the last 24 hours and 46 of the last 72. The goal is every hour.
 
 ## Where to look for more
 

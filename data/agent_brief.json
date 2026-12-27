@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T00:02:50+00:00",
+ "generated_utc": "2026-12-27T01:03:37+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -8,7 +8,7 @@
   "Core and trend often log the same signal, so their trades are not independent. 'unique_signals' counts each signal once.",
   "7- and 30-day results are mostly luck at this sample size. Do not call a trend from them.",
   "All-time totals mix in old setups that were dropped. Use 'current_rules' to judge the bot today.",
-  "The 'runner(_run)' book is a side test. It is left out of every total here except its own row.",
+  "'runner(_run)' (let winners run) and 'zone-clear(_zc)' (skips trades with a vector zone ahead) are side tests. They are left out of every total here except their own rows.",
   "The breakdowns describe the past; they are not advice. '50% confluence beats 60%+' was tested on 2019-2024 prices and did not hold, so do not suggest dropping the 60%+ trades (MEMORY \u00a799).",
   "Cancelled = a limit order that never filled. It is not a loss."
  ],
@@ -328,6 +328,17 @@
   "total_r_before_fees": -5.0,
   "avg_r_before_fees": -1.0,
   "active": 7
+ },
+ "test_book_no_zone_ahead": {
+  "closed": 0,
+  "unique_signals": 0,
+  "wins": 0,
+  "win_rate": null,
+  "total_r_after_fees": 0,
+  "avg_r_after_fees": null,
+  "total_r_before_fees": 0,
+  "avg_r_before_fees": null,
+  "active": 3
  },
  "active_trades": [
   {
@@ -928,9 +939,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-27T00:02:50.197846+00:00",
-  "hours_scanned_last_24": 25,
-  "hours_scanned_last_72": 45
+  "last_scan_utc": "2026-12-27T01:03:37.113297+00:00",
+  "hours_scanned_last_24": 24,
+  "hours_scanned_last_72": 46
  },
  "more": {
   "start here (all sources)": "AGENTS.md",

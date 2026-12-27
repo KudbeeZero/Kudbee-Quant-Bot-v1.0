@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T00:02:49.752199+00:00",
+  "generated_at": "2026-12-27T01:03:33.082997+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -14,7 +14,7 @@
         "body_top": 59379.72,
         "body_bot": 58704.01,
         "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -28,7 +28,7 @@
         "body_top": 58704.01,
         "body_bot": 56836.31,
         "candle_time": "2026-12-03 05:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -42,7 +42,7 @@
         "body_top": 56997.3,
         "body_bot": 56173.55,
         "candle_time": "2026-12-03 07:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -56,7 +56,7 @@
         "body_top": 56173.55,
         "body_bot": 55902.53,
         "candle_time": "2026-12-03 08:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -70,7 +70,7 @@
         "body_top": 55902.54,
         "body_bot": 53039.4,
         "candle_time": "2026-12-03 09:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -84,7 +84,7 @@
         "body_top": 42256.06,
         "body_bot": 41328.11,
         "candle_time": "2026-12-05 13:00:00+00:00",
-        "days_open": 21,
+        "days_open": 22,
         "recovered": false
       },
       {
@@ -98,7 +98,7 @@
         "body_top": 50919.22,
         "body_bot": 49916.86,
         "candle_time": "2026-12-09 19:00:00+00:00",
-        "days_open": 17,
+        "days_open": 18,
         "recovered": false
       },
       {
@@ -112,7 +112,7 @@
         "body_top": 43400.82,
         "body_bot": 42699.17,
         "candle_time": "2026-12-16 18:00:00+00:00",
-        "days_open": 10,
+        "days_open": 11,
         "recovered": false
       },
       {
@@ -126,7 +126,7 @@
         "body_top": 44769.59,
         "body_bot": 44106.18,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 8,
+        "days_open": 9,
         "recovered": false
       },
       {
@@ -140,7 +140,7 @@
         "body_top": 47054.6,
         "body_bot": 45443.1,
         "candle_time": "2026-12-22 20:00:00+00:00",
-        "days_open": 4,
+        "days_open": 5,
         "recovered": false
       },
       {
@@ -154,7 +154,7 @@
         "body_top": 46677.58,
         "body_bot": 46595.7,
         "candle_time": "2026-12-23 15:00:00+00:00",
-        "days_open": 3,
+        "days_open": 4,
         "recovered": false
       },
       {
@@ -168,7 +168,7 @@
         "body_top": 47743.94,
         "body_bot": 47199.46,
         "candle_time": "2026-12-24 05:00:00+00:00",
-        "days_open": 2,
+        "days_open": 3,
         "recovered": false
       },
       {
@@ -182,7 +182,7 @@
         "body_top": 48089.55,
         "body_bot": 47820.6,
         "candle_time": "2026-12-24 08:00:00+00:00",
-        "days_open": 2,
+        "days_open": 3,
         "recovered": false
       },
       {
@@ -196,7 +196,7 @@
         "body_top": 50013.42,
         "body_bot": 49530.91,
         "candle_time": "2026-12-26 02:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       },
       {
@@ -210,7 +210,7 @@
         "body_top": 49504.35,
         "body_bot": 49445.82,
         "candle_time": "2026-12-26 20:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -226,7 +226,7 @@
         "body_top": 557.79,
         "body_bot": 541.48,
         "candle_time": "2026-12-03 05:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -240,7 +240,7 @@
         "body_top": 543.32,
         "body_bot": 536.02,
         "candle_time": "2026-12-03 07:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -254,7 +254,7 @@
         "body_top": 534.74,
         "body_bot": 516.28,
         "candle_time": "2026-12-03 09:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -268,7 +268,7 @@
         "body_top": 490.21,
         "body_bot": 481.51,
         "candle_time": "2026-12-04 18:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -282,7 +282,7 @@
         "body_top": 483.14,
         "body_bot": 479.38,
         "candle_time": "2026-12-04 20:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -296,7 +296,7 @@
         "body_top": 423.86,
         "body_bot": 417.55,
         "candle_time": "2026-12-16 18:00:00+00:00",
-        "days_open": 10,
+        "days_open": 11,
         "recovered": false
       },
       {
@@ -310,7 +310,7 @@
         "body_top": 436.1,
         "body_bot": 430.0,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 8,
+        "days_open": 9,
         "recovered": false
       },
       {
@@ -324,7 +324,7 @@
         "body_top": 449.3,
         "body_bot": 447.9,
         "candle_time": "2026-12-23 15:00:00+00:00",
-        "days_open": 3,
+        "days_open": 4,
         "recovered": false
       },
       {
@@ -338,7 +338,7 @@
         "body_top": 457.4,
         "body_bot": 453.8,
         "candle_time": "2026-12-24 05:00:00+00:00",
-        "days_open": 2,
+        "days_open": 3,
         "recovered": false
       }
     ],
@@ -354,7 +354,7 @@
         "body_top": 72.5,
         "body_bot": 71.61,
         "candle_time": "2026-12-02 21:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -368,7 +368,7 @@
         "body_top": 65.97,
         "body_bot": 64.87,
         "candle_time": "2026-12-04 14:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -382,7 +382,7 @@
         "body_top": 63.93,
         "body_bot": 62.44,
         "candle_time": "2026-12-04 18:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -396,7 +396,7 @@
         "body_top": 62.92,
         "body_bot": 62.82,
         "candle_time": "2026-12-09 15:00:00+00:00",
-        "days_open": 17,
+        "days_open": 18,
         "recovered": false
       },
       {
@@ -410,7 +410,7 @@
         "body_top": 55.58,
         "body_bot": 54.86,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 8,
+        "days_open": 9,
         "recovered": false
       },
       {
@@ -424,7 +424,7 @@
         "body_top": 56.31,
         "body_bot": 55.57,
         "candle_time": "2026-12-18 15:00:00+00:00",
-        "days_open": 8,
+        "days_open": 9,
         "recovered": false
       },
       {
@@ -438,7 +438,7 @@
         "body_top": 62.25,
         "body_bot": 61.65,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -452,6 +452,34 @@
         "body_top": 61.32,
         "body_bot": 60.56,
         "candle_time": "2026-12-26 02:00:00+00:00",
+        "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "SOLUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 60.33,
+        "candle_low": 59.69,
+        "body_open": 60.32,
+        "body_close": 59.95,
+        "body_top": 60.32,
+        "body_bot": 59.95,
+        "candle_time": "2026-12-26 21:00:00+00:00",
+        "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "SOLUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_rising",
+        "candle_high": 60.13,
+        "candle_low": 59.73,
+        "body_open": 59.97,
+        "body_close": 59.74,
+        "body_top": 59.97,
+        "body_bot": 59.74,
+        "candle_time": "2026-12-27 00:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -468,7 +496,7 @@
         "body_top": 0.1178,
         "body_bot": 0.1151,
         "candle_time": "2026-12-05 13:00:00+00:00",
-        "days_open": 21,
+        "days_open": 22,
         "recovered": false
       },
       {
@@ -482,7 +510,7 @@
         "body_top": 0.1272,
         "body_bot": 0.1236,
         "candle_time": "2026-12-22 20:00:00+00:00",
-        "days_open": 4,
+        "days_open": 5,
         "recovered": false
       },
       {
@@ -496,7 +524,7 @@
         "body_top": 0.1324,
         "body_bot": 0.1312,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -510,7 +538,7 @@
         "body_top": 0.1295,
         "body_bot": 0.1285,
         "candle_time": "2026-12-26 03:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       },
       {
@@ -524,7 +552,21 @@
         "body_top": 0.1285,
         "body_bot": 0.1277,
         "candle_time": "2026-12-26 04:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "ADAUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.1278,
+        "candle_low": 0.1259,
+        "body_open": 0.1278,
+        "body_close": 0.1269,
+        "body_top": 0.1278,
+        "body_bot": 0.1269,
+        "candle_time": "2026-12-26 21:00:00+00:00",
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -540,7 +582,7 @@
         "body_top": 0.0589,
         "body_bot": 0.05843,
         "candle_time": "2026-12-02 21:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -554,7 +596,7 @@
         "body_top": 0.05801,
         "body_bot": 0.05755,
         "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -568,7 +610,7 @@
         "body_top": 0.05595,
         "body_bot": 0.05567,
         "candle_time": "2026-12-04 14:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -582,7 +624,7 @@
         "body_top": 0.05408,
         "body_bot": 0.05389,
         "candle_time": "2026-12-04 20:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -596,7 +638,7 @@
         "body_top": 0.05269,
         "body_bot": 0.04741,
         "candle_time": "2026-12-04 22:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -610,7 +652,7 @@
         "body_top": 0.04545,
         "body_bot": 0.04517,
         "candle_time": "2026-12-17 06:00:00+00:00",
-        "days_open": 9,
+        "days_open": 10,
         "recovered": false
       },
       {
@@ -624,7 +666,7 @@
         "body_top": 0.04612,
         "body_bot": 0.04546,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 8,
+        "days_open": 9,
         "recovered": false
       },
       {
@@ -638,25 +680,25 @@
         "body_top": 0.05096,
         "body_bot": 0.05048,
         "candle_time": "2026-12-25 13:00:00+00:00",
+        "days_open": 2,
+        "recovered": false
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.04925,
+        "candle_low": 0.04875,
+        "body_open": 0.04925,
+        "body_close": 0.04892,
+        "body_top": 0.04925,
+        "body_bot": 0.04892,
+        "candle_time": "2026-12-26 21:00:00+00:00",
         "days_open": 1,
         "recovered": false
       }
     ],
     "AVAXUSDT:1h": [
-      {
-        "symbol": "AVAXUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 6.573,
-        "candle_low": 6.458,
-        "body_open": 6.573,
-        "body_close": 6.503,
-        "body_top": 6.573,
-        "body_bot": 6.503,
-        "candle_time": "2026-12-01 22:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
       {
         "symbol": "AVAXUSDT",
         "timeframe": "1h",
@@ -668,7 +710,7 @@
         "body_top": 6.502,
         "body_bot": 6.461,
         "candle_time": "2026-12-02 21:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -682,7 +724,7 @@
         "body_top": 5.221,
         "body_bot": 5.102,
         "candle_time": "2026-12-05 13:00:00+00:00",
-        "days_open": 21,
+        "days_open": 22,
         "recovered": false
       },
       {
@@ -696,7 +738,7 @@
         "body_top": 6.014,
         "body_bot": 5.965,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -710,67 +752,11 @@
         "body_top": 5.863,
         "body_bot": 5.796,
         "candle_time": "2026-12-26 03:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
-      },
-      {
-        "symbol": "AVAXUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_rising",
-        "candle_high": 5.768,
-        "candle_low": 5.745,
-        "body_open": 5.768,
-        "body_close": 5.752,
-        "body_top": 5.768,
-        "body_bot": 5.752,
-        "candle_time": "2026-12-26 08:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
     "LINKUSDT:1h": [
-      {
-        "symbol": "LINKUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_rising",
-        "candle_high": 9.15,
-        "candle_low": 9.097,
-        "body_open": 9.135,
-        "body_close": 9.128,
-        "body_top": 9.135,
-        "body_bot": 9.128,
-        "candle_time": "2026-12-01 20:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
-      {
-        "symbol": "LINKUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 9.132,
-        "candle_low": 9.021,
-        "body_open": 9.128,
-        "body_close": 9.058,
-        "body_top": 9.128,
-        "body_bot": 9.058,
-        "candle_time": "2026-12-01 21:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
-      {
-        "symbol": "LINKUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 9.059,
-        "candle_low": 8.86,
-        "body_open": 9.058,
-        "body_close": 8.93,
-        "body_top": 9.058,
-        "body_bot": 8.93,
-        "candle_time": "2026-12-01 22:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
       {
         "symbol": "LINKUSDT",
         "timeframe": "1h",
@@ -782,7 +768,7 @@
         "body_top": 8.971,
         "body_bot": 8.93,
         "candle_time": "2026-12-02 21:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -796,7 +782,7 @@
         "body_top": 8.905,
         "body_bot": 8.849,
         "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -810,7 +796,7 @@
         "body_top": 8.849,
         "body_bot": 8.634,
         "candle_time": "2026-12-03 05:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -824,7 +810,7 @@
         "body_top": 8.513,
         "body_bot": 8.434,
         "candle_time": "2026-12-04 14:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -838,7 +824,7 @@
         "body_top": 8.236,
         "body_bot": 8.191,
         "candle_time": "2026-12-04 20:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -852,7 +838,7 @@
         "body_top": 7.138,
         "body_bot": 7.066,
         "candle_time": "2026-12-17 02:00:00+00:00",
-        "days_open": 9,
+        "days_open": 10,
         "recovered": false
       },
       {
@@ -866,7 +852,7 @@
         "body_top": 7.264,
         "body_bot": 7.138,
         "candle_time": "2026-12-17 03:00:00+00:00",
-        "days_open": 9,
+        "days_open": 10,
         "recovered": false
       },
       {
@@ -880,7 +866,7 @@
         "body_top": 7.394,
         "body_bot": 7.267,
         "candle_time": "2026-12-17 05:00:00+00:00",
-        "days_open": 9,
+        "days_open": 10,
         "recovered": false
       },
       {
@@ -894,7 +880,7 @@
         "body_top": 7.627,
         "body_bot": 7.588,
         "candle_time": "2026-12-23 15:00:00+00:00",
-        "days_open": 3,
+        "days_open": 4,
         "recovered": false
       },
       {
@@ -908,6 +894,34 @@
         "body_top": 7.892,
         "body_bot": 7.837,
         "candle_time": "2026-12-26 03:00:00+00:00",
+        "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "LINKUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 7.873,
+        "candle_low": 7.805,
+        "body_open": 7.807,
+        "body_close": 7.861,
+        "body_top": 7.861,
+        "body_bot": 7.807,
+        "candle_time": "2026-12-26 18:00:00+00:00",
+        "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "LINKUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 7.837,
+        "candle_low": 7.779,
+        "body_open": 7.822,
+        "body_close": 7.784,
+        "body_top": 7.822,
+        "body_bot": 7.784,
+        "candle_time": "2026-12-27 00:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -924,7 +938,7 @@
         "body_top": 0.617,
         "body_bot": 0.601,
         "candle_time": "2026-12-04 07:00:00+00:00",
-        "days_open": 22,
+        "days_open": 23,
         "recovered": false
       },
       {
@@ -938,7 +952,7 @@
         "body_top": 0.485,
         "body_bot": 0.471,
         "candle_time": "2026-12-05 13:00:00+00:00",
-        "days_open": 21,
+        "days_open": 22,
         "recovered": false
       },
       {
@@ -952,7 +966,7 @@
         "body_top": 0.6,
         "body_bot": 0.593,
         "candle_time": "2026-12-20 13:00:00+00:00",
-        "days_open": 6,
+        "days_open": 7,
         "recovered": false
       },
       {
@@ -966,7 +980,7 @@
         "body_top": 0.599,
         "body_bot": 0.591,
         "candle_time": "2026-12-20 14:00:00+00:00",
-        "days_open": 6,
+        "days_open": 7,
         "recovered": false
       },
       {
@@ -980,7 +994,7 @@
         "body_top": 0.576,
         "body_bot": 0.571,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -994,7 +1008,7 @@
         "body_top": 0.571,
         "body_bot": 0.568,
         "candle_time": "2026-12-25 14:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -1008,7 +1022,7 @@
         "body_top": 0.555,
         "body_bot": 0.552,
         "candle_time": "2026-12-26 03:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       },
       {
@@ -1022,7 +1036,7 @@
         "body_top": 0.551,
         "body_bot": 0.547,
         "candle_time": "2026-12-26 04:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -1038,7 +1052,7 @@
         "body_top": 0.9476,
         "body_bot": 0.9462,
         "candle_time": "2026-12-02 08:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -1052,7 +1066,7 @@
         "body_top": 0.9335,
         "body_bot": 0.9289,
         "candle_time": "2026-12-03 02:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -1066,7 +1080,7 @@
         "body_top": 0.9309,
         "body_bot": 0.9234,
         "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -1080,7 +1094,7 @@
         "body_top": 0.9234,
         "body_bot": 0.9021,
         "candle_time": "2026-12-03 05:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -1094,7 +1108,7 @@
         "body_top": 0.9001,
         "body_bot": 0.8797,
         "candle_time": "2026-12-03 09:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -1108,7 +1122,7 @@
         "body_top": 0.7689,
         "body_bot": 0.7462,
         "candle_time": "2026-12-22 20:00:00+00:00",
-        "days_open": 4,
+        "days_open": 5,
         "recovered": false
       },
       {
@@ -1122,7 +1136,7 @@
         "body_top": 0.7793,
         "body_bot": 0.776,
         "candle_time": "2026-12-24 03:00:00+00:00",
-        "days_open": 2,
+        "days_open": 3,
         "recovered": false
       },
       {
@@ -1136,7 +1150,7 @@
         "body_top": 0.7887,
         "body_bot": 0.7861,
         "candle_time": "2026-12-24 11:00:00+00:00",
-        "days_open": 2,
+        "days_open": 3,
         "recovered": false
       },
       {
@@ -1150,7 +1164,7 @@
         "body_top": 0.7936,
         "body_bot": 0.7883,
         "candle_time": "2026-12-24 13:00:00+00:00",
-        "days_open": 2,
+        "days_open": 3,
         "recovered": false
       },
       {
@@ -1164,7 +1178,7 @@
         "body_top": 0.8282,
         "body_bot": 0.8195,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -1178,7 +1192,7 @@
         "body_top": 0.8179,
         "body_bot": 0.8106,
         "candle_time": "2026-12-26 02:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       },
       {
@@ -1192,7 +1206,7 @@
         "body_top": 0.8106,
         "body_bot": 0.8039,
         "candle_time": "2026-12-26 03:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -1208,7 +1222,7 @@
         "body_top": 1673.92,
         "body_bot": 1658.36,
         "candle_time": "2026-12-02 21:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -1222,7 +1236,7 @@
         "body_top": 1423.44,
         "body_bot": 1407.16,
         "candle_time": "2026-12-17 10:00:00+00:00",
-        "days_open": 9,
+        "days_open": 10,
         "recovered": false
       },
       {
@@ -1236,7 +1250,7 @@
         "body_top": 1462.05,
         "body_bot": 1426.9,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 8,
+        "days_open": 9,
         "recovered": false
       },
       {
@@ -1250,7 +1264,7 @@
         "body_top": 1475.4,
         "body_bot": 1452.91,
         "candle_time": "2026-12-22 08:00:00+00:00",
-        "days_open": 4,
+        "days_open": 5,
         "recovered": false
       },
       {
@@ -1264,7 +1278,7 @@
         "body_top": 1525.49,
         "body_bot": 1482.53,
         "candle_time": "2026-12-22 20:00:00+00:00",
-        "days_open": 4,
+        "days_open": 5,
         "recovered": false
       },
       {
@@ -1278,7 +1292,7 @@
         "body_top": 1501.04,
         "body_bot": 1495.75,
         "candle_time": "2026-12-23 15:00:00+00:00",
-        "days_open": 3,
+        "days_open": 4,
         "recovered": false
       },
       {
@@ -1292,7 +1306,7 @@
         "body_top": 1608.5,
         "body_bot": 1589.4,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       }
     ]
