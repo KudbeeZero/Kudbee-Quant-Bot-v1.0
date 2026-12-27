@@ -98,7 +98,7 @@ def _book_label(setup: str | None) -> str:
     'core'; the separately-tagged experiments split out (§C '_cts' -> trend,
     §A '_lo' -> longs, tradfi venue -> tradfi)."""
     s = setup or ""
-    if s.endswith("_run"):
+    if s.endswith(("_run", "_zc")):
         return "test"
     if "_cts" in s:
         return "trend"
@@ -352,15 +352,19 @@ def _audible(preds) -> list:
 
 
 def test_book_line(predictions) -> str | None:
-    """`Test (let winners run): 2 active · 5 closed (+0.40R/trade net)`; None if unused."""
-    from ..journal import is_test_book, net_outcome_r
-    ps = [p for p in predictions if is_test_book(p)]
-    if not ps:
-        return None
-    active = sum(p.status in ("open", "pending") for p in ps)
-    rs = [net_outcome_r(p) for p in ps if p.status in ("hit", "miss") and p.outcome_r is not None]
-    closed = f"{len(rs)} closed" + (f" ({sum(rs) / len(rs):+.2f}R/trade net)" if rs else "")
-    return f"Test (let winners run): {active} active  ·  {closed}"
+    """`Test (let winners run): 2 active · 5 closed (+0.40R/trade net)`, one line per
+    test book in use; None if there are none."""
+    from ..journal import RUNNER_TAG, ZONE_TAG, net_outcome_r
+    lines = []
+    for tag, name in ((RUNNER_TAG, "let winners run"), (ZONE_TAG, "no zone ahead")):
+        ps = [p for p in predictions if (p.setup or "").endswith(tag)]
+        if not ps:
+            continue
+        active = sum(p.status in ("open", "pending") for p in ps)
+        rs = [net_outcome_r(p) for p in ps if p.status in ("hit", "miss") and p.outcome_r is not None]
+        closed = f"{len(rs)} closed" + (f" ({sum(rs) / len(rs):+.2f}R/trade net)" if rs else "")
+        lines.append(f"Test ({name}): {active} active  ·  {closed}")
+    return "\n".join(lines) or None
 
 
 def notify_trades_opened(preds: list["Prediction"]) -> bool:

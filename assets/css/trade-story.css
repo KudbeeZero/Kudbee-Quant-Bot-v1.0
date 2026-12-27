@@ -532,3 +532,10 @@
     transition: none !important;
   }
 }
+
+/* Phones: wrap the header, so a long setup name is never cut off */
+@media (max-width: 560px) {
+  .ts-head, .ts-head__right { flex-wrap: wrap; }
+  .ts-head__right { min-width: 0; max-width: 100%; }
+  .ts-head__badge { white-space: normal; max-width: 100%; border-radius: 14px; }
+}

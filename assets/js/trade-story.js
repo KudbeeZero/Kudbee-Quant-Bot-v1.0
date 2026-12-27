@@ -274,7 +274,7 @@
         { at: 5, time: "NY 10:35", concept: "vector", text: "<strong>Bear vector</strong> reclaim under the PDH — the failed-breakout short trigger." },
         { at: 9, time: "NY 11:30", concept: "structure", text: "<strong>Lower high</strong> (65,080) caps under the PDH. Distribution, not breakout." },
         { at: 9, time: "NY 11:35", concept: "confluence", text: "Reviewer scans 0–9: swept PDH + bear vector + lower-high + premium location = <strong>57%</strong>. Past the gate." },
-        { at: 12, time: "NY 12:30", concept: "backtest", text: "Break of intraday support. Backtest lens: fading a swept prior-day high is a <strong>measured edge, not a sure thing</strong>." },
+        { at: 12, time: "NY 12:30", concept: "backtest", text: "Break of intraday support. Backtest lens: fading a swept prior-day high is <strong>an idea to test, not a proven edge</strong>." },
         { at: 12, time: "NY 12:32", concept: "risk", text: "Plan: short 64,760, stop 65,120 (above the lower high), <strong>3R</strong> toward the prior-day low." },
         { at: 15, time: "NY 14:00", concept: "result", text: "Target tagged at <strong>+3R</strong> into the PDL. Illustrative — not a live fill." },
       ],
@@ -335,7 +335,7 @@
         { at: 9, time: "NY 09:50", concept: "structure", text: "Reclaims the daily open and bases above the stack." },
         { at: 10, time: "NY 10:10", concept: "structure", text: "<strong>Higher low</strong> at 64,720 holds above the zone. Reversal intact." },
         { at: 10, time: "NY 10:15", concept: "confluence", text: "Reviewer counts the agreeing factors: <strong>4 levels + vector = 75%</strong> confluence — well past the gate." },
-        { at: 11, time: "NY 10:30", concept: "backtest", text: "Breakout confirms. Backtest lens: confluence stacks raise the odds, they <strong>don't guarantee</strong> — a measured edge." },
+        { at: 11, time: "NY 10:30", concept: "backtest", text: "Breakout confirms. Backtest lens: more agreement is the rule we test; stacks <strong>don't guarantee</strong> a winner." },
         { at: 11, time: "NY 10:32", concept: "risk", text: "Plan: long 64,760, stop below the swept stack, <strong>3R</strong> target." },
         { at: 13, time: "NY 11:30", concept: "result", text: "Target tagged at <strong>+3R</strong>. Illustrative — not a live fill." },
       ],
@@ -456,7 +456,7 @@
         { at: 9, time: "London 08:20", concept: "sweep", text: "Climax <strong>sweeps back inside</strong> the old range, tags 64,470, then fails. Late longs trapped above the level." },
         { at: 10, time: "London 08:35", concept: "vector", text: "<strong>Bear vector</strong> rejection: old support acts as <strong>resistance</strong>. Break-and-retest confirmed." },
         { at: 10, time: "London 08:40", concept: "confluence", text: "Reviewer scans 0–10: breakdown + retest + bear vector + level-flip = <strong>59% confluence</strong>, above the gate." },
-        { at: 10, time: "London 08:45", concept: "backtest", text: "Backtest lens: break-and-retest continuation is a measured edge — it fails often enough that <strong>risk is capped</strong>, not faith." },
+        { at: 10, time: "London 08:45", concept: "backtest", text: "Backtest lens: break-and-retest is an idea to test — it fails often enough that <strong>risk is capped</strong>, not faith." },
         { at: 10, time: "London 08:48", concept: "risk", text: "<strong>Position:</strong> short 64,360, stop 64,560 (above the retest). 1% risk. Bank <strong>half at 1R</strong>, stop to break-even, ride to the <strong>3R</strong> measured move." },
         { at: 14, time: "London 11:30", concept: "result", text: "Measured move tagged at <strong>3R</strong>. Illustrative — not a live fill." },
       ],
@@ -516,7 +516,7 @@
         { at: 5, time: "London 08:20", concept: "vector", text: "<strong>Bull vector</strong>: ≥2× volume reclaim — demand defends the trend exactly where it should." },
         { at: 9, time: "London 09:10", concept: "trend", text: "Dip holds a <strong>higher low</strong> (64,440) above the EMA. Uptrend structure intact — continuation." },
         { at: 9, time: "London 09:15", concept: "confluence", text: "Reviewer scans 0–9: trend-aligned + swept-EMA + bull vector + higher-low = <strong>66% confluence</strong>, past the gate." },
-        { at: 11, time: "London 09:40", concept: "backtest", text: "Breakout to new highs. Backtest lens: trend-aligned pullback longs are the core book — a measured edge, not a promise." },
+        { at: 11, time: "London 09:40", concept: "backtest", text: "Breakout to new highs. Backtest lens: trend-aligned pullback longs are part of what the bot tests — not a promise." },
         { at: 11, time: "London 09:44", concept: "risk", text: "<strong>Position:</strong> long 64,470, stop 64,190 (below the swept low). 1% risk. Bank <strong>half at 1R</strong>, slide stop to break-even, ride the rest to <strong>3R</strong>." },
         { at: 13, time: "London 11:30", concept: "result", text: "Runner tagged <strong>3R</strong>. Illustrative — not a live fill." },
       ],
@@ -653,6 +653,12 @@
     var step = 0, bodyW = 0;
     var nVisible = SC.candles.length;
 
+    function labelFont() {
+      return "500 " + (W < 560 ? 9 : 10.5) + "px 'JetBrains Mono', ui-monospace, monospace";
+    }
+    // phones have no width to spare for the price; the text below the chart gives it
+    function levelText(lv) { return W < 560 ? lv.label : lv.label + "  " + fmt(lv.price); }
+
     function measure() {
       var rect = stage.getBoundingClientRect();
       W = Math.max(1, Math.round(rect.width));
@@ -665,7 +671,12 @@
       nVisible = W < 560 ? Math.min(SC.candles.length, 15) : SC.candles.length;
 
       var padL = W < 560 ? 14 : 22;
-      var padR = W < 560 ? 58 : 78;
+      // room for the widest level label, so none is cut off at the card's edge
+      ctx.font = labelFont();
+      var padR = 0;
+      SC.levels.forEach(function (lv) {
+        padR = Math.max(padR, ctx.measureText(levelText(lv)).width + 20);
+      });
       var padT = W < 560 ? 40 : 54;
       var padB = W < 560 ? 30 : 38;
       plot.x = padL; plot.y = padT;
@@ -724,7 +735,7 @@
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
       var fs = W < 560 ? 9 : 10.5;
-      ctx.font = "500 " + fs + "px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.font = labelFont();
       var txt = label;
       var tw = ctx.measureText(txt).width;
       var bx = plot.x + plot.w + 6;
@@ -863,7 +874,7 @@
 
     function drawLevels() {
       SC.levels.forEach(function (lv) {
-        levelLine(lv.price, lv.label + "  " + fmt(lv.price), lv.color, lv.dash, lv.faint);
+        levelLine(lv.price, levelText(lv), lv.color, lv.dash, lv.faint);
       });
     }
 

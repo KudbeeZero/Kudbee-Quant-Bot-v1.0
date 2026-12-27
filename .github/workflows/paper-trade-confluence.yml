@@ -141,6 +141,16 @@ jobs:
             $CRYPTO_UNIVERSE \
             --intervals 1h --trend-filter --let-run || true
 
+      - name: "§114 — skip trades with a vector zone ahead (1h, paper test book)"
+        # Core rules and exits, but no trade while an unrecovered vector zone sits within
+        # 2 ATR in the trade's path. Won in 2019-2024, did not hold up 2024-06+ (§102), so
+        # it is scored beside core, not used by core. Own risk count, silent in Telegram.
+        run: |
+          CRYPTO_UNIVERSE="$(python -c 'from kudbee_quant.universe import TOP_10_CRYPTO; print(" ".join(TOP_10_CRYPTO))')"
+          python -m kudbee_quant.cli paper-scan \
+            $CRYPTO_UNIVERSE \
+            --intervals 1h --trend-filter --zone-clear || true
+
       - name: Stamp run heartbeat
         # Records this run in data/heartbeat.json BEFORE the summary, so the
         # summary's scheduler-health line reflects how many of the last 24h
@@ -186,6 +196,23 @@ jobs:
         run: |
           git config user.name "kudbee-paper-bot"
           git config user.email "actions@users.noreply.github.com"
+          bash scripts/commit_journal.sh
+
+      - name: AI agents review new trades
+        # Opinions only (§115): saved in data/agent_reviews.json and sent to Telegram. Runs after
+        # the journal is safely pushed, so a slow or failed review cannot hold up the bot.
+        # Off until the ANTHROPIC_API_KEY repo secret is set. Cap: AGENTS_MONTHLY_USD variable.
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AGENTS_MONTHLY_USD: ${{ vars.AGENTS_MONTHLY_USD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "agent desk: off (no key)"; exit 0; fi
+          pip install -q "anthropic>=2.25,<3"
+          python -m kudbee_quant.cli agent-review
           bash scripts/commit_journal.sh
 
       - name: Telegram failure alert

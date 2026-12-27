@@ -62,129 +62,6 @@
     });
   });
 
-  /* ---- Animated counters ---- */
-  function animateCount(el) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    var prefix = el.getAttribute('data-prefix') || '';
-    var suffix = el.getAttribute('data-suffix') || '';
-    var dur = 1400, start = performance.now();
-
-    function fmt(n) {
-      var v = decimals ? n.toFixed(decimals) : Math.round(n).toLocaleString('en-US');
-      return prefix + v + suffix;
-    }
-    if (reduceMotion) { el.textContent = fmt(target); return; }
-    function tick(now) {
-      var p = Math.min((now - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  var counters = document.querySelectorAll('[data-count]');
-  if ('IntersectionObserver' in window) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { cio.observe(el); });
-  } else {
-    counters.forEach(animateCount);
-  }
-
-  /* ---- Helper: build smooth SVG path from points ---- */
-  function smoothPath(pts) {
-    if (!pts.length) return '';
-    var d = 'M' + pts[0][0] + ',' + pts[0][1];
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p0 = pts[i], p1 = pts[i + 1];
-      var cx = (p0[0] + p1[0]) / 2;
-      d += ' C' + cx + ',' + p0[1] + ' ' + cx + ',' + p1[1] + ' ' + p1[0] + ',' + p1[1];
-    }
-    return d;
-  }
-
-  /* ---- Hero sparkline (animated, wandering) ---- */
-  (function sparkline() {
-    var line = document.getElementById('sparkLine');
-    var fill = document.getElementById('sparkFill');
-    var dot  = document.getElementById('sparkDot');
-    if (!line) return;
-    var W = 400, H = 160, N = 28;
-    var data = [];
-    var v = 80;
-    for (var i = 0; i < N; i++) {
-      v += (Math.random() - 0.45) * 16;
-      v = Math.max(28, Math.min(132, v));
-      data.push(v);
-    }
-    function render() {
-      var pts = data.map(function (y, i) { return [i / (N - 1) * W, y]; });
-      var d = smoothPath(pts);
-      line.setAttribute('d', d);
-      fill.setAttribute('d', d + ' L' + W + ',' + H + ' L0,' + H + ' Z');
-      var last = pts[pts.length - 1];
-      dot.setAttribute('cx', last[0]);
-      dot.setAttribute('cy', last[1]);
-    }
-    render();
-    if (reduceMotion) return;
-    setInterval(function () {
-      data.shift();
-      v += (Math.random() - 0.45) * 16;
-      v = Math.max(28, Math.min(132, v));
-      data.push(v);
-      render();
-    }, 1800);
-  })();
-
-  /* ---- Equity curve (illustrative losing run — choppy, net-down) ---- */
-  (function equity() {
-    var line = document.getElementById('eqLine');
-    var fill = document.getElementById('eqFill');
-    if (!line) return;
-    // honesty: the showcased naive backtest lost money, so the curve drifts DOWN.
-    var W = 460, H = 240, N = 60;
-    var pts = [];
-    var v = 60, drift = (190 - 60) / N; // start high (low y), end low (high y)
-    for (var i = 0; i < N; i++) {
-      v += drift;
-      v += (Math.random() - 0.5) * 26; // chop, including a deeper drawdown mid-run
-      v = Math.max(28, Math.min(220, v));
-      pts.push([i / (N - 1) * W, v]);
-    }
-    pts[N - 1][1] = 196; // finish near the lows
-    var d = smoothPath(pts);
-    line.setAttribute('d', d);
-    line.setAttribute('stroke', '#D96459'); // red — this run lost money
-    fill.setAttribute('d', d + ' L' + W + ',' + H + ' L0,' + H + ' Z');
-    if (fill.parentNode) {
-      var grad = document.getElementById('eqfill');
-      if (grad) grad.querySelector('stop').setAttribute('stop-color', 'rgba(244,91,105,.28)');
-    }
-  })();
-
-  /* ---- Live signal badge flip ---- */
-  (function signalBadge() {
-    var badge = document.getElementById('signalBadge');
-    if (!badge || reduceMotion) return;
-    var states = [
-      { t: 'hypothesis · measuring', c: 'badge--neutral' },
-      { t: 'walk-forward · pending', c: 'badge--neutral' },
-      { t: 'P(noise) · 21%', c: 'badge--neutral' },
-      { t: 'edge · not yet proven', c: 'badge--neutral' }
-    ];
-    var idx = 0;
-    setInterval(function () {
-      idx = (idx + 1) % states.length;
-      badge.className = 'badge ' + states[idx].c;
-      badge.textContent = states[idx].t;
-    }, 3200);
-  })();
-
   /* ---- Glossary live filter ---- */
   var gSearch = document.getElementById('glossarySearch');
   if (gSearch) {
@@ -232,7 +109,7 @@
       // Endpoint must be a configured Formspree action; degrade gracefully if not.
       var endpoint = form.getAttribute('action') || '';
       if (endpoint.indexOf('formspree.io') === -1) {
-        setMsg(msgEl, 'Form isn’t configured yet — email hello@kudbeequant.com.', 'err');
+        setMsg(msgEl, 'Form isn’t configured yet — email hello@kudbeex.xyz.', 'err');
         return;
       }
 
@@ -253,11 +130,11 @@
         return res.json().then(function (d) {
           var err = (d && d.errors && d.errors.length)
             ? d.errors.map(function (x) { return x.message; }).join(' ')
-            : 'Something went wrong. Please try again, or email hello@kudbeequant.com.';
+            : 'Something went wrong. Please try again, or email hello@kudbeex.xyz.';
           setMsg(msgEl, err, 'err');
         });
       }).catch(function () {
-        setMsg(msgEl, 'Network error — please try again, or email hello@kudbeequant.com.', 'err');
+        setMsg(msgEl, 'Network error — please try again, or email hello@kudbeex.xyz.', 'err');
       }).then(function () {
         if (btn) { btn.disabled = false; btn.textContent = origLabel; }
       });

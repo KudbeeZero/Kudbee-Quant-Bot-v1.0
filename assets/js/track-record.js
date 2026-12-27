@@ -1,4 +1,4 @@
-/* Track record page: reads the bot's published numbers from /track-record. */
+/* Track record (its page and the home page): reads the bot's published numbers from /track-record. */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -20,6 +20,7 @@
 
   function table(id, heads, rows, empty) {
     var t = $(id), head = el("tr");
+    if (!t) return;   // the home page shows only the totals and the chart
     heads.forEach(function (h) { head.appendChild(el("th", h[0], h[1])); });
     t.appendChild(head);
     rows.forEach(function (row) {

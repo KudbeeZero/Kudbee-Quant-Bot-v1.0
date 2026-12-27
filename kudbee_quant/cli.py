@@ -716,7 +716,7 @@ def _paper_scan(args) -> None:
                         correlation_guard=args.correlation_guard,
                         corr_threshold=args.corr_threshold, corr_lookback=args.corr_lookback,
                         adr_filter=args.adr_filter, adr_threshold=args.adr_threshold,
-                        let_run=args.let_run,
+                        let_run=args.let_run, zone_clear=args.zone_clear,
                         dry_run=args.dry_run)
     notify_trades_opened(logged)   # batched digest — no-op unless Telegram is configured
     try:
@@ -937,6 +937,20 @@ def _agent_brief(args) -> None:
     from .agent_brief import write
     for path in write():
         print(f"wrote {path}")
+
+
+def _agent_review(args) -> None:
+    """Claude specialists review new paper trades (§115). Opinions only; off without a key."""
+    from .trade_agents import load, message, run, score
+    if args.score:
+        from .journal import TradeJournal
+        print(score(TradeJournal().predictions, load()))
+        return
+    done = run()
+    print(f"agent desk: {len(done)} new review(s)")
+    if done:
+        from .notifications.telegram import send_telegram
+        send_telegram(message(done), disable_notification=True)
 
 
 def _record_run(args) -> None:
@@ -1332,6 +1346,9 @@ def main() -> None:
     ps.add_argument("--let-run", action="store_true",
                     help="[test book '_run', §100] same entries and stop, but no profit "
                          "target and a 72-bar exit; scored apart, silent in Telegram pings")
+    ps.add_argument("--zone-clear", action="store_true",
+                    help="[test book '_zc', §114] core rules, but skip a trade with an "
+                         "unrecovered vector zone ahead; scored apart, silent in Telegram pings")
     ps.add_argument("--dxy-gate", action="store_true",
                     help="[experiment '_dxy'] block LONGs in DXY RISK_OFF / SHORTs in "
                          "RISK_ON (dollar is inverse to crypto); fail-open NEUTRAL")
@@ -1453,6 +1470,10 @@ def main() -> None:
     ab = sub.add_parser("agent-brief",
                         help="write data/agent_brief.md/.json + data/trades.csv for AI agents to read")
     ab.set_defaults(func=_agent_brief)
+    ar = sub.add_parser("agent-review",
+                        help="Claude specialists review new paper trades (needs ANTHROPIC_API_KEY)")
+    ar.add_argument("--score", action="store_true", help="print how the Reviewer's calls have done")
+    ar.set_defaults(func=_agent_review)
     rr = sub.add_parser("record-run",
                         help="stamp the run heartbeat (data/heartbeat.json) — scheduler-gap visibility")
     rr.set_defaults(func=_record_run)

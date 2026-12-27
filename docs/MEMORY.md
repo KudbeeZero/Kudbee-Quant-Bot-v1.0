@@ -3154,4 +3154,31 @@ The journal has no trades closed 2026-08-23 to 09-12 or 09-29 to 11-03; the page
 Site data audit (2026-12-26): Lab data rebuilt with the live trend filter and 0.09% fee
 (`scripts/generate_lab_data.py`; needs Yahoo for stocks). Lab charts are static, so rerun the script
 to refresh them. Trade Flow falls back to the walkthrough while the API is down. June reports are
-labelled as old snapshots. Product claims (no-code builder, live signals) were not changed: owner call.
+labelled as old snapshots. Product claims (no-code builder, live signals) are worded as planned since PR #152.
+
+## §113 · Website: blocked forms and an invisible section (2026-12-27)
+Two faults that no test or page load showed. (1) The security policy allowed connections only to the
+site itself, so the browser blocked every waitlist and contact submission to Formspree. The policy is
+set in three places: `_headers`, `netlify.toml` and the page's own meta tag; all must allow the host.
+(2) The home page's Confluence Engine never appeared: its script added `is-visible`, but the fade-in
+needs `in`. `tests/test_site.py` guards both, plus dead local links and menus out of step.
+Menus and footers come from `scripts/sync_site_chrome.py`: edit there, not in the pages.
+**Lesson:** submit the form and look at the section; a page that loads is not a page that works.
+(3) On the owner's iPhone the home hero ran past the right edge. Its grid had no width limit (`auto`/`1fr`), so
+the ticker and chart stretched it. Use `minmax(0, 1fr)` where a grid holds wide content. The page hides
+overflow, so `scrollWidth` reads fine while text is cut off: compare each element's right edge instead.
+
+## §114 · "No zone ahead" paper book (2026-12-27)
+Owner asked for the zone-ahead tag to be implemented. It did not confirm in §102 (2024-06+: skipping
+those trades cut total return, +214R vs +549R), so core is unchanged. Instead a third book, setup suffix `_zc`
+(`paper-scan --zone-clear`), trades core rules but skips a signal with a zone ahead, or one whose zone is
+unknown. Like `_run` it is a test book: own risk count, out of all headline totals, one line in Telegram.
+All test tags live in `TEST_TAGS`. Judge it on 100+ closed trades against core over the same dates.
+
+## §115 · Agent desk: Claude reviews new trades (2026-12-27)
+`trade_agents.py`: Liquidity, Vector, Structure and Risk specialists, then a Reviewer (TAKE/SKIP). They see
+only candles closed at signal time. Opinions are saved to `data/agent_reviews.json` before the result is known and
+sent to Telegram; they never change a trade. Off until the `ANTHROPIC_API_KEY` secret exists. $25/month cap
+(`AGENTS_MONTHLY_USD` variable). `cli agent-review --score` compares take and skip; needs 100 closed.
+Do not let it block trades unless that comparison passes a significance test and the owner agrees.
+Not yet on the website: only closed trades may be shown there.
