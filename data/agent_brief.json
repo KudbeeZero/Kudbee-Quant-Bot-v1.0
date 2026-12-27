@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T14:03:24+00:00",
+ "generated_utc": "2026-12-27T15:03:09+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -15,14 +15,14 @@
  "strategy": "\u2b21 KUDBEE QUANT \u2014 What we do and why (paper only)\n\nRULES\n\u25b8 10 factors vote long or short; we act at 50% net agreement or more\n\u25b8 Never against the 800 EMA (the big trend)\n\u25b8 Limit entry on a 0.25 ATR pullback, so we don't chase\n\u25b8 Stop 1.5 ATR (= 1R), target 3R, time exit after 24 bars\n\nWHY\n\u25b8 No single setup has proved itself here; stacking them is what we test\n\u25b8 Most trades lose. At 3R, break-even is about a 25% win rate before fees\n\u25b8 Fees matter: judge results after fees\n\nWHAT THE TESTS SAY (after fees, 10 coins, 1h)\n\u25b8 2019\u20132024: about +0.10R per trade\n\u25b8 2024-06 to 2026-12: about +0.07R, and could be zero (95% range -0.01 to +0.15)\n\u25b8 Vector zones: no filter proven\n\nTINO / TRADERS REALITY\nWe borrow his vector candles and EMAs. This is not his system and he does not endorse it.\n\u201cWhen you see a green vector candle appearing at the highs, understand that it's the market maker running retail shorts \u2014 price is coming back down. The vector candle is not your signal to buy.\u201d\n\u2014 Tino, Lesson 1 (2022-08-02), as quoted in a third-party transcript digest; not checked against the video.\nWe tested letting vector candles vote his way: no measurable difference, so the bot's vote is unchanged.",
  "results": {
   "last_24h": {
-   "closed": 16,
-   "unique_signals": 15,
-   "wins": 8,
-   "win_rate": 0.5,
-   "total_r_after_fees": -3.33,
-   "avg_r_after_fees": -0.208,
-   "total_r_before_fees": -2.06,
-   "avg_r_before_fees": -0.129
+   "closed": 15,
+   "unique_signals": 14,
+   "wins": 7,
+   "win_rate": 0.467,
+   "total_r_after_fees": -4.84,
+   "avg_r_after_fees": -0.322,
+   "total_r_before_fees": -3.63,
+   "avg_r_before_fees": -0.242
   },
   "last_7d": {
    "closed": 49,
@@ -319,15 +319,15 @@
   }
  },
  "test_book_let_winners_run": {
-  "closed": 7,
-  "unique_signals": 7,
+  "closed": 9,
+  "unique_signals": 9,
   "wins": 0,
   "win_rate": 0.0,
-  "total_r_after_fees": -7.57,
+  "total_r_after_fees": -9.73,
   "avg_r_after_fees": -1.081,
-  "total_r_before_fees": -7.0,
+  "total_r_before_fees": -9.0,
   "avg_r_before_fees": -1.0,
-  "active": 6
+  "active": 5
  },
  "test_book_no_zone_ahead": {
   "closed": 4,
@@ -394,6 +394,42 @@
    "result_r_after_fees": null,
    "zone_ahead": true,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:+1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:-1 v_vector:+0 v_fvg:-1"
+  },
+  {
+   "id": "f3da81c4",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-27T15:02:50.355072+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 1591.399642857143,
+   "stop": 1574.4775,
+   "target": 1642.1660714285715,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+1"
+  },
+  {
+   "id": "538ec845",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "book": "trend(_cts)",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-27T15:02:59.866415+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 1591.399642857143,
+   "stop": 1574.4775,
+   "target": 1642.1660714285715,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+1"
   }
  ],
  "last_20_closed": [
@@ -759,9 +795,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-27T14:03:23.881945+00:00",
-  "hours_scanned_last_24": 24,
-  "hours_scanned_last_72": 57
+  "last_scan_utc": "2026-12-27T15:03:08.559961+00:00",
+  "hours_scanned_last_24": 25,
+  "hours_scanned_last_72": 58
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
