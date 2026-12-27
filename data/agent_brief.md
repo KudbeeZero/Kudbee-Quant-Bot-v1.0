@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-27T13:03:06+00:00. All times UTC.
+Written by the bot at 2026-12-27T14:03:24+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,20 +45,20 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 12 | 6 (50%) | -2.9R | -0.241R | -2.0R |
-| Last 7 days | 45 | 18 (40%) | -0.6R | -0.014R | +2.4R |
-| Last 30 days | 158 | 44 (28%) | -27.0R | -0.171R | -17.8R |
-| Current rules (since 2026-07-01) | 1185 | 384 (32%) | -45.5R | -0.038R | +56.8R |
-| All time | 1858 | 550 (30%) | -276.1R | -0.149R | -82.7R |
-| Side test: let winners run | 6 | 0 (0%) | -6.5R | -1.075R | -6.0R |
+| Last 24 hours | 16 | 8 (50%) | -3.3R | -0.208R | -2.1R |
+| Last 7 days | 49 | 20 (41%) | -1.1R | -0.022R | +2.3R |
+| Last 30 days | 162 | 46 (28%) | -27.4R | -0.169R | -17.9R |
+| Current rules (since 2026-07-01) | 1189 | 386 (32%) | -46.0R | -0.039R | +56.8R |
+| All time | 1862 | 552 (30%) | -276.5R | -0.149R | -82.8R |
+| Side test: let winners run | 7 | 0 (0%) | -7.6R | -1.081R | -7.0R |
 | Side test: no zone ahead | 4 | 0 (0%) | -4.4R | -1.097R | -4.0R |
 
 ## Current rules by book
 
 | Group | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| core | 768 | 250 (33%) | -43.8R | -0.057R | +23.4R |
-| trend(_cts) | 417 | 134 (32%) | -1.7R | -0.004R | +33.4R |
+| core | 770 | 251 (33%) | -44.5R | -0.058R | +23.0R |
+| trend(_cts) | 419 | 135 (32%) | -1.5R | -0.004R | +33.8R |
 
 ## Current rules by coin
 
@@ -68,9 +68,9 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | AVAXUSDT | 133 | 33 (25%) | -34.9R | -0.263R | -25.7R |
 | BNBUSDT | 113 | 29 (26%) | -22.6R | -0.200R | -9.9R |
 | BTCUSDT | 125 | 36 (29%) | -16.6R | -0.133R | +1.5R |
-| DOGEUSDT | 113 | 42 (37%) | +17.3R | +0.153R | +26.2R |
-| DOTUSDT | 98 | 38 (39%) | +11.8R | +0.120R | +17.7R |
-| ETHUSDT | 131 | 41 (31%) | -15.8R | -0.121R | -3.1R |
+| DOGEUSDT | 114 | 43 (38%) | +18.6R | +0.163R | +27.6R |
+| DOTUSDT | 99 | 39 (39%) | +12.2R | +0.124R | +18.2R |
+| ETHUSDT | 133 | 41 (31%) | -18.1R | -0.136R | -5.1R |
 | LINKUSDT | 119 | 40 (34%) | -14.6R | -0.122R | -6.1R |
 | SOLUSDT | 115 | 40 (35%) | -5.7R | -0.049R | +4.2R |
 | XRPUSDT | 117 | 42 (36%) | +17.8R | +0.152R | +27.4R |
@@ -79,16 +79,16 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Group | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| long | 573 | 193 (34%) | +0.6R | +0.001R | +51.4R |
-| short | 612 | 191 (31%) | -46.1R | -0.075R | +5.4R |
+| long | 575 | 193 (34%) | -1.7R | -0.003R | +49.4R |
+| short | 614 | 193 (31%) | -44.3R | -0.072R | +7.3R |
 
 ## Current rules by confluence pct
 
 | Group | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| 50 | 725 | 260 (36%) | +58.1R | +0.080R | +120.7R |
+| 50 | 727 | 262 (36%) | +60.0R | +0.082R | +122.7R |
 | 60 | 393 | 110 (28%) | -75.3R | -0.192R | -43.1R |
-| 70 | 53 | 10 (19%) | -27.1R | -0.511R | -20.8R |
+| 70 | 55 | 10 (18%) | -29.3R | -0.533R | -22.8R |
 | 80 | 13 | 4 (31%) | -0.2R | -0.014R | +1.1R |
 | 90 | 1 | 0 (0%) | -1.1R | -1.104R | -1.0R |
 
@@ -100,20 +100,20 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-08 | 339 | 114 (34%) | -5.1R | -0.015R | +34.4R |
 | 2026-09 | 158 | 63 (40%) | +40.9R | +0.259R | +51.4R |
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
-| 2026-12 | 135 | 42 (31%) | -9.9R | -0.073R | -2.8R |
+| 2026-12 | 139 | 44 (32%) | -10.3R | -0.074R | -2.9R |
 
-## Active trades (7)
+## Active trades (3)
 
-- `a49910d5` DOGEUSDT short (trend(_cts)), entry 0.0492052, stop 0.0497763, target 0.047492, limit order not filled yet
-- `48064957` DOTUSDT short (core), entry 0.541393, stop 0.54975, target 0.516321, limit order not filled yet
 - `d382813b` SOLUSDT short (trend(_cts)), entry 60.2168, stop 60.8575, target 58.2946, limit order not filled yet
 - `b247100a` ADAUSDT short (core), entry 0.127573, stop 0.129212, target 0.122655, limit order not filled yet
-- `628092c3` ETHUSDT long (core), entry 1578.83, stop 1567.02, target 1614.27, limit order not filled yet
-- `8a877124` ETHUSDT long (trend(_cts)), entry 1578.83, stop 1567.02, target 1614.27, limit order not filled yet
 - `c13c0f98` XRPUSDT short (core), entry 0.803489, stop 0.810625, target 0.782082, limit order not filled yet
 
 ## Last 20 closed
 
+- `48064957` DOTUSDT short (core), entry 0.541393, +0.47R after fees, closed 2026-12-27T14:03
+- `8a877124` ETHUSDT long (trend(_cts)), entry 1578.83, -1.12R after fees, closed 2026-12-27T14:03
+- `628092c3` ETHUSDT long (core), entry 1578.83, -1.12R after fees, closed 2026-12-27T14:03
+- `a49910d5` DOGEUSDT short (trend(_cts)), entry 0.0492052, +1.33R after fees, closed 2026-12-27T14:03
 - `de665304` ADAUSDT short (trend(_cts)), entry 0.127096, -0.01R after fees, closed 2026-12-27T13:02
 - `bec2f511` DOGEUSDT short (core), entry 0.0485273, -1.09R after fees, closed 2026-12-27T09:02
 - `f692b4a4` LINKUSDT short (trend(_cts)), entry 7.81837, -1.09R after fees, closed 2026-12-27T09:02
@@ -130,14 +130,10 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `24082a01` ETHUSDT long (trend(_cts)), entry 1589.97, -1.07R after fees, closed 2026-12-25T16:03
 - `215595e9` XRPUSDT long (core), entry 0.818779, -1.07R after fees, closed 2026-12-25T16:03
 - `1472cfb5` ETHUSDT long (core), entry 1589.97, -1.07R after fees, closed 2026-12-25T16:03
-- `0bce0105` LINKUSDT long (core), entry 8.01327, -1.08R after fees, closed 2026-12-25T14:03
-- `8cc7ad11` BTCUSDT long (core), entry 50266, -1.07R after fees, closed 2026-12-25T14:03
-- `172ca9ee` ETHUSDT long (core), entry 1531.41, +2.94R after fees, closed 2026-12-24T17:59
-- `43a83718` ADAUSDT short (core), entry 0.126671, -0.66R after fees, closed 2026-12-24T11:00
 
 ## Scans
 
-Last scan: 2026-12-27T13:03:05.880756+00:00. The bot scanned in 25 of the last 24 hours and 56 of the last 72. The goal is every hour.
+Last scan: 2026-12-27T14:03:23.881945+00:00. The bot scanned in 24 of the last 24 hours and 57 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
