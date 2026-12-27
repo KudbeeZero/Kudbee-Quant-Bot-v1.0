@@ -940,7 +940,7 @@ def _agent_brief(args) -> None:
 
 
 def _agent_review(args) -> None:
-    """Claude specialists review new paper trades (§115). Opinions only; off without a key."""
+    """AI specialists review new paper trades (§115). Opinions only; off without a key."""
     from .trade_agents import load, message, run, score
     if args.score:
         from .journal import TradeJournal
@@ -1471,7 +1471,7 @@ def main() -> None:
                         help="write data/agent_brief.md/.json + data/trades.csv for AI agents to read")
     ab.set_defaults(func=_agent_brief)
     ar = sub.add_parser("agent-review",
-                        help="Claude specialists review new paper trades (needs ANTHROPIC_API_KEY)")
+                        help="AI specialists review new paper trades (needs DEEPSEEK_API_KEY)")
     ar.add_argument("--score", action="store_true", help="print how the Reviewer's calls have done")
     ar.set_defaults(func=_agent_review)
     rr = sub.add_parser("record-run",

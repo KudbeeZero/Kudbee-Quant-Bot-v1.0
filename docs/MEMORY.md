@@ -3175,10 +3175,24 @@ those trades cut total return, +214R vs +549R), so core is unchanged. Instead a 
 unknown. Like `_run` it is a test book: own risk count, out of all headline totals, one line in Telegram.
 All test tags live in `TEST_TAGS`. Judge it on 100+ closed trades against core over the same dates.
 
-## §115 · Agent desk: Claude reviews new trades (2026-12-27)
+## §115 · Agent desk: AI reviews new trades (2026-12-27)
 `trade_agents.py`: Liquidity, Vector, Structure and Risk specialists, then a Reviewer (TAKE/SKIP). They see
 only candles closed at signal time. Opinions are saved to `data/agent_reviews.json` before the result is known and
-sent to Telegram; they never change a trade. Off until the `ANTHROPIC_API_KEY` secret exists. $25/month cap
-(`AGENTS_MONTHLY_USD` variable). `cli agent-review --score` compares take and skip; needs 100 closed.
+sent to Telegram; they never change a trade. Off until the `DEEPSEEK_API_KEY` secret exists. $2/month cap
+(`AGENTS_MONTHLY_USD` variable). Runs on DeepSeek's Flash model with the owner's key
+(owner's call: don't overspend). Spending is counted at DeepSeek's peak price. `cli agent-review --score` compares take and skip; needs 100 closed.
 Do not let it block trades unless that comparison passes a significance test and the owner agrees.
 Not yet on the website: only closed trades may be shown there.
+
+## §116 · Close everything when the whole book is up: not adopted (2026-12-27)
+`scripts/basket_exit_study.py` (rule fixed first) and `basket_exit_stress.py`. Lock = close all open trades when
+their summed profit reaches X R at an hourly close. The chosen 8R lock passed the pre-set bar (total R / max drawdown
+better in both 2019-24 windows, the 2024-06+ holdout and ten unseen coins). It then failed the stress run: closing one hour
+later made it worse than no lock in two of three live-coin windows (0.30 vs 0.48, 3.79 vs 3.85); total R on
+live coins did not differ (-40, +11, +71R, none significant); 9R and 10R lost on the holdout. Only the unseen
+coins liked it (+356R, p=0.012). Not adopted, no paper book.
+**Lesson:** return/drawdown rests on one worst stretch, so also test nearby settings and a late exit.
+**Useful fact:** 756 past moments with 5+ trades, all one side, all winning, up 5R+: average +7.1R open, ended
++7.7R; 20% ended negative. Banking early gives nothing up or down on average.
+Live since July: 377 of 408 trend trades overlapped a core trade on the same coin and side, so the two books
+are nearly one bet. Live Read now says when every filled trade is on one side, and on how many coins.

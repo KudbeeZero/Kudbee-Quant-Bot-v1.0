@@ -201,17 +201,16 @@ jobs:
       - name: AI agents review new trades
         # Opinions only (§115): saved in data/agent_reviews.json and sent to Telegram. Runs after
         # the journal is safely pushed, so a slow or failed review cannot hold up the bot.
-        # Off until the ANTHROPIC_API_KEY repo secret is set. Cap: AGENTS_MONTHLY_USD variable.
+        # Off until the DEEPSEEK_API_KEY repo secret is set. Cap: AGENTS_MONTHLY_USD variable.
         timeout-minutes: 8
         continue-on-error: true
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           AGENTS_MONTHLY_USD: ${{ vars.AGENTS_MONTHLY_USD }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "agent desk: off (no key)"; exit 0; fi
-          pip install -q "anthropic>=2.25,<3"
+          if [ -z "$DEEPSEEK_API_KEY" ]; then echo "agent desk: off (no key)"; exit 0; fi
           python -m kudbee_quant.cli agent-review
           bash scripts/commit_journal.sh
 

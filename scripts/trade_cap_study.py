@@ -59,9 +59,10 @@ def work(job):
                                   hi[e + 1:end + 1], lo[e + 1:end + 1], cl[e + 1:end + 1],
                                   force_close_at_end=True)
             r, x = (d * (cl[end] - lim) / sd, end) if o.exit_offset is None else (o.outcome_r, e + 1 + o.exit_offset)
-        out.append((ts.iloc[t], ts.iloc[e], ts.iloc[x], d, pct[t], r - f.TAKER_FEE_PCT * lim / sd, sym))
+        out.append((ts.iloc[t], ts.iloc[e], ts.iloc[x], d, pct[t], r - f.TAKER_FEE_PCT * lim / sd, sym, lim, sd))
     walk = f.trades(df, pd.Series(sig), pd.Series(pct), True)
-    return pd.DataFrame(out, columns=["t", "e", "x", "d", "pct", "net", "sym"]), sum(r["net"] for r in walk), len(walk)
+    return pd.DataFrame(out, columns=["t", "e", "x", "d", "pct", "net", "sym", "lim", "sd"]), sum(r["net"] for r in walk), len(walk), \
+        pd.Series(cl, index=ts, name=sym)
 
 
 def replay(c: pd.DataFrame, cap):

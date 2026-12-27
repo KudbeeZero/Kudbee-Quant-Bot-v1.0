@@ -1,11 +1,12 @@
-"""The agent desk (§115): Claude specialists review each new paper trade.
+"""The agent desk (§115): AI specialists review each new paper trade.
 
 Four specialists (Liquidity, Vector, Structure, Risk) each judge one side of the setup, then
 a Reviewer weighs them and says TAKE or SKIP. This is a recorded opinion only: nothing here
 can open, block, size or close a trade. Each review is saved before the result is known, so
 ``score`` can later show whether the Reviewer's calls were worth anything.
 
-Off unless ANTHROPIC_API_KEY is set. Spending stops at a monthly dollar cap.
+Runs on DeepSeek (the owner's key), through its OpenAI-style API.
+Off unless DEEPSEEK_API_KEY is set. Spending stops at a monthly dollar cap.
 """
 from __future__ import annotations
 
@@ -14,21 +15,23 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from threading import Lock
 from typing import Literal
 
 import pandas as pd
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from .confluence.trace import factor_trace
 from .journal import Prediction, TradeJournal, fee_r_of, main_book, net_outcome_r
 from .levels import build_levels
 
 PATH = Path("data/agent_reviews.json")
-MODEL = "claude-opus-5-6"
-USD_PER_MTOK = (4.0, 20.0)          # input, output
-MAX_TOKENS = 4000
-RESERVE_USD = 0.50                  # upper estimate for one full review (5 calls)
-DEFAULT_CAP_USD = 25.0
+BASE_URL = "https://api.deepseek.com"
+MODEL = "deepseek-flash"
+USD_PER_MTOK = (0.30, 1.20)         # input, output: peak price, so spending is never undercounted
+MAX_TOKENS = 8000                   # includes the model's thinking
+RESERVE_USD = 0.06                  # upper estimate for one full review (5 calls)
+DEFAULT_CAP_USD = 2.0
 MAX_AGE = timedelta(hours=2)        # older trades may already show how they are doing
 MAX_PER_RUN = 6
 MIN_SCORED = 100                    # closed reviews needed before the score means anything
@@ -63,16 +66,31 @@ REVIEWER = ("You are the Reviewer. Four specialists have reported. Weigh them ag
             "fees.")
 
 
+class BadAnswer(RuntimeError):
+    """The model stopped early or sent nothing."""
+
+
 class Opinion(BaseModel):
     verdict: Literal["for", "against", "neutral"]
     confidence: int
     reason: str
+
+    @staticmethod
+    def shape() -> str:
+        return (' Answer only with json in this form: {"verdict": "for", "confidence": 55, "reason": "..."}. '
+                'verdict is "for", "against" or "neutral" toward taking the trade; confidence is a whole '
+                "number from 0 to 100.")
 
 
 class Decision(BaseModel):
     call: Literal["take", "skip"]
     confidence: int
     reason: str
+
+    @staticmethod
+    def shape() -> str:
+        return (' Answer only with json in this form: {"call": "skip", "confidence": 30, "reason": "..."}. '
+                'call is "take" or "skip"; confidence is a whole number from 0 to 100.')
 
 
 def _dt(s: str) -> datetime:
@@ -148,26 +166,37 @@ class Desk:
 
     def __init__(self, client=None):
         if client is None:
-            import anthropic  # lazy: only the review step installs it
-            client = anthropic.Anthropic(timeout=90.0, max_retries=1)
+            from openai import OpenAI
+            client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url=BASE_URL,
+                            timeout=90.0, max_retries=0)
         self.client = client
         self.usd = 0.0
+        self.lock = Lock()          # four specialists add their cost at once
 
-    def _ask(self, role: str, data: dict, schema):
+    def _ask(self, role: str, data: dict, schema) -> dict:
+        try:
+            return self._call(role, data, schema)
+        except (ValidationError, BadAnswer):
+            return self._call(role, data, schema)       # it sometimes sends a blank or broken reply
+
+    def _call(self, role: str, data: dict, schema) -> dict:
         cost = RESERVE_USD / 5      # charged when a failed call gives no usage figures
         try:
-            r = self.client.beta.messages.parse(
-                model=MODEL, max_tokens=MAX_TOKENS, system=COMMON + role,
-                betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-                output_config={"effort": "medium"}, output_format=schema,
-                messages=[{"role": "user", "content": json.dumps(data)}])
-            cost = (r.usage.input_tokens * USD_PER_MTOK[0]
-                    + r.usage.output_tokens * USD_PER_MTOK[1]) / 1e6
+            r = self.client.chat.completions.create(
+                model=MODEL, max_tokens=MAX_TOKENS, reasoning_effort="low",
+                extra_body={"thinking": {"type": "enabled"}},
+                response_format={"type": "json_object"},
+                messages=[{"role": "system", "content": COMMON + role + schema.shape()},
+                          {"role": "user", "content": json.dumps(data)}])
+            cost = (r.usage.prompt_tokens * USD_PER_MTOK[0]
+                    + r.usage.completion_tokens * USD_PER_MTOK[1]) / 1e6
         finally:
-            self.usd += cost
-        if r.stop_reason != "end_turn" or r.parsed_output is None:
-            raise RuntimeError(f"no usable answer: {r.stop_reason}")
-        out = r.parsed_output.model_dump()
+            with self.lock:
+                self.usd += cost
+        answer = r.choices[0]
+        if answer.finish_reason != "stop" or not (answer.message.content or "").strip():
+            raise BadAnswer(answer.finish_reason)
+        out = schema.model_validate_json(answer.message.content).model_dump()
         out["confidence"] = min(100, max(0, out["confidence"]))
         return out
 
@@ -187,7 +216,7 @@ class Desk:
 def run(journal: TradeJournal | None = None, *, desk: Desk | None = None, path: Path = PATH,
         cap_usd: float | None = None, now: datetime | None = None) -> list[dict]:
     """Review every new signal the budget allows. Returns the new reviews."""
-    if desk is None and not os.environ.get("ANTHROPIC_API_KEY"):
+    if desk is None and not os.environ.get("DEEPSEEK_API_KEY"):
         return []
     journal = journal or TradeJournal()
     now = now or datetime.now(timezone.utc)
@@ -209,7 +238,7 @@ def run(journal: TradeJournal | None = None, *, desk: Desk | None = None, path: 
         book["spend_usd"][month] = round(spent + desk.usd - before, 4)
         if result:
             done.append({"trade_ids": [q.id for q in group], "symbol": p.symbol, "side": _side(p),
-                         "signal_utc": p.created_at,
+                         "signal_utc": p.created_at, "model": MODEL,
                          "reviewed_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                          **result})
             book["reviews"].append(done[-1])
