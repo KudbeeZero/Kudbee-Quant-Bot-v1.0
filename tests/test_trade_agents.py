@@ -27,7 +27,7 @@ class Bars:
 class Claude:
     def __init__(self, stop="end_turn"):
         self.calls, self.stop = [], stop
-        self.beta = NS(messages=NS(parse=self.parse))
+        self.messages = NS(parse=self.parse)
 
     def parse(self, **kw):
         self.calls.append(kw)
@@ -77,9 +77,10 @@ def test_agents_never_see_later_candles(journal, tmp_path):
 
 
 def test_spending_is_counted_and_capped(journal, tmp_path):
-    assert go(journal, tmp_path, cap_usd=0.4) == []
+    assert go(journal, tmp_path, cap_usd=0.01) == []
     go(journal, tmp_path, cap_usd=5)
-    assert ta.load(tmp_path / "r.json")["spend_usd"]["2026-12"] == pytest.approx(5 * 0.018)
+    assert ta.load(tmp_path / "r.json")["spend_usd"]["2026-12"] == pytest.approx(5 * 0.00045, abs=1e-4)
+    assert ta.DEFAULT_CAP_USD == 2.0
 
 
 def test_failed_answer_is_not_recorded_but_is_paid_for(journal, tmp_path):

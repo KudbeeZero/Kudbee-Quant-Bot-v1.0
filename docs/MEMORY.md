@@ -3178,7 +3178,7 @@ All test tags live in `TEST_TAGS`. Judge it on 100+ closed trades against core o
 ## §115 · Agent desk: Claude reviews new trades (2026-12-27)
 `trade_agents.py`: Liquidity, Vector, Structure and Risk specialists, then a Reviewer (TAKE/SKIP). They see
 only candles closed at signal time. Opinions are saved to `data/agent_reviews.json` before the result is known and
-sent to Telegram; they never change a trade. Off until the `ANTHROPIC_API_KEY` secret exists. $25/month cap
-(`AGENTS_MONTHLY_USD` variable). `cli agent-review --score` compares take and skip; needs 100 closed.
+sent to Telegram; they never change a trade. Off until the `ANTHROPIC_API_KEY` secret exists. $2/month cap
+(`AGENTS_MONTHLY_USD` variable). Runs on the small Claude model to keep cost near $0.50/month (owner's call: don't overspend). `cli agent-review --score` compares take and skip; needs 100 closed.
 Do not let it block trades unless that comparison passes a significance test and the owner agrees.
 Not yet on the website: only closed trades may be shown there.

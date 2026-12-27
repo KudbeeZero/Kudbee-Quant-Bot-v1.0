@@ -24,11 +24,11 @@ from .journal import Prediction, TradeJournal, fee_r_of, main_book, net_outcome_
 from .levels import build_levels
 
 PATH = Path("data/agent_reviews.json")
-MODEL = "claude-opus-5-6"
-USD_PER_MTOK = (4.0, 20.0)          # input, output
+MODEL = "claude-haiku-5-5"          # small on purpose: this is an unproven experiment
+USD_PER_MTOK = (0.10, 0.50)          # input, output
 MAX_TOKENS = 4000
-RESERVE_USD = 0.50                  # upper estimate for one full review (5 calls)
-DEFAULT_CAP_USD = 25.0
+RESERVE_USD = 0.02                  # upper estimate for one full review (5 calls)
+DEFAULT_CAP_USD = 2.0
 MAX_AGE = timedelta(hours=2)        # older trades may already show how they are doing
 MAX_PER_RUN = 6
 MIN_SCORED = 100                    # closed reviews needed before the score means anything
@@ -156,9 +156,8 @@ class Desk:
     def _ask(self, role: str, data: dict, schema):
         cost = RESERVE_USD / 5      # charged when a failed call gives no usage figures
         try:
-            r = self.client.beta.messages.parse(
+            r = self.client.messages.parse(
                 model=MODEL, max_tokens=MAX_TOKENS, system=COMMON + role,
-                betas=["server-side-fallback-2026-07-01"], fallbacks="default",
                 output_config={"effort": "medium"}, output_format=schema,
                 messages=[{"role": "user", "content": json.dumps(data)}])
             cost = (r.usage.input_tokens * USD_PER_MTOK[0]
@@ -209,7 +208,7 @@ def run(journal: TradeJournal | None = None, *, desk: Desk | None = None, path: 
         book["spend_usd"][month] = round(spent + desk.usd - before, 4)
         if result:
             done.append({"trade_ids": [q.id for q in group], "symbol": p.symbol, "side": _side(p),
-                         "signal_utc": p.created_at,
+                         "signal_utc": p.created_at, "model": MODEL,
                          "reviewed_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                          **result})
             book["reviews"].append(done[-1])
