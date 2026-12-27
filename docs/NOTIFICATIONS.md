@@ -1,7 +1,7 @@
 # Telegram notifications
 
-Get a ping when the bot logs a new setup or a trade resolves, plus an hourly
-portfolio summary — delivered to Telegram by the existing hourly paper-trade
+Get a ping when the bot logs a new setup or a trade resolves, plus a
+portfolio summary every two hours — delivered to Telegram by the existing hourly paper-trade
 Action. The whole layer is **opt-in and side-effect-safe**: with no secrets set
 it is a silent no-op, and a failed send can never crash a scan
 (`kudbee_quant/notifications/`).
@@ -12,7 +12,7 @@ it is a silent no-op, and a failed send can never crash a scan
 | --- | --- | --- |
 | **New setups logged** | `paper-scan`, `ingest-alerts` | one batched message listing the new brackets (paper entries start as *pending limits*) |
 | **Trades resolved** | `journal-check` | one batched message — ✅ target / ❌ stop / ⚪ cancelled, with realized R |
-| **Hourly summary** | `notify-summary` (added to the Action) | open count, unrealized R/USD, up/down, open risk, closest-to-stop/target, warnings, net record |
+| **Summary, every 2 hours** | `notify-summary` (added to the Action) | open count, unrealized R/USD, up/down, open risk, closest-to-stop/target, warnings, net record |
 | **Run failure** | the Action's `if: failure()` step | 🚨 ping if checkout/deps/commit hard-fail |
 
 Cadence is **hourly**, riding the existing `paper-trade.yml` Action (runs at

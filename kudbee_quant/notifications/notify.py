@@ -395,15 +395,22 @@ def notify_trades_resolved(preds: list["Prediction"]) -> bool:
     return send_telegram(format_trades_resolved(closed))
 
 
-def notify_summary(only_if_open: bool = False) -> bool:
+def notify_summary(only_if_open: bool = False, every_minutes: int = 0) -> bool:
     """Build + send the portfolio snapshot. Returns False if muted or on error.
 
     ``only_if_open``: skip sending when there are NO open positions — used by the
     dense (every-5-min) open-position reminder so it pings while you hold trades but
-    stays silent when flat (no spam)."""
+    stays silent when flat (no spam).
+
+    ``every_minutes``: skip this read if the last one sent is more recent than that. Trade
+    opened/closed alerts are separate and are never held back."""
     if not telegram_enabled():
         return False
     try:
+        from . import events as ev
+        if every_minutes and not only_if_open and ev.minutes_since_sent() < every_minutes:
+            print(f"Live Read: skipped, the last one is under {every_minutes} minutes old.")
+            return False
         from ..journal import TradeJournal
         from ..review import open_trades_report
         j = TradeJournal()
@@ -424,13 +431,13 @@ def notify_summary(only_if_open: bool = False) -> bool:
         delta_line = None
         if not only_if_open:
             try:
-                from . import events as ev
                 prev = ev.load_state()
                 curr = ev.snapshot(report)
-                for e in ev.diff_events(prev, curr):
-                    send_telegram(ev.format_event(e))
+                changes = [ev.format_event(e) for e in ev.diff_events(prev, curr)]
+                if changes:                          # one message, not one per change
+                    send_telegram("\n\n".join(changes))
                 delta_line = ev.delta_summary(prev, curr) or None
-                ev.save_state(curr)
+                ev.save_state({**curr, "sent_at": datetime.datetime.now(datetime.timezone.utc).isoformat()})
             except Exception:  # noqa: BLE001 — the event layer must never break the read
                 delta_line = None
         record = {v: r for v, r in j.venue_record().items() if r["n"]}
@@ -458,7 +465,7 @@ def _send_hourly_detail(journal, report) -> None:
             print("Trade detail: off (/enable hourly_detail).")
             return
         now = {t["id"]: t.get("unrealized_r") for t in report.get("trades", [])}
-        hour = datetime.datetime.now(datetime.timezone.utc).hour
+        hour = datetime.datetime.now(datetime.timezone.utc).hour // 2      # next note each read
         ok = send_telegram(hourly_detail(main_book(journal.predictions), now, hour),
                            disable_notification=True)
         print(f"Trade detail: {'sent' if ok else 'NOT delivered'}.")

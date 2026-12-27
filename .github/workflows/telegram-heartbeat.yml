@@ -1,4 +1,4 @@
-name: Telegram heartbeat (every 30 min)
+name: Telegram stale-scan alarm
 
 on:
   schedule:
@@ -18,8 +18,8 @@ jobs:
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
             echo "Missing secrets"; exit 1
           fi
-          # Leaves out the silent test book (setup ends in _run, §100), like the summary does.
-          MAIN='[.[] | select((.setup // "") | endswith("_run") | not)] | '
+          # Leaves out the test books (setup ends in _run or _zc), like the summary does.
+          MAIN='[.[] | select((.setup // "") | test("_(run|zc)$") | not)] | '
           N=$(jq "$MAIN"'[.[] | select(.status=="hit" or .status=="miss")] | length' data/journal.json)
           S=$(jq "$MAIN"'[.[] | select(.status=="hit" or .status=="miss") | (.outcome_r // 0)] | add' data/journal.json)
           O=$(jq "$MAIN"'[.[] | select(.status=="open")] | length' data/journal.json)
@@ -27,6 +27,11 @@ jobs:
           # every run stayed green. Surface the age of the last recorded scan run.
           # 12h matches _STALE_AFTER_MIN in heartbeat.py: 4-7h gaps are normal here (§98).
           AGE=$(python3 -c "import json,datetime as d;h=json.load(open('data/heartbeat.json'))['history'];a=(d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(h[-1])).total_seconds()/3600;print(f'{a:.1f}h'+(' ⚠️ STALE (>12h)' if a>12 else ''))" 2>/dev/null || echo "unknown ⚠️")
+          # Quiet while scans are running (§117): the Live Read already carries these numbers.
+          # A manual run always sends.
+          case "$AGE" in *⚠️*) ;; *)
+            if [ "$GITHUB_EVENT_NAME" = schedule ]; then echo "Scans are fine ($AGE ago): nothing sent."; exit 0; fi;;
+          esac
           MSG="Kudbee heartbeat $(date -u +'%Y-%m-%d %H:%M UTC') | resolved=${N} open=${O} sumR=${S} | last scan ${AGE} ago"
           curl -sS --fail -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
             -d chat_id="$TELEGRAM_CHAT_ID" \

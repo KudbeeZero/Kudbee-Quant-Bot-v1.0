@@ -276,6 +276,23 @@ def test_hourly_read_fires_events_and_saves(monkeypatch):
     assert any("Since last read" in m for m in sent)  # delta header on the read
 
 
+def test_summary_waits_until_it_is_due(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+
+    from kudbee_quant.notifications import events as ev_mod
+    from kudbee_quant.notifications.notify import notify_summary
+    report = _report([_t("a", "SOLUSDT", 0.3)])
+    sent, saved = _wire_notify_summary(monkeypatch, report)
+    prev = ev_mod.load_state()
+    ago = lambda m: (datetime.now(timezone.utc) - timedelta(minutes=m)).isoformat()  # noqa: E731
+    monkeypatch.setattr(ev_mod, "load_state", lambda path=None: {**prev, "sent_at": ago(60)})
+    assert notify_summary(every_minutes=110) is False and sent == [] and saved == []
+    monkeypatch.setattr(ev_mod, "load_state", lambda path=None: {**prev, "sent_at": ago(119)})
+    assert notify_summary(every_minutes=110) is True and saved == [True]
+    monkeypatch.setattr(ev_mod, "load_state", lambda path=None: None)      # no record: send
+    assert notify_summary(every_minutes=110) is True
+
+
 def test_five_min_reminder_does_not_fire_events_or_save(monkeypatch):
     from kudbee_quant.notifications.notify import notify_summary
     report = _report([_t("a", "SOLUSDT", 0.3)])    # same recovery scenario

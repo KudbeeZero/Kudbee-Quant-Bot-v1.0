@@ -162,7 +162,8 @@ jobs:
         # data/agent_brief.md/.json + data/trades.csv, rebuilt from the journal (§101).
         run: python -m kudbee_quant.cli agent-brief || true
 
-      - name: Telegram hourly summary
+      - name: Telegram summary (every 2 hours)
+        # The scan stays hourly; only this message is every other hour (§117).
         # No-op unless the TELEGRAM_* repo secrets are set; trade-open and
         # resolved pings fire from the scan/journal-check steps above (also
         # silently no-op without secrets). Now also carries a scheduler-health
@@ -170,7 +171,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m kudbee_quant.cli notify-summary || true
+        run: python -m kudbee_quant.cli notify-summary --every-minutes 110 || true
 
       - name: Session crossover alerts
         # Asia (20:00 ET) / London (02:00 ET) / NY-Brinks (08:00 ET) context ping:
