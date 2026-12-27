@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T04:03:28.531233+00:00",
+  "generated_at": "2026-12-27T05:03:17.593615+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -353,6 +353,20 @@
         "body_bot": 453.8,
         "candle_time": "2026-12-24 05:00:00+00:00",
         "days_open": 3,
+        "recovered": false
+      },
+      {
+        "symbol": "BNBUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 468.7,
+        "candle_low": 466.9,
+        "body_open": 467.5,
+        "body_close": 467.6,
+        "body_top": 467.6,
+        "body_bot": 467.5,
+        "candle_time": "2026-12-27 04:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],
@@ -1066,20 +1080,6 @@
         "body_top": 0.9476,
         "body_bot": 0.9462,
         "candle_time": "2026-12-02 08:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
-      {
-        "symbol": "XRPUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_rising",
-        "candle_high": 0.9475,
-        "candle_low": 0.9384,
-        "body_open": 0.9475,
-        "body_close": 0.9404,
-        "body_top": 0.9475,
-        "body_bot": 0.9404,
-        "candle_time": "2026-12-02 09:00:00+00:00",
         "days_open": 25,
         "recovered": false
       },
