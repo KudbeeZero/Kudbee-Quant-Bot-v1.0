@@ -53,3 +53,11 @@ def test_script_built_blocks_use_the_fade_in_class():
         text = script.read_text()
         if re.search(r"el\('\w+', '[^']*\breveal\b", text):
             assert "classList.add('in'" in text, script.name
+
+
+def test_home_hero_cannot_grow_past_the_screen():
+    """On iPhones the ticker and chart stretched the hero, cutting off its text and buttons."""
+    hero = re.search(r"\.scene--hero \{(.*?)\}", (ROOT / "assets/css/cinematic.css").read_text(), re.S)[1]
+    assert "grid-template-columns: minmax(0, 1fr)" in hero
+    style = (ROOT / "assets/css/style.css").read_text()
+    assert not re.search(r"\.hero__inner \{[^}]*grid-template-columns: [\d.]*fr", style)

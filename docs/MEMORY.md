@@ -3164,3 +3164,6 @@ set in three places: `_headers`, `netlify.toml` and the page's own meta tag; all
 needs `in`. `tests/test_site.py` guards both, plus dead local links and menus out of step.
 Menus and footers come from `scripts/sync_site_chrome.py`: edit there, not in the pages.
 **Lesson:** submit the form and look at the section; a page that loads is not a page that works.
+(3) On the owner's iPhone the home hero ran past the right edge. Its grid had no width limit (`auto`/`1fr`), so
+the ticker and chart stretched it. Use `minmax(0, 1fr)` where a grid holds wide content. The page hides
+overflow, so `scrollWidth` reads fine while text is cut off: compare each element's right edge instead.

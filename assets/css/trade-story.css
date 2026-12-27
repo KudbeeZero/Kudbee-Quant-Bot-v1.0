@@ -532,3 +532,6 @@
     transition: none !important;
   }
 }
+
+/* Narrow phones: let the setup name drop below the title instead of being cut off */
+@media (max-width: 380px) { .ts-head { flex-wrap: wrap; } }
