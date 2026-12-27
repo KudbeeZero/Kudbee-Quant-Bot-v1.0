@@ -3175,10 +3175,11 @@ those trades cut total return, +214R vs +549R), so core is unchanged. Instead a 
 unknown. Like `_run` it is a test book: own risk count, out of all headline totals, one line in Telegram.
 All test tags live in `TEST_TAGS`. Judge it on 100+ closed trades against core over the same dates.
 
-## §115 · Agent desk: Claude reviews new trades (2026-12-27)
+## §115 · Agent desk: AI reviews new trades (2026-12-27)
 `trade_agents.py`: Liquidity, Vector, Structure and Risk specialists, then a Reviewer (TAKE/SKIP). They see
 only candles closed at signal time. Opinions are saved to `data/agent_reviews.json` before the result is known and
-sent to Telegram; they never change a trade. Off until the `ANTHROPIC_API_KEY` secret exists. $2/month cap
-(`AGENTS_MONTHLY_USD` variable). Runs on the small Claude model to keep cost near $0.50/month (owner's call: don't overspend). `cli agent-review --score` compares take and skip; needs 100 closed.
+sent to Telegram; they never change a trade. Off until the `DEEPSEEK_API_KEY` secret exists. $2/month cap
+(`AGENTS_MONTHLY_USD` variable). Runs on DeepSeek's Flash model with the owner's key
+(owner's call: don't overspend). Spending is counted at DeepSeek's peak price. `cli agent-review --score` compares take and skip; needs 100 closed.
 Do not let it block trades unless that comparison passes a significance test and the owner agrees.
 Not yet on the website: only closed trades may be shown there.

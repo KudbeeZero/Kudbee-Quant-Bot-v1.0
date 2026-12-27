@@ -1,6 +1,7 @@
 """The agent desk (§115): opinions only, no hindsight, capped spending. No network."""
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace as NS
 
@@ -24,16 +25,19 @@ class Bars:
         return df
 
 
-class Claude:
-    def __init__(self, stop="end_turn"):
-        self.calls, self.stop = [], stop
-        self.messages = NS(parse=self.parse)
+class Model:
+    def __init__(self, stop="stop", blanks=0):
+        self.calls, self.stop, self.blanks = [], stop, blanks
+        self.chat = NS(completions=NS(create=self.create))
 
-    def parse(self, **kw):
+    def create(self, **kw):
         self.calls.append(kw)
-        v = {"call": "skip"} if kw["output_format"] is ta.Decision else {"verdict": "against"}
-        return NS(stop_reason=self.stop, usage=NS(input_tokens=2000, output_tokens=500),
-                  parsed_output=kw["output_format"](confidence=140, reason="Zone in the way.", **v))
+        v = {"call": "skip"} if "Reviewer" in kw["messages"][0]["content"] else {"verdict": "against"}
+        text = json.dumps({**v, "confidence": 140, "reason": "Zone in the way."})
+        if len(self.calls) <= self.blanks:
+            text = "   "
+        return NS(usage=NS(prompt_tokens=2000, completion_tokens=500),
+                  choices=[NS(finish_reason=self.stop, message=NS(content=text))])
 
 
 def trade(**kw):
@@ -53,13 +57,13 @@ def journal(tmp_path):
     return j
 
 
-def go(j, tmp_path, claude=None, **kw):
-    return ta.run(j, desk=ta.Desk(claude or Claude()), path=tmp_path / "r.json", now=NOW, **kw)
+def go(j, tmp_path, model=None, **kw):
+    return ta.run(j, desk=ta.Desk(model or Model()), path=tmp_path / "r.json", now=NOW, **kw)
 
 
 def test_one_review_per_signal_and_trades_untouched(journal, tmp_path):
     before = [dict(vars(p)) for p in journal.predictions]
-    c = Claude()
+    c = Model()
     r = go(journal, tmp_path, c)
     assert [x["trade_ids"] for x in r] == [["core", "trend"]] and len(c.calls) == 5
     assert set(r[0]["specialists"]) == set(ta.SPECIALISTS) and r[0]["reviewer"]["confidence"] == 100
@@ -70,27 +74,32 @@ def test_one_review_per_signal_and_trades_untouched(journal, tmp_path):
 
 
 def test_agents_never_see_later_candles(journal, tmp_path):
-    c = Claude()
+    c = Model()
     go(journal, tmp_path, c)
-    assert all("54321" not in k["messages"][0]["content"] for k in c.calls)
-    assert '"short": ["ADAUSDT"]' in c.calls[0]["messages"][0]["content"]   # its own twin is not "another" bet
+    assert all("54321" not in k["messages"][1]["content"] for k in c.calls)
+    assert '"short": ["ADAUSDT"]' in c.calls[0]["messages"][1]["content"]   # its own twin is not "another" bet
 
 
 def test_spending_is_counted_and_capped(journal, tmp_path):
     assert go(journal, tmp_path, cap_usd=0.01) == []
     go(journal, tmp_path, cap_usd=5)
-    assert ta.load(tmp_path / "r.json")["spend_usd"]["2026-12"] == pytest.approx(5 * 0.00045, abs=1e-4)
+    assert ta.load(tmp_path / "r.json")["spend_usd"]["2026-12"] == pytest.approx(5 * 0.0012)
     assert ta.DEFAULT_CAP_USD == 2.0
 
 
 def test_failed_answer_is_not_recorded_but_is_paid_for(journal, tmp_path):
-    assert go(journal, tmp_path, Claude(stop="refusal")) == []
+    assert go(journal, tmp_path, Model(stop="length")) == []
     b = ta.load(tmp_path / "r.json")
     assert b["reviews"] == [] and b["spend_usd"]["2026-12"] > 0
 
 
+def test_a_blank_reply_is_asked_again(journal, tmp_path):
+    m = Model(blanks=1)
+    assert len(go(journal, tmp_path, m)) == 1 and len(m.calls) == 6
+
+
 def test_off_without_a_key(journal, monkeypatch):
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     assert ta.run(journal) == []
 
 

@@ -18,10 +18,10 @@
 
 ### X9 · Real AI agents behind the trade-story windows  · **OWNER** (idea raised 2026-12-27)
 - Today the Liquidity, PVSRA, Structure, Reviewer and Risk windows are a scripted animation. Owner wants specialised agents.
-- **Recommended:** Claude reviews each new paper trade once, one role per window, using only the bot's own numbers. Save each
+- **Recommended:** an AI model reviews each new paper trade once, one role per window, using only the bot's own numbers. Save each
   verdict before the result is known. It must not block, size or change a trade. Score it after 100 closed reviewed trades.
 - Shown on Telegram for open trades; on the website only after a trade closes (open levels are private).
-- **Status (§115):** built, off. Owner switches it on by adding the `ANTHROPIC_API_KEY` repo secret; $2/month cap, small model. `chart_review.py` is OpenAI-based and off.
+- **Status (§115):** built, off. Owner switches it on by adding the `DEEPSEEK_API_KEY` repo secret; $2/month cap. `chart_review.py` is OpenAI-based and off.
 
 ### X0 · App layer not wired end-to-end (root cause + repo-side fixes)  · **OWNER**
 - **Found (2026-07-02, `docs/wiring-verification-2026-07-02.md`):** the marketing
