@@ -12,7 +12,8 @@ from ..intelligence.event_calendar import (
     is_friday_close_window,
     is_monday_open_window,
 )
-from ..journal import RUNNER_TAG, Prediction, TradeJournal, is_test_book, main_book
+from ..journal import (
+    RUNNER_TAG, TEST_TAGS, ZONE_TAG, Prediction, TradeJournal, main_book)
 from ..levels import build_levels
 from ..signals.dxy_regime import dxy_regime, RISK_ON, RISK_OFF, NEUTRAL
 from ..signals.signal_fingerprint import SignalFingerprintDB, make_fingerprint
@@ -166,6 +167,7 @@ def paper_scan(
     adr_filter: bool = False,          # skip entries once today has consumed most of its ADR ('_adr')
     adr_threshold: float = 0.75,       # block when consumed ADR fraction >= this
     let_run: bool = False,             # '_run' test book: no 3R cap, 72-bar exit, own risk count (§100)
+    zone_clear: bool = False,          # '_zc' test book: skip a trade with a vector zone ahead (§114)
     dry_run: bool = False,             # compute brackets WITHOUT persisting (read-only preview)
 ) -> list[Prediction]:
     """Log a bracket paper trade for each symbol currently signalling.
@@ -186,6 +188,9 @@ def paper_scan(
     bot-owned ``data/journal.json`` (the data-poisoning vector api_security.py
     was written to close).
     """
+    if let_run and zone_clear:
+        raise ValueError("let_run and zone_clear are separate test books")
+    test_tag = RUNNER_TAG if let_run else ZONE_TAG if zone_clear else ""
     if let_run:
         target_r = RUNNER_TARGET_R
     # --- Manual pause kill-switch (Telegram /pause) ---------------------------
@@ -214,7 +219,7 @@ def paper_scan(
     if block_reason:
         logger.info("SCAN BLOCKED: %s — no new entries", block_reason)
         # The hourly job runs one scan per book; only the baseline's scan announces it.
-        if not dry_run and not (clean_trend_stack or let_run):
+        if not dry_run and not (clean_trend_stack or test_tag):
             from ..notifications import notify_scan_blocked
             notify_scan_blocked(block_event, block_hours)
         return []
@@ -268,7 +273,7 @@ def paper_scan(
                 + ("_dxy" if dxy_gate else "") + ("_fp" if fingerprint_gate else "")
                 + ("_dcb" if drawdown_circuit_breaker else "")
                 + ("_ss" if session_sizing else "") + ("_cg" if correlation_guard else "")
-                + ("_adr" if adr_filter else "") + venue_tag + (RUNNER_TAG if let_run else ""))
+                + ("_adr" if adr_filter else "") + venue_tag + test_tag)
         if (sym, interval, book) in open_keys:
             continue  # already in a paper trade on this symbol+timeframe+book
         f = build_levels(client.klines(sym, interval=interval, limit=600))
@@ -365,9 +370,10 @@ def paper_scan(
                           if session_sizing else risk_per_trade)
         # NET-EXPOSURE GUARD: would this new trade push the coin's COMBINED
         # (long+short, all timeframes) gross risk over the ceiling? If so, skip.
-        # The test book and the real books are counted apart: a 72h test trade must not
+        # Each test book and the real books are counted apart: a test trade must not
         # block the books it is being compared with (or the reverse).
-        peers = [q for q in j.predictions if is_test_book(q) == let_run]
+        peers = [q for q in j.predictions
+                 if (q.setup or "").endswith(test_tag if test_tag else TEST_TAGS) == bool(test_tag)]
         ex = symbol_exposure(peers, sym, effective_risk)
         if ex.gross_risk + effective_risk > max_symbol_risk + 1e-9:
             continue
@@ -398,6 +404,8 @@ def paper_scan(
         tp1 = (limit + direction * sd * tp1_r) if tp1_r is not None else None
         side = "long" if direction > 0 else "short"
         zone = None if is_tradfi else zone_ahead(client, sym, interval, direction, atr)
+        if zone_clear and zone is not False:
+            continue                # a zone is in the way, or we could not tell
         factors = {k: int(v) for k, v in factor_votes(f).iloc[-1].items()}
         pred = Prediction(
             symbol=sym, kind="bracket", level=limit, entry=limit, stop=stop,
@@ -416,7 +424,7 @@ def paper_scan(
                   + ("_dxy" if dxy_gate else "") + ("_fp" if fingerprint_gate else "")
                   + ("_dcb" if drawdown_circuit_breaker else "")
                   + ("_ss" if session_sizing else "") + ("_cg" if correlation_guard else "")
-                  + ("_adr" if adr_filter else "") + venue_tag + (RUNNER_TAG if let_run else ""),
+                  + ("_adr" if adr_filter else "") + venue_tag + test_tag,
             note=(f"{'BIAS-aligned' if bias is not None else 'Auto'} confluence-R {side} scalp: "
                   f"{pct:.0%} confluence (strength {int(strength)})." +
                   (" [TradFi 0-fee venue]" if is_tradfi else "") +
@@ -433,7 +441,7 @@ def paper_scan(
         logged.append(p)
         # Signal Intelligence Card (F1) — default-off, fail-open; no-op unless
         # TELEGRAM_SIGNAL_CARDS_ENABLED. Built from the in-scope scan context.
-        if not dry_run and not let_run:
+        if not dry_run and not test_tag:
             _maybe_send_card(p, last, f, pct, direction, sd,
                              dxy_state if dxy_gate else None,
                              fp_db if fingerprint_gate else None, adr_threshold)

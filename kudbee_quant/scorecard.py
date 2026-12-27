@@ -26,6 +26,8 @@ def book_of(setup: str | None) -> str:
     s = setup or ""
     if s.endswith("_run"):
         return "runner(_run)"
+    if s.endswith("_zc"):
+        return "zone-clear(_zc)"
     if "_cts" in s:
         return "trend(_cts)"
     if "_lo" in s:

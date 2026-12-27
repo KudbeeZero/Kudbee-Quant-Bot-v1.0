@@ -7,6 +7,7 @@ the information lives. Read it, then go to the source you need.
 | Want | Read |
 |---|---|
 | Results after fees, open trades, strategy rules, scan health | `data/agent_brief.md` (`.json` for data) |
+| AI agents' opinion on each new trade (once switched on) | `data/agent_reviews.json` |
 | Every trade, with factor votes and zone tag | `data/trades.csv` |
 | Raw journal (about 2 MB, no fees) | `data/journal.json` |
 | Feature switches, pause state | `data/feature_flags.json`, `data/control.json` |

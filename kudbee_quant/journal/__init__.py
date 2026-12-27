@@ -10,6 +10,8 @@ instead of a vibe. No cherry-picking: every logged call is scored, hit or miss.
 
 from .journal import (
     RUNNER_TAG,
+    TEST_TAGS,
+    ZONE_TAG,
     Prediction,
     TradeJournal,
     fee_r_of,
@@ -18,5 +20,5 @@ from .journal import (
     net_outcome_r,
 )
 
-__all__ = ["RUNNER_TAG", "Prediction", "TradeJournal", "fee_r_of", "is_test_book",
+__all__ = ["RUNNER_TAG", "TEST_TAGS", "ZONE_TAG", "Prediction", "TradeJournal", "fee_r_of", "is_test_book",
            "main_book", "net_outcome_r"]

@@ -3167,3 +3167,18 @@ Menus and footers come from `scripts/sync_site_chrome.py`: edit there, not in th
 (3) On the owner's iPhone the home hero ran past the right edge. Its grid had no width limit (`auto`/`1fr`), so
 the ticker and chart stretched it. Use `minmax(0, 1fr)` where a grid holds wide content. The page hides
 overflow, so `scrollWidth` reads fine while text is cut off: compare each element's right edge instead.
+
+## §114 · "No zone ahead" paper book (2026-12-27)
+Owner asked for the zone-ahead tag to be implemented. It did not confirm in §102 (2024-06+: skipping
+those trades cut total return, +214R vs +549R), so core is unchanged. Instead a third book, setup suffix `_zc`
+(`paper-scan --zone-clear`), trades core rules but skips a signal with a zone ahead, or one whose zone is
+unknown. Like `_run` it is a test book: own risk count, out of all headline totals, one line in Telegram.
+All test tags live in `TEST_TAGS`. Judge it on 100+ closed trades against core over the same dates.
+
+## §115 · Agent desk: Claude reviews new trades (2026-12-27)
+`trade_agents.py`: Liquidity, Vector, Structure and Risk specialists, then a Reviewer (TAKE/SKIP). They see
+only candles closed at signal time. Opinions are saved to `data/agent_reviews.json` before the result is known and
+sent to Telegram; they never change a trade. Off until the `ANTHROPIC_API_KEY` secret exists. $25/month cap
+(`AGENTS_MONTHLY_USD` variable). `cli agent-review --score` compares take and skip; needs 100 closed.
+Do not let it block trades unless that comparison passes a significance test and the owner agrees.
+Not yet on the website: only closed trades may be shown there.

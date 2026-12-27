@@ -17,7 +17,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .journal import Prediction, TradeJournal, is_test_book, main_book, net_outcome_r
+from .journal import RUNNER_TAG, ZONE_TAG, Prediction, TradeJournal, main_book, net_outcome_r
 from .notifications.explain import strategy_text
 from .notifications.heartbeat import HEARTBEAT_PATH, health_from_history, load_history
 from .scorecard import book_of
@@ -39,7 +39,8 @@ NOTES = [
     "'unique_signals' counts each signal once.",
     "7- and 30-day results are mostly luck at this sample size. Do not call a trend from them.",
     "All-time totals mix in old setups that were dropped. Use 'current_rules' to judge the bot today.",
-    "The 'runner(_run)' book is a side test. It is left out of every total here except its own row.",
+    "'runner(_run)' (let winners run) and 'zone-clear(_zc)' (skips trades with a vector zone ahead) are "
+    "side tests. They are left out of every total here except their own rows.",
     "The breakdowns describe the past; they are not advice. '50% confluence beats 60%+' was tested on "
     "2019-2024 prices and did not hold, so do not suggest dropping the 60%+ trades (MEMORY §99).",
     "Cancelled = a limit order that never filled. It is not a loss.",
@@ -94,7 +95,7 @@ def _row(p: Prediction) -> dict:
         "id": p.id, "symbol": p.symbol, "side": _side(p), "book": book_of(p.setup),
         "confluence_pct": _confluence(p), "status": p.status, "opened_utc": p.created_at,
         "filled_utc": p.filled_at, "closed_utc": p.resolved_at, "entry": p.entry,
-        "stop": p.stop, "target": None if is_test_book(p) else p.target,
+        "stop": p.stop, "target": None if (p.setup or "").endswith(RUNNER_TAG) else p.target,
         "result_r_before_fees": None if p.outcome_r is None else round(float(p.outcome_r), 3),
         "result_r_after_fees": None if net is None else round(net, 3),
         "zone_ahead": p.zone_ahead,
@@ -115,8 +116,12 @@ def build(journal: TradeJournal, *, scans: dict | None = None,
         return [p for p in done if (_dt(p.resolved_at) or cut - timedelta(1)) >= cut]
 
     current = [p for p in done if (p.created_at or "") >= CURRENT_RULES_SINCE]
-    test = [p for p in trades if is_test_book(p)]
-    test_done = [p for p in test if p.status in ("hit", "miss") and p.outcome_r is not None]
+
+    def test_book(tag: str) -> dict:
+        ps = [p for p in trades if (p.setup or "").endswith(tag)]
+        closed = [p for p in ps if p.status in ("hit", "miss") and p.outcome_r is not None]
+        return {**_stats(closed), "active": sum(p.status in ("open", "pending") for p in ps)}
+
     active = [p for p in main if p.status in ("open", "pending")]
     return {
         "generated_utc": now.isoformat(timespec="seconds"),
@@ -135,8 +140,8 @@ def build(journal: TradeJournal, *, scans: dict | None = None,
             "confluence_pct": _group(current, _confluence),
             "month_closed": _group(current, lambda p: (p.resolved_at or "")[:7]),
         },
-        "test_book_let_winners_run": {**_stats(test_done), "active": sum(
-            p.status in ("open", "pending") for p in test)},
+        "test_book_let_winners_run": test_book(RUNNER_TAG),
+        "test_book_no_zone_ahead": test_book(ZONE_TAG),
         "active_trades": [_row(p) for p in active],
         "last_20_closed": [_row(p) for p in reversed(done[-20:])],
         "scans": scans or {},
@@ -176,7 +181,8 @@ def to_markdown(b: dict) -> str:
            line("Last 7 days", r["last_7d"]), line("Last 30 days", r["last_30d"]),
            line(f"Current rules (since {b['current_rules_since']})", r["current_rules"]),
            line("All time", r["all_time"]),
-           line("Side test: let winners run", b["test_book_let_winners_run"]), ""]
+           line("Side test: let winners run", b["test_book_let_winners_run"]),
+           line("Side test: no zone ahead", b["test_book_no_zone_ahead"]), ""]
     for name, groups in b["current_rules_by"].items():
         out += [f"## Current rules by {name.replace('_', ' ')}", "", head[0].replace("Period", "Group"),
                 head[1], *[line(k or "none", v) for k, v in groups.items()], ""]

@@ -90,19 +90,22 @@ class Prediction:
         return datetime.fromisoformat(self.created_at) + timedelta(days=self.deadline_days)
 
 
-# Setup tag of the "let winners run" TEST book (§100). It takes the same signals as the
-# core book, so it must not count toward the headline numbers, the per-coin risk cap,
-# or per-trade pings. It is scored on its own line instead.
+# Setup tags of the TEST books: "let winners run" (§100) and "zone clear", which skips
+# trades with a vector zone ahead (§114). They take the same signals as the core book, so
+# they must not count toward the headline numbers, the per-coin risk cap, or per-trade
+# pings. Each is scored on its own line instead.
 RUNNER_TAG = "_run"
+ZONE_TAG = "_zc"
+TEST_TAGS = (RUNNER_TAG, ZONE_TAG)
 
 
 def is_test_book(p) -> bool:
-    """True for trades of the silent side-by-side test book (see RUNNER_TAG)."""
-    return (getattr(p, "setup", None) or "").endswith(RUNNER_TAG)
+    """True for trades of a silent side-by-side test book (see TEST_TAGS)."""
+    return (getattr(p, "setup", None) or "").endswith(TEST_TAGS)
 
 
 def main_book(predictions) -> list:
-    """Every trade except the test book: the list any headline total should count."""
+    """Every trade except the test books: the list any headline total should count."""
     return [p for p in predictions if not is_test_book(p)]
 
 
