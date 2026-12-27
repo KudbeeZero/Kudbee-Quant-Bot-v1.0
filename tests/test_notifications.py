@@ -369,3 +369,12 @@ def test_summary_today_breakdown_and_cut_watch():
     m2 = format_summary(base, realized_today=thin)
     assert "Today: -1.00R on 1 closed" in m2
     assert "Today by book:" not in m2 and "Today best:" not in m2 and "Cut watch" not in m2
+
+
+def test_one_sided_line_counts_coins_not_trades():
+    from kudbee_quant.notifications.notify import _one_sided_line
+    t = [{"symbol": s, "direction": "SHORT", "unrealized_r": 0.5} for s in ("SOL", "SOL", "ADA", "ADA")]
+    wait = {"symbol": "ETH", "direction": "LONG", "unrealized_r": None}     # not filled: not a bet yet
+    assert _one_sided_line(t + [wait]) == "One-sided: all 4 filled trades are short, on 2 coins"
+    assert _one_sided_line(t + [{**wait, "unrealized_r": 0.1}]) is None
+    assert _one_sided_line(t[:3]) is None and _one_sided_line([]) is None

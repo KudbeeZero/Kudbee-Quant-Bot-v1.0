@@ -175,6 +175,17 @@ def _book_breakdown_line(trades: list[dict]) -> str | None:
         f"{b} {int(agg[b][0])} ({agg[b][1]:+.2f}R)" for b in books)
 
 
+def _one_sided_line(trades: list[dict]) -> str | None:
+    """Says so when every filled trade is on the same side: the core and trend books often hold the
+    same coin, and crypto moves together, so 13 trades can be close to one bet."""
+    live = [t for t in trades if t.get("unrealized_r") is not None]
+    sides = {t.get("direction") for t in live}
+    if len(live) < 4 or len(sides) != 1 or not sides <= {"LONG", "SHORT"}:
+        return None
+    coins = len({t.get("symbol") for t in live})
+    return f"One-sided: all {len(live)} filled trades are {sides.pop().lower()}, on {coins} coin{'s' * (coins != 1)}"
+
+
 def _best_worst_line(trades: list[dict]) -> str | None:
     """`Best: ETH +1.2R (+3.1%) • Worst: SOL -0.6R (-1.4%)` over marked open trades."""
     marked = [t for t in trades if t.get("unrealized_r") is not None]
@@ -286,6 +297,9 @@ def format_summary(report: dict, *, record: dict | None = None,
     book_line = _book_breakdown_line(trades)
     if book_line:
         lines.append(book_line)
+    side_line = _one_sided_line(trades)
+    if side_line:
+        lines.append(side_line)
     bw_line = _best_worst_line(trades)
     if bw_line:
         lines.append(bw_line)
