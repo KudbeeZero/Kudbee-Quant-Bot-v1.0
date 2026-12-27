@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T17:03:21+00:00",
+ "generated_utc": "2026-12-27T18:03:16+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -25,14 +25,14 @@
    "avg_r_before_fees": -0.229
   },
   "last_7d": {
-   "closed": 51,
-   "unique_signals": 41,
+   "closed": 50,
+   "unique_signals": 40,
    "wins": 21,
-   "win_rate": 0.412,
-   "total_r_after_fees": -1.51,
-   "avg_r_after_fees": -0.03,
-   "total_r_before_fees": 2.06,
-   "avg_r_before_fees": 0.04
+   "win_rate": 0.42,
+   "total_r_after_fees": -0.42,
+   "avg_r_after_fees": -0.008,
+   "total_r_before_fees": 3.06,
+   "avg_r_before_fees": 0.061
   },
   "last_30d": {
    "closed": 164,
@@ -338,7 +338,7 @@
   "avg_r_after_fees": -1.097,
   "total_r_before_fees": -4.0,
   "avg_r_before_fees": -1.0,
-  "active": 1
+  "active": 2
  },
  "active_trades": [
   {
@@ -777,7 +777,7 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-27T17:03:21.059566+00:00",
+  "last_scan_utc": "2026-12-27T18:03:15.780820+00:00",
   "hours_scanned_last_24": 24,
   "hours_scanned_last_72": 60
  },

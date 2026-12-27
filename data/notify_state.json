@@ -1,41 +1,51 @@
 {
   "agg": {
     "losers": 1,
-    "n": 3,
-    "unrealized_r": -0.0996,
-    "winners": 0
+    "n": 4,
+    "unrealized_r": 1.7283,
+    "winners": 2
   },
-  "sent_at": "2026-12-27T16:03:15.488699+00:00",
+  "sent_at": "2026-12-27T18:03:18.402938+00:00",
   "trades": {
     "538ec845": {
+      "dl_soon": false,
+      "health": "healthy",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "ETHUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": 1.0891266725760709
+    },
+    "6d03fc09": {
       "dl_soon": false,
       "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "ETHUSDT",
+      "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
     },
     "c13c0f98": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "warning",
       "status": "pending",
       "stop_touched": false,
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.09959959959960808
+      "ur": -0.44994994994995297
     },
     "f3da81c4": {
       "dl_soon": false,
-      "health": "pending",
+      "health": "healthy",
       "status": "pending",
       "stop_touched": false,
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 1.0891266725760709
     }
   }
 }
