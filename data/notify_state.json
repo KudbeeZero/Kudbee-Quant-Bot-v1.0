@@ -2,45 +2,45 @@
   "agg": {
     "losers": 0,
     "n": 14,
-    "unrealized_r": 23.4813,
-    "winners": 14
+    "unrealized_r": 6.7885,
+    "winners": 5
   },
-  "sent_at": "2026-12-28T08:03:18.557444+00:00",
+  "sent_at": "2026-12-28T10:03:01.506868+00:00",
   "trades": {
     "05f6d507": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.6846675137653544
+      "ur": null
     },
     "0885ecb3": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.6846675137653544
+      "ur": null
     },
     "1334b77f": {
       "dl_soon": false,
-      "health": "near TP",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 3.226618705035962
+      "ur": null
     },
     "2be0622f": {
       "dl_soon": false,
       "health": "healthy",
-      "status": "pending",
+      "status": "open",
       "stop_touched": false,
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
@@ -50,67 +50,67 @@
     "390fc91c": {
       "dl_soon": false,
       "health": "healthy",
-      "status": "pending",
+      "status": "open",
       "stop_touched": false,
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.2075268817204337
+      "ur": 1.0354838709677452
     },
     "47b26f6b": {
       "dl_soon": false,
-      "health": "near TP",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 2.35596707818931
+      "ur": null
     },
     "4b29d5a6": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9165728883104992
+      "ur": null
     },
     "5249c329": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.4012345679012248
+      "ur": null
     },
     "6a8a1994": {
       "dl_soon": false,
       "health": "healthy",
-      "status": "pending",
+      "status": "open",
       "stop_touched": false,
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.8248554913294769
+      "ur": 0.5766859344894031
     },
     "6d03fc09": {
       "dl_soon": false,
-      "health": "near TP",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 2.3344086021505315
+      "ur": 1.9731182795698943
     },
     "8164c24b": {
       "dl_soon": false,
       "health": "near TP",
-      "status": "pending",
+      "status": "open",
       "stop_touched": false,
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
@@ -119,33 +119,33 @@
     },
     "a8043bb6": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.358987783595104
+      "ur": null
     },
     "be3971f9": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.4492600422833015
+      "ur": null
     },
     "ee02d363": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.8333333333333395
+      "ur": null
     }
   }
 }
