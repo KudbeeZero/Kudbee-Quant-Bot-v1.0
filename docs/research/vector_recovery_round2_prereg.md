@@ -60,3 +60,15 @@ Standard trade: stop 1 ATR, target 1 ATR (ATR of the zone candle), 48-candle tim
   For V08 and V14b (no tradable claim) the last condition is dropped and the label is INFORMATIVE, not candidate.
 - **REJECTED:** enough sample and the whole 95% interval is below +0.05R (V08: below +2 points).
 - **INCONCLUSIVE:** everything else. Every test is listed in the report whatever its verdict.
+
+## Clarifications, added before the first run
+- A limit order rests 48 candles (V09 and V14b: 480). Level p is reached within 48 candles of the zone's creation
+  wherever a row says "is reached" (V09: 480).
+- A confirmation candle (V07, V11, V12) may be the reaching candle itself. "Beyond level p-25" means on the
+  close's side of it.
+- Thin cells: if a cell has fewer than 5 placebo cases, the coarser cell (coin, timeframe, direction, body
+  quintile, year) is used instead; a case with fewer than 5 there is left out and counts against coverage.
+- V06 "within 1 ATR": the gap between the two bodies. V13: the higher-timeframe candle must have closed.
+- V14: gaps under 0.1 ATR ignored. A "used" touch needs a full trade-through, then a close back beyond the near
+  edge, then a return to it.
+- V15 against placebo uses all placebo zones in the cell (ordinary candles have no comparable volume).
