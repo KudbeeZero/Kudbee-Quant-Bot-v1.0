@@ -2,10 +2,10 @@
   "agg": {
     "losers": 0,
     "n": 14,
-    "unrealized_r": 6.7885,
+    "unrealized_r": 7.5111,
     "winners": 5
   },
-  "sent_at": "2026-12-28T10:03:01.506868+00:00",
+  "sent_at": "2026-12-28T12:03:51.597550+00:00",
   "trades": {
     "05f6d507": {
       "dl_soon": false,
@@ -27,12 +27,12 @@
       "tp1_touched": false,
       "ur": null
     },
-    "1334b77f": {
+    "1491f1a0": {
       "dl_soon": false,
       "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "LINKUSDT",
+      "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
@@ -45,7 +45,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.8121998078770477
+      "ur": 0.9601344860710909
     },
     "390fc91c": {
       "dl_soon": false,
@@ -55,17 +55,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.0354838709677452
-    },
-    "47b26f6b": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "DOTUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": null
+      "ur": 1.4311827956989323
     },
     "4b29d5a6": {
       "dl_soon": false,
@@ -77,12 +67,12 @@
       "tp1_touched": false,
       "ur": null
     },
-    "5249c329": {
+    "5d50d0e1": {
       "dl_soon": false,
       "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "ADAUSDT",
+      "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
@@ -95,7 +85,7 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.5766859344894031
+      "ur": 0.7709055876685936
     },
     "6d03fc09": {
       "dl_soon": false,
@@ -105,7 +95,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.9731182795698943
+      "ur": 1.7924731182795675
     },
     "8164c24b": {
       "dl_soon": false,
@@ -115,7 +105,17 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 2.3910359634997422
+      "ur": 2.556360708534631
+    },
+    "9fc156d3": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "DOTUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "a8043bb6": {
       "dl_soon": false,
