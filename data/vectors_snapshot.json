@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T22:03:17.660306+00:00",
+  "generated_at": "2026-12-28T23:03:07.187052+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -127,20 +127,6 @@
         "body_bot": 49282.2,
         "candle_time": "2026-12-27 23:00:00+00:00",
         "days_open": 1,
-        "recovered": false
-      },
-      {
-        "symbol": "BTCUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 48796.0,
-        "candle_low": 48539.22,
-        "body_open": 48593.22,
-        "body_close": 48670.9,
-        "body_top": 48670.9,
-        "body_bot": 48593.22,
-        "candle_time": "2026-12-28 20:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ],
@@ -434,6 +420,20 @@
       {
         "symbol": "DOGEUSDT",
         "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.0576,
+        "candle_low": 0.05653,
+        "body_open": 0.05711,
+        "body_close": 0.05692,
+        "body_top": 0.05711,
+        "body_bot": 0.05692,
+        "candle_time": "2026-12-04 01:00:00+00:00",
+        "days_open": 24,
+        "recovered": false
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
         "candle_type": "bear_rising",
         "candle_high": 0.05658,
         "candle_low": 0.05539,
@@ -540,6 +540,20 @@
         "body_top": 0.04767,
         "body_bot": 0.04706,
         "candle_time": "2026-12-28 07:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_climax",
+        "candle_high": 0.04731,
+        "candle_low": 0.04689,
+        "body_open": 0.04694,
+        "body_close": 0.04716,
+        "body_top": 0.04716,
+        "body_bot": 0.04694,
+        "candle_time": "2026-12-28 22:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -859,6 +873,20 @@
       }
     ],
     "XRPUSDT:1h": [
+      {
+        "symbol": "XRPUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.8448,
+        "candle_low": 0.8232,
+        "body_open": 0.8448,
+        "body_close": 0.8302,
+        "body_top": 0.8448,
+        "body_bot": 0.8302,
+        "candle_time": "2026-12-04 07:00:00+00:00",
+        "days_open": 24,
+        "recovered": false
+      },
       {
         "symbol": "XRPUSDT",
         "timeframe": "1h",

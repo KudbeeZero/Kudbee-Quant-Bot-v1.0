@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-28T22:03:22+00:00. All times UTC.
+Written by the bot at 2026-12-28T23:03:08+00:00. All times UTC.
 
 ## How to read this
 
@@ -115,7 +115,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `8c9a9199` LINKUSDT short (trend(_cts)), entry 7.47564, stop 7.5755, target 7.17607, in the trade
 - `ca932b7e` AVAXUSDT short (trend(_cts)), entry 5.59788, stop 5.66913, target 5.38413, in the trade
 - `e31f12c6` AVAXUSDT short (core), entry 5.58798, stop 5.65987, target 5.3723, in the trade
-- `1529feba` DOTUSDT short (trend(_cts)), entry 0.518429, stop 0.527, target 0.492714, limit order not filled yet
+- `1529feba` DOTUSDT short (trend(_cts)), entry 0.518429, stop 0.527, target 0.492714, in the trade
 - `5a37a129` ADAUSDT short (core), entry 0.122784, stop 0.124488, target 0.117673, in the trade
 - `0e26177d` XRPUSDT short (trend(_cts)), entry 0.763786, stop 0.7727, target 0.737043, in the trade
 
@@ -144,7 +144,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-28T22:03:21.757912+00:00. The bot scanned in 24 of the last 24 hours and 72 of the last 72. The goal is every hour.
+Last scan: 2026-12-28T23:03:07.585397+00:00. The bot scanned in 25 of the last 24 hours and 72 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
