@@ -38,12 +38,29 @@ def ds(arr,k=160):  # downsample to <=k points
     return [round(float(arr[i]),4) for i in idx]
 
 # --- Equity curves (confluence trades, last 300) ---
+def path_facts(curve):
+    """Where the worst fall happened, from every point of the curve (in trade order)."""
+    c=np.asarray(curve,float); peaks=np.maximum.accumulate(c); t=int(np.argmin(c/peaks-1)); p=int(np.argmax(c[:t+1]))
+    low=int(np.argmin(c))
+    return {"peak":round(float(c[p]),2),"peak_at":p,"trough":round(float(c[t]),2),"trough_at":t,
+            "low":round(float(c[low]),2),"low_at":low,"high":round(float(c.max()),2),"high_at":int(np.argmax(c))}
+
+def most_open(d):
+    """Largest number of these trades that were open at the same moment."""
+    events=sorted([(a,1) for a in d["timestamp"]]+[(b+pd.Timedelta("1h"),-1) for b in d["exit_timestamp"]])
+    n=best=0
+    for _,step in events: n+=step; best=max(best,n)
+    return best
+
 logs=[]
 for s,df in FC.items():
     lg=trade_log(df,confluence_position(df,min_pct=MINPCT,trend_align=True),stop_atr=STOP,target_r=TR,
-                 fee_pct=FEE,limit_retrace_atr=RETR); logs.append(lg)
-allt=pd.concat(logs,ignore_index=True).sort_values("timestamp").reset_index(drop=True)
+                 fee_pct=FEE,limit_retrace_atr=RETR); logs.append(lg.assign(symbol=s.split(":")[1]))
+# Fill order, ties by coin, so a rerun on the same candles walks the trades the same way.
+allt=pd.concat(logs,ignore_index=True).sort_values(["timestamp","symbol"],kind="mergesort").reset_index(drop=True)
 sample=allt.tail(300).reset_index(drop=True)
+# The exact trades behind the sizing chart, at full precision, so anyone can recompute it.
+sample.to_csv("docs/research/lab_equity_trades.csv",index=False)
 modes=[("10x full notional","full_notional",None,10.0),
        ("10% risk / trade","fixed_fractional",0.10,10.0),
        ("2% risk / trade","fixed_fractional",0.02,10.0),
@@ -51,12 +68,13 @@ modes=[("10x full notional","full_notional",None,10.0),
 equity={"labels":[], "curves":{}}
 for name,mode,rf,lev in modes:
     r=simulate_account(sample,100.0,mode=mode,risk_frac=rf or 0.02,leverage=lev)
-    equity["curves"][name]={"curve":ds(r.equity_curve),"final":round(r.equity_final,2),
+    equity["curves"][name]={"curve":[round(float(x),4) for x in r.equity_curve],**path_facts(r.equity_curve),
+        "mode":mode,"risk_frac":rf,"leverage":lev,"final":round(r.equity_final,2),
         "ret":round(r.ret_pct,0),"dd":round(r.max_drawdown_pct,1),"ruined":r.ruined,
         "risk":round(r.avg_risk_pct,1)}
 equity["sample"]={"n":len(sample),"exp":round(float(sample["net_r"].mean()),3),
     "win":round(float((sample["net_r"]>0).mean())*100,0),
-    "stop":round(float(sample["stop_pct"].mean())*100,2)}
+    "stop":round(float(sample["stop_pct"].mean())*100,2),"most_open":int(most_open(sample))}
 
 # --- MFE survival (TP1 vs TP2) ---
 def survival(F):
@@ -98,7 +116,7 @@ longs=allt[allt["direction"]>0]; shorts=allt[allt["direction"]<0]
 def eq_curve(d):
     if not len(d): return [100.0]
     s=simulate_account(d.reset_index(drop=True),100.0,mode="fixed_fractional",risk_frac=0.01,leverage=1.0)
-    return ds(s.equity_curve,120)
+    return ds(s.equity_curve,len(s.equity_curve))
 longshort={"long":stat(longs),"short":stat(shorts),"both":stat(allt),
            "curves":{"long":eq_curve(longs),"short":eq_curve(shorts),"both":eq_curve(allt)}}
 

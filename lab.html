@@ -149,10 +149,31 @@
         which can look much worse than a backtest.</p>
       <p><strong>Correction, 28 December 2026.</strong> Earlier charts read too high: the backtester skipped an
         order that never filled as if it knew that in advance. These were rebuilt without that hindsight
-        (<a href="docs/research/lab_data_2026-12-26_superseded.js">previous figures</a>). They still leave out the
-        bot's Friday and Monday pauses; with every live rule applied, the ten coins averaged about zero from late
-        2022 to December 2026, after fees. The first tile below covers only the latest 300 trades, a short stretch;
-        the average over every trade in these charts is far lower (the "both combined" figure further down).</p>
+        (<a href="docs/research/lab_data_2026-12-26_superseded.js">previous figures</a>). They are still
+        <a href="#differences">not the same rules as the paper bot</a>. The first tile below covers only the latest
+        300 trades, a short stretch; the average over every trade in these charts is far lower (the "both combined"
+        figure further down).</p>
+    </section>
+
+    <section class="panel" id="differences">
+      <h2>How this differs from the paper bot</h2>
+      <ul>
+        <li><strong>Fill window:</strong> here a limit order can fill for 6 hours; the paper bot keeps it for 12.</li>
+        <li><strong>Deadline:</strong> here the 24-hour limit starts at the fill; the paper bot counts 24 hours from
+          when the order was created, so its filled trades have less time.</li>
+        <li><strong>Pauses:</strong> these charts never pause. The paper bot places no new order from Friday 18:00 UTC
+          to midnight, on Monday before 02:00 UTC, around a listed major news event, or while paused by its owner.</li>
+        <li><strong>Overlapping positions:</strong> each coin holds one trade at a time in both, but several coins can be
+          open together. The sizing chart sizes each trade as if every earlier one had already closed; in its 300 trades
+          up to <span id="most-open">several</span> were open at once. The paper bot keeps no account balance and has no
+          limit across coins.</li>
+        <li><strong>History used:</strong> the paper scan computes its indicators, including the 800-EMA trend filter,
+          from the latest 600 candles; these charts use 4,000. On the ten coins since 2019 that puts the price on the
+          other side of the trend filter in about 8% of hours.</li>
+        <li><strong>First hour:</strong> the paper bot also checks the rest of the hour an order is placed in, minute by
+          minute; these charts start at the next candle.</li>
+        <li><strong>Markets:</strong> the paper bot does not trade the stocks shown here.</li>
+      </ul>
     </section>
 
     <p><a href="vector-lab.html">Vector Recovery Lab: every experiment and its verdict →</a></p>
@@ -172,14 +193,16 @@
 
     <section class="panel">
       <h2>$100 over 300 trades — sizing is everything</h2>
-      <p class="sub">The exact same 300 most-recent trades — the only thing that
-        changes is how much you bet per trade. At 10× full notional the account lost
-        more than 99% of its value from a high at one point. Where it ends depends on the luck of the order, not on skill.
-        Sizing decides whether you survive long enough to find out what your edge
-        even is. Note the log scale.</p>
+      <p class="sub">The same 300 most-recent trades, taken in the order they filled; only the bet size changes.
+        Each bet is a share of the balance at that moment, so gains and losses compound. In this order the 10× full
+        notional account fell to $16 early (trade 11), peaked near $899,000 (trade 148), was down to $555 by trade 289,
+        a fall of 99.9% from the high, and ended near $2,700. Taking the same trades in any other order ends at the same
+        amount, because compounding multiplies the same factors, but the path changes: across 2,000 shuffled orders the
+        worst fall ranged from 82% to more than 99.9%, and about 27% of orders reached the stop-out level. That level is
+        $10, a tenth of the starting $100, not a fall from the high. Note the log scale.</p>
       <div class="chart-wrap"><div id="chart-equity"></div></div>
       <div class="takeaway">10× leverage is a <strong>cap</strong>, not a bet size.
-        To risk ~2% of the account with a ~1.9% stop you use roughly <strong>1.05×</strong>
+        To risk ~2% of the account with a ~1.8% stop you use roughly <strong>1.1×</strong>
         your equity in position — not 10×. This short sample flatters the sizing: the bot's own record has
         fallen more than 200R from a high, so we would risk <strong>0.1% or
         less</strong> per trade.</div>
@@ -332,7 +355,7 @@
   </footer>
 
   <script src="assets/js/main.js?v=6" defer></script>
-  <script src="assets/js/lab-data.js?v=5"></script>
-  <script src="assets/js/lab.js?v=4"></script>
+  <script src="assets/js/lab-data.js?v=6"></script>
+  <script src="assets/js/lab.js?v=5"></script>
 </body>
 </html>

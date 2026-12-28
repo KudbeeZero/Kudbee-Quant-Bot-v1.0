@@ -29,7 +29,11 @@ sample size), 2 informative.
 - Not built: a stored zone history written by the live scan, and price charts with zones.
 
 ## Every test
-Diff, net and drawdown are in R; V08 rows are probability differences (0.01 = one point).
+Diff is the case minus its comparison, gross of fees: in R, except V08 rows, which are differences in the probability
+of reaching 75% (0.01 = one point). Net, drawdown and losses in a row describe the case's own trades after fees, not a
+difference. Comparisons are vector against ordinary candles except: **V14b** first touch of a fresh gap against the
+return to a used gap (no vector candles); **V15 volume 3x** 3x-volume vectors against all ordinary candles; **V15 volume
+3x against 1.5-2x** 3x-volume vectors against 1.5-2x-volume vectors.
 
 | Test | TF | Cases | Diff | 95% range | Holm p | dev / val / oos | Years up | Net | Net 0.14% | Max DD (R) | Losses in a row | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

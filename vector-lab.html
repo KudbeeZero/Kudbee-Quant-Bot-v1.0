@@ -16,9 +16,9 @@
   .vl table{font-size:.88rem}
   select{background:#221c15;color:inherit;border:1px solid #4a3d2b;border-radius:8px;padding:6px 10px;margin:0 10px 12px 0}
   .wrap{overflow-x:auto} table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-  th,td{padding:6px 8px;border-bottom:1px solid #2e261c;text-align:right;white-space:nowrap}
-  th:first-child,td:first-child{text-align:left}
-  .bar{position:relative;width:220px;height:14px;display:inline-block}
+  th,td{padding:6px 6px;border-bottom:1px solid #2e261c;text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left} small{color:#8f8471;display:block;max-width:170px;white-space:normal}
+  .bar{position:relative;width:130px;height:14px;display:inline-block}
   .bar i{position:absolute;top:6px;height:2px;background:#B7AC99}
   .bar b{position:absolute;top:3px;width:8px;height:8px;margin-left:-4px;border-radius:4px;background:#F2A65A}
   .bar s{position:absolute;left:50%;top:0;width:1px;height:14px;background:#6b5c45}
@@ -55,17 +55,21 @@
   <p><a href="lab.html">← The Lab</a></p>
   <h1>Vector Recovery Lab</h1>
   <p>Backtest research on ten crypto coins, 2019 to 2026. Nothing here trades or signals. Each vector candle case is
-    compared with ordinary candles of the same coin, direction, size, volatility and period, judged the same way.
+    compared with ordinary candles of the same coin, direction, size, volatility and period, judged the same way (V14b and one V15 test compare something else, named in their rows).
     Pass rules were written down before the run. Spread and slippage appear only as a cost stress test.</p>
   <p id="summary">Loading…</p>
   <label>Timeframe <select id="tf"></select></label>
   <label>Experiment <select id="test"></select></label>
   <div class="wrap"><table>
-    <thead><tr><th>Experiment</th><th>TF</th><th>Cases</th><th>Vector</th><th>Ordinary</th>
-      <th>Difference (95% range)</th><th>Net R</th><th>Verdict</th></tr></thead>
+    <thead><tr><th>Experiment</th><th>TF</th><th>Cases</th><th>Measure</th><th>Case</th><th>Compared with</th>
+      <th>Difference (95% range)</th><th>Case net R</th><th>Verdict</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p>Vector and ordinary are mean R before fees (for V08, the chance of reaching 75%). Net R is after a 0.09% round trip.
+  <p><strong>Gross R</strong> is the average result per trade before fees. <strong>Probability</strong> (V08 only) is
+    how often price went on to reach 75%; those rows are not trades and have no R. <strong>Difference</strong> is case
+    minus comparison, before fees, or in probability points divided by 100. <strong>Case net R</strong> is the case's own
+    result after a 0.09% round trip, not a difference. Most rows compare vector candles with ordinary ones; V14b compares
+    fresh gaps with used gaps, and one V15 row compares high-volume vectors with quieter vectors.
     Full data: <a href="docs/research/vector_lab/round2_results.csv">results</a> ·
     <a href="docs/research/vector_lab/round2_breakdowns.csv">by coin, direction and regime</a> ·
     <a href="docs/research/vector_recovery_round2.md">report</a>.</p>

@@ -285,6 +285,20 @@ def drawdown(s):
     return len(r), float((np.maximum.accumulate(np.maximum(eq, 0)) - eq).max()), worst
 
 
+def labels(test):
+    """(what the case is, what it is compared with, what the two value columns measure). No commas."""
+    vec, plain = "vector candle cases", "matched ordinary candles"
+    if test.startswith("V08"):
+        return vec, plain, "probability of reaching 75%"
+    if test == "V14b fresh against used gap":
+        return "first touch of a fresh gap", "return to a used gap", "gross R"
+    if test == "V15 volume 3x":
+        return "vectors with 3x volume or more", "all matched ordinary candles", "gross R"
+    if test == "V15 volume 3x against 1.5-2x":
+        return "vectors with 3x volume or more", "vectors with 1.5x to 2x volume", "gross R"
+    return vec, plain, "gross R"
+
+
 def summarise(sums, seq):
     rng = np.random.default_rng(11)
     rows = []
@@ -292,7 +306,7 @@ def summarise(sums, seq):
         diff, lo, hi, p, weeks = interval(g, rng)
         tot = g[["cases", "n", "diff", "value", "ctrl", *FEES]].sum()
         n = int(tot.n)
-        row = {"test": test, "tf": tf, "n": n, "weeks": weeks, "coverage": n / tot.cases if tot.cases else 0.0,
+        row = {"test": test, "tf": tf, **dict(zip(("case", "compared_with", "measure"), labels(test))), "n": n, "weeks": weeks, "coverage": n / tot.cases if tot.cases else 0.0,
                "vector": tot.value / n if n else np.nan, "control": tot.ctrl / n if n else np.nan,
                "diff": diff, "lo": lo, "hi": hi, "p": p}
         for name in FEES:

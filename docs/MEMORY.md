@@ -3364,3 +3364,13 @@ on 5m-1h. Fresh FVG first touch beats a used-gap return by ~+0.02-0.03R (gross) 
 live `v_fvg` vote (CROSSROADS X12) deserves its own test. Report `docs/research/vector_recovery_round2.md`,
 page `vector-lab.html`, code `signals/vector_events.py` (research only; a test stops trading code importing it).
 - Site CSP blocks inline scripts: page scripts go in `assets/js/`.
+
+## §129 · Lab report corrections; the live scan is not the full-history backtest (2026-12-28)
+- Compounded sizing: the END balance is the same in any trade order (product of the same factors). Order changes only
+  drawdown and whether the $10 stop (10% of the START, not of the high) is hit. §127's "luck of the order" was wrong.
+- **The live scan computes indicators on 600 candles**, so its "800-EMA" trend filter sits on the other side of price
+  in ~7.7% of hours versus full history (ten coins, 2019-2026). `live_rules` studies used full history. Any study of
+  "the current strategy" must window indicators the way `paper_scan` does. Fixing the live window would change the
+  strategy: owner decision, not made.
+- Lab vs paper differences are listed on `lab.html#differences`; `tests/test_lab_reports.py` pins them.
+- First scan after #159 (10:03 UTC): healthy, all six steps, journal intact, no new order yet.

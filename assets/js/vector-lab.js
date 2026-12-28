@@ -14,7 +14,12 @@ fetch("docs/research/vector_lab/round2_results.csv").then(r => r.ok ? r.text() :
       const tr = document.createElement("tr"), speed = d.test.startsWith("V08");
       const scale = v => Math.max(0, Math.min(100, 50 + v / 0.1 * 50));
       const show = v => v === "" ? "–" : speed ? (v * 100).toFixed(1) + "%" : num(v, 3);
-      [d.test, d.tf, (+d.n).toLocaleString(), show(d.vector), show(d.control)].forEach(t => tr.insertCell().textContent = t);
+      const name = tr.insertCell();
+      name.textContent = d.test;
+      const what = document.createElement("small");
+      what.textContent = d.case + " vs " + d.compared_with;
+      name.append(what);
+      [d.tf, (+d.n).toLocaleString(), d.measure, show(d.vector), show(d.control)].forEach(t => tr.insertCell().textContent = t);
       const cell = tr.insertCell();
       if (d.diff !== "") {
         cell.innerHTML = '<span class="bar"><s></s><i></i><b></b></span> ';
