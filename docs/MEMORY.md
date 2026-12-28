@@ -3215,7 +3215,7 @@ replays that hour on one-minute candles for 1,339 finished core/trend orders sin
 reached their limit in it. 37 of those were recorded as cancelled and would have made +61.2R. Book total -50.3R as recorded,
 +4.4R with those fills; difference +54.7R, 95% range +9.1 to +102.3. Core still negative (-30.8R), trend +35.2R.
 The misses are mostly winners, because an order that fills and runs at once never comes back to its limit.
-Changing how fills are recorded changes the track record, so it is the owner's call (CROSSROADS X11).
+Changing how fills are recorded changes the track record, so it is the owner's call (CROSSROADS X10).
 **Lesson:** a mark needs a position; check `filled_at` before quoting any R.
 
 ## §119 · Market entry against waiting for the pullback, with equal fees (2026-12-28)
@@ -3225,7 +3225,7 @@ Market entry lost in every window, and every total-R range excluded zero: live c
 +108R, 2024-06+ +135R vs +549R (average +0.015R vs +0.065R a trade); unseen coins -304R vs +975R. Keep the 0.25 ATR pullback.
 
 ## §120 · First-hour fills now count, for new orders (2026-12-28)
-Owner approved option (a) of CROSSROADS X11. Orders from the hourly scan carry `first_hour_fill=True`; the journal replays the
+Owner approved option (a) of CROSSROADS X10. Orders from the hourly scan carry `first_hour_fill=True`; the journal replays the
 rest of their first hour on one-minute candles (`_first_hour`), records the fill minute, and settles a stop or target inside that
 hour. A stop inside the fill minute counts as a loss. No minute data: retry every scan, then hourly bars once the fill window ends.
 Orders saved before this keep the old rule, so **results before and after 2026-12-28 are not measured the same way**: compare
