@@ -61,6 +61,16 @@ def test_open_one_profitable(tmp_path):
     assert rep["portfolio"]["winners_open"] == 1
     assert "Open trades" in render_open_text(rep)
 
+def test_unfilled_limit_shows_no_profit(tmp_path):
+    # A limit that has not filled is not a position: no R, no win, not "best trade" (§118).
+    p = _open()
+    p.status, p.pending_limit, p.filled_at = "pending", True, None
+    cl = _Client([101, 102, 103, 103], [100.5] * 4, [101, 102, 103, 103], _start(4))
+    rep = open_trades_report(_journal(tmp_path, [p]), client=cl)
+    assert rep["trades"][0]["unrealized_r"] is None and rep["trades"][0]["health"] == "pending"
+    assert rep["portfolio"]["total_unrealized_r"] == 0 and rep["portfolio"]["winners_open"] == 0
+
+
 def test_open_one_losing(tmp_path):
     p = _open()
     cl = _Client([100.1, 100.0, 99.9, 99.8], [99.5, 99.4, 99.5, 99.4],

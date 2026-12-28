@@ -62,6 +62,8 @@ def compute_excursion(p: Prediction, client: RouterClient | None = None,
     is injected (tests pass a fake)."""
     if p.kind != "bracket" or p.entry is None or p.stop is None:
         return _empty()
+    if p.status in ("pending", "cancelled") and not p.filled_at:
+        return _empty()     # a limit that never filled has no position, so no R
     risk = abs(p.entry - p.stop)
     if risk <= 0:
         return _empty()
