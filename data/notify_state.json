@@ -1,41 +1,31 @@
 {
   "agg": {
-    "losers": 0,
-    "n": 14,
-    "unrealized_r": 7.5111,
-    "winners": 5
+    "losers": 4,
+    "n": 16,
+    "unrealized_r": 5.7686,
+    "winners": 8
   },
-  "sent_at": "2026-12-28T12:03:51.597550+00:00",
+  "sent_at": "2026-12-28T14:03:33.386223+00:00",
   "trades": {
-    "05f6d507": {
+    "00c653e3": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
-      "symbol": "AVAXUSDT",
+      "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
-    },
-    "0885ecb3": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "AVAXUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": null
+      "ur": -0.2503546099290813
     },
     "1491f1a0": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "warning",
+      "status": "open",
       "stop_touched": false,
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": -0.5042789901583284
     },
     "2be0622f": {
       "dl_soon": false,
@@ -45,7 +35,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9601344860710909
+      "ur": 0.6508165225744509
     },
     "390fc91c": {
       "dl_soon": false,
@@ -55,27 +45,27 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.4311827956989323
+      "ur": 1.3193548387096876
     },
     "4b29d5a6": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.018404657274158208
     },
     "5d50d0e1": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": -0.015269655620530738
     },
     "6a8a1994": {
       "dl_soon": false,
@@ -85,7 +75,7 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.7709055876685936
+      "ur": 0.1666666666666641
     },
     "6d03fc09": {
       "dl_soon": false,
@@ -95,7 +85,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.7924731182795675
+      "ur": 1.912903225806452
     },
     "8164c24b": {
       "dl_soon": false,
@@ -105,17 +95,27 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 2.556360708534631
+      "ur": 2.2106816961889497
+    },
+    "8c9a9199": {
+      "dl_soon": false,
+      "health": "healthy",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "LINKUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -0.07367668097281797
     },
     "9fc156d3": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.1666666666666609
     },
     "a8043bb6": {
       "dl_soon": false,
@@ -133,6 +133,26 @@
       "status": "pending",
       "stop_touched": false,
       "symbol": "BNBUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    },
+    "bf96162a": {
+      "dl_soon": false,
+      "health": "healthy",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "ADAUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": 0.16666666666666666
+    },
+    "ca932b7e": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
