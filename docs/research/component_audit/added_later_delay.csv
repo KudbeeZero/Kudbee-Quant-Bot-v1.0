@@ -1,0 +1,5 @@
+test,filled,base_filled,variant_net,base_net,diff,lo,hi,p,d_stress,d_dev,d_val,d_later,coins_up,coins,years_up,years
+"delay 0 min minus 5 min, passed orders fill at market",22807,22447,0.015475,0.014016,0.0014592,-0.0043287,0.0071097,0.64354,0.001481,0.0069621,0.0040589,-0.010638,6,10,4,8
+"delay 15 min minus 5 min, passed orders fill at market",22166,22447,0.010158,0.014016,-0.0038575,-0.0093952,0.0013134,0.15298,-0.0038423,-0.0087174,-0.001603,0.0020102,3,10,2,8
+"delay 30 min minus 5 min, passed orders fill at market",21844,22447,0.0091225,0.014016,-0.0048931,-0.013527,0.0034767,0.25157,-0.0049286,-0.015607,0.001971,0.006132,5,10,4,8
+"delay 55 min minus 5 min, passed orders fill at market",21359,22447,0.00070386,0.014016,-0.013312,-0.024571,-0.0023276,0.017998,-0.013337,-0.021119,-0.0069148,-0.0067144,3,10,1,8

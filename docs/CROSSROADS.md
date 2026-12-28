@@ -212,6 +212,15 @@
 
 ---
 
+### X13 · The journal books the limit price for an order that is already past it  · **OWNER** (§130)
+- A scan runs some minutes after the candle closes (median 24 for recorded core orders since 2026-12-01). If price has
+  already passed the limit, a real order would fill at the market, better than the limit; the journal books the limit
+  and can also book an instant -1R. In the audit's 5-minute replay this convention is most of the apparent delay cost
+  (`docs/research/component_audit.md`, A14).
+- **Options:** (a, default) leave it until the 2027 prospective review, and read the paper record as harsh;
+  (b) book the market price for passed orders, from a stated date, old rows unchanged.
+
+
 ## 🟡 DO NEXT — I can act (your pick of order)
 
 ### N7 · Ledger harvests (small, docs/research-honesty)  · **AGENT**
