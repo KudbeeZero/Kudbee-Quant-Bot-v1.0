@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-28T08:03:17+00:00. All times UTC.
+Written by the bot at 2026-12-28T09:03:16+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,7 +45,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 15 | 5 (33%) | -5.0R | -0.330R | -3.7R |
+| Last 24 hours | 10 | 5 (50%) | -0.1R | -0.015R | +0.7R |
 | Last 7 days | 53 | 22 (42%) | +0.3R | +0.006R | +4.1R |
 | Last 30 days | 167 | 48 (29%) | -27.1R | -0.162R | -17.2R |
 | Current rules (since 2026-07-01) | 1194 | 388 (32%) | -45.7R | -0.038R | +57.5R |
@@ -104,8 +104,8 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Active trades (14)
 
-- `6d03fc09` ADAUSDT short (core), entry 0.126177, stop 0.127838, target 0.121195, limit order not filled yet
-- `8164c24b` DOGEUSDT short (core), entry 0.0486509, stop 0.0493162, target 0.0466548, limit order not filled yet
+- `6d03fc09` ADAUSDT short (core), entry 0.126177, stop 0.127838, target 0.121195, in the trade
+- `8164c24b` DOGEUSDT short (core), entry 0.0486509, stop 0.0493162, target 0.0466548, in the trade
 - `1334b77f` LINKUSDT short (core), entry 7.80038, stop 7.90463, target 7.48763, limit order not filled yet
 - `47b26f6b` DOTUSDT short (core), entry 0.535446, stop 0.544125, target 0.509411, limit order not filled yet
 - `5249c329` ADAUSDT short (trend(_cts)), entry 0.125137, stop 0.127162, target 0.119062, limit order not filled yet
@@ -113,10 +113,10 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `0885ecb3` AVAXUSDT short (trend(_cts)), entry 5.68305, stop 5.76737, target 5.43009, limit order not filled yet
 - `4b29d5a6` BTCUSDT short (core), entry 48633.2, stop 49314.9, target 46588.2, limit order not filled yet
 - `be3971f9` BNBUSDT short (core), entry 461.245, stop 466.312, target 446.041, limit order not filled yet
-- `6a8a1994` SOLUSDT short (core), entry 59.2645, stop 60.1912, target 56.4841, limit order not filled yet
-- `390fc91c` XRPUSDT short (core), entry 0.781938, stop 0.793563, target 0.747062, limit order not filled yet
+- `6a8a1994` SOLUSDT short (core), entry 59.2645, stop 60.1912, target 56.4841, in the trade
+- `390fc91c` XRPUSDT short (core), entry 0.781938, stop 0.793563, target 0.747062, in the trade
 - `ee02d363` DOTUSDT short (trend(_cts)), entry 0.5315, stop 0.5405, target 0.5045, limit order not filled yet
-- `2be0622f` DOGEUSDT short (trend(_cts)), entry 0.0476639, stop 0.0484075, target 0.0454332, limit order not filled yet
+- `2be0622f` DOGEUSDT short (trend(_cts)), entry 0.0476639, stop 0.0484075, target 0.0454332, in the trade
 - `a8043bb6` XRPUSDT short (trend(_cts)), entry 0.781805, stop 0.792038, target 0.751109, limit order not filled yet
 
 ## Last 20 closed
@@ -144,7 +144,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-28T08:03:17.285351+00:00. The bot scanned in 24 of the last 24 hours and 72 of the last 72. The goal is every hour.
+Last scan: 2026-12-28T09:03:16.320015+00:00. The bot scanned in 24 of the last 24 hours and 73 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
