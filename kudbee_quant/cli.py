@@ -526,7 +526,7 @@ def _journal_check(args) -> None:
     began = time.monotonic()
     changed = j.check_open()
     from .notifications.scan_health import note_step
-    note_step("trade check", failed=j.check_failed, seconds=round(time.monotonic() - began, 1))
+    note_step(args.step, failed=j.check_failed, seconds=round(time.monotonic() - began, 1))
     if changed:
         for p in changed:
             print(f"  {p.id} {p.symbol} {p.setup}: {p.status.upper()}")
@@ -995,7 +995,16 @@ def _record_run(args) -> None:
                 notify_error(text)
             except Exception as e:  # noqa: BLE001 — the run must still be recorded
                 print(f"[notify] health alert failed: {type(e).__name__}")
-    health = record_run(now=now, scan=scan, alert=alert)
+    try:
+        health = record_run(now=now, scan=scan, alert=alert)
+    except OSError as e:
+        why = f"The hourly run's health record could not be saved ({type(e).__name__})."
+        print(f"::error::{why}")
+        try:
+            notify_error(why)
+        except Exception as ne:  # noqa: BLE001 — the exit code below still reports it
+            print(f"[notify] health alert failed: {type(ne).__name__}")
+        raise SystemExit(1)
     print(f"System state: {health['state']}")
     line = health_line(health)
     if line:
@@ -1308,6 +1317,8 @@ def main() -> None:
     ia = sub.add_parser("ingest-alerts", help="ingest hosted TV alerts (data/alert_inbox/) into the journal")
     ia.set_defaults(func=_ingest_alerts)
     jc = sub.add_parser("journal-check", help="re-evaluate open predictions vs price")
+    jc.add_argument("--step", default="trade check",
+                    help="name under which this check is recorded for the run's health")
     jc.set_defaults(func=_journal_check)
     jl = sub.add_parser("journal-list", help="list all predictions")
     jl.set_defaults(func=_journal_list)

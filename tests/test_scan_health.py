@@ -155,11 +155,12 @@ def test_trade_check_names_the_coins_it_could_not_check(tmp_path):
 def test_workflow_and_cli_agree_on_the_steps(tmp_path, monkeypatch, capsys):
     """Run the workflow's own command line: every step it expects must be one the CLI writes."""
     text = (ROOT / ".github/workflows/paper-trade-confluence.yml").read_text()
-    expect = re.search(r"record-run --expect (.*?) \|\|", text).group(1)
+    expect = re.search(r"record-run --expect (.*)", text).group(1)
     names = [a or b for a, b in re.findall(r'"([^"]+)"|(\S+)', expect)]
     src = Path(cli.__file__).read_text()
-    assert names[0] == sh.CORE and all(f'"{n}"' in src for n in names[1:])
-    assert text.count("cli paper-scan") == len(names) - 1
+    checks = re.findall(r'journal-check --step "([^"]+)"', text)
+    assert names[0] == sh.CORE and all(f'"{n}"' in src for n in names[1:] if n not in checks)
+    assert text.count("cli paper-scan") == len(names) - len(checks)
     monkeypatch.chdir(tmp_path)
     Path("data").mkdir()
     Path("data/journal.json").write_text("[]")
@@ -178,3 +179,60 @@ def test_verify_saved_reports_lost_orders():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert mod.missing([{"id": "a"}, {"id": "b"}], [{"id": "b"}, {"id": "c"}]) == ["a"]
+
+
+def test_a_failed_write_is_loud_and_never_reads_as_the_old_healthy_state(tmp_path, monkeypatch, capsys):
+    beat = tmp_path / "heartbeat.json"
+    hb.record_run(path=beat, now=NOW, scan={"state": "healthy", "reasons": []})
+    before = beat.read_text()
+
+    def full_disk(self, *a, **k):
+        raise OSError("disk full")
+    monkeypatch.setattr(Path, "write_text", full_disk)
+    with pytest.raises(OSError):
+        hb.record_run(path=beat, now=NOW, scan={"state": "failed", "reasons": ["core stopped"]})
+    assert beat.read_text() == before                       # the old file is intact, not half written
+    got = hb.load_health(path=beat, now=NOW)
+    assert got["state"] == "failed" and hb.UNSAVED_REASON in got["reasons"]
+
+    said = []
+    monkeypatch.setattr(hb, "HEARTBEAT_PATH", beat)
+    monkeypatch.setattr("kudbee_quant.notifications.notify.notify_error", lambda *a, **k: said.append(a[0]))
+    with pytest.raises(SystemExit) as stop:
+        cli._record_run(type("A", (), {"expect": []})())
+    assert stop.value.code == 1 and "could not be saved" in said[0] and "::error::" in capsys.readouterr().out
+
+    monkeypatch.undo()                                       # the disk is back: the marker goes
+    hb.record_run(path=beat, now=NOW, scan={"state": "healthy", "reasons": []})
+    assert hb.load_health(path=beat, now=NOW)["state"] == "healthy"
+
+
+CHECKS = ["trade check: core", "trade check: trend"]
+
+
+@pytest.mark.parametrize("gone", CHECKS)
+def test_either_trade_check_missing_is_reported(run, gone):
+    rows = [("core", GOOD), ("trend", GOOD)] + [(n, {"failed": []}) for n in CHECKS if n != gone]
+    out = run(*rows, expect=["core", "trend", *CHECKS])
+    assert out["state"] == "degraded" and f"{gone} did not run" in out["reasons"]
+
+
+def test_the_workflow_names_every_step_once_and_hides_no_health_error():
+    text = (ROOT / ".github/workflows/paper-trade-confluence.yml").read_text()
+    used = re.findall(r'journal-check --step "([^"]+)"', text)
+    assert used == CHECKS and len(re.findall(r"cli journal-check", text)) == len(CHECKS)
+    record = re.search(r"cli record-run --expect (.*)", text).group(1)
+    assert "|| true" not in record and all(f'"{n}"' in record for n in CHECKS)
+    assert "steps.health.outcome == 'failure'" in text
+    assert text.index("- name: Fail if the health record") > text.index("bash scripts/commit_journal.sh")
+
+
+def test_workflows_are_valid_yaml():
+    """An unquoted ": " in a one-line ``run:`` stops the whole workflow from loading."""
+    for path in (ROOT / ".github/workflows").glob("*.yml"):
+        for line in path.read_text().splitlines():
+            cmd = re.match(r"\s*(?:- )?run:\s+([^|>\s\"'].*)", line)
+            assert not (cmd and ": " in cmd.group(1)), f"{path.name}: {line.strip()}"
+    yaml = pytest.importorskip("yaml")
+    for path in (ROOT / ".github/workflows").glob("*.yml"):
+        yaml.safe_load(path.read_text())

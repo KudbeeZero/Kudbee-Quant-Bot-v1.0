@@ -20,10 +20,13 @@ Only a scan that worked is stamped. How each run went (healthy, degraded, failed
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HEARTBEAT_PATH = Path("data/heartbeat.json")
+UNSAVED = "heartbeat.unsaved"      # git-ignored marker beside the file: this run's result was not saved
+UNSAVED_REASON = "the health record could not be saved"
 _KEEP = 300                 # ~12 days of hourly stamps; trims unbounded growth
 # Was 12h while GitHub's cron dropped most runs (§96/§98). The clock job has kept scans hourly since
 # late December 2026, so three missed hours now means something is wrong (§123).
@@ -94,11 +97,18 @@ def system_state(health: dict) -> tuple[str, list[str]]:
     return scan.get("state") or "healthy", scan.get("reasons") or []
 
 
+def _marker(path: Path) -> Path:
+    return path.with_name(UNSAVED)
+
+
 def load_health(*, path: Path | None = None, now: datetime | None = None) -> dict:
     """Read-only run-health from the heartbeat file (safe if it doesn't exist)."""
     path = path or HEARTBEAT_PATH
     health = {**health_from_history(load_history(path), now=now), "scan": _load(path).get("scan")}
     health["state"], health["reasons"] = system_state(health)
+    if _marker(path).exists():      # the file still holds an older, possibly healthy, result
+        health["scan"] = {"state": "failed", "reasons": [UNSAVED_REASON]}
+        health["state"], health["reasons"] = "failed", [UNSAVED_REASON]
     return health
 
 
@@ -106,7 +116,8 @@ def record_run(*, path: Path | None = None, now: datetime | None = None, scan: d
                alert: dict | None = None) -> dict:
     """Append `now` to the heartbeat history, trim, save, and return the health
     computed BEFORE this run was recorded (so 'gap since last run' reflects the
-    real elapsed drop). Best-effort: a write failure returns health and moves on.
+    real elapsed drop). A write failure RAISES ``OSError``: the file then still holds the last
+    run's result, so the caller must say so. A marker makes this run's readers see "failed".
     ``scan`` is ``scan_health.judge``'s verdict: a failed run is written down but not stamped, so
     coverage drops and the hour's backup run tries again. ``alert`` is what was last told to the owner."""
     path = path or HEARTBEAT_PATH
@@ -119,11 +130,19 @@ def record_run(*, path: Path | None = None, now: datetime | None = None, scan: d
     health["state"], health["reasons"] = system_state(health)
     extra = {"scan": scan, "alert": alert or {}} if scan else {}
     history = history[-_KEEP:]
+    tmp = path.with_name(path.name + ".tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"history": history, **extra}, indent=0))
+        tmp.write_text(json.dumps({"history": history, **extra}, indent=0))
+        os.replace(tmp, path)          # never leave half a file behind
     except OSError:
-        pass
+        for step in (lambda: tmp.unlink(missing_ok=True), lambda: _marker(path).touch()):
+            try:
+                step()
+            except OSError:
+                pass
+        raise
+    _marker(path).unlink(missing_ok=True)
     return health
 
 

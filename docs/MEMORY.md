@@ -3340,3 +3340,11 @@ Owner directive; plan and preregistration in `docs/VECTOR_RECOVERY_RESEARCH_PLAN
   High, but not special. On 1h/4h vector bodies are recovered slightly less often.
 - Trading the rejection at 25/50/75/100% (1 ATR stop and target) loses after fees and matches controls.
 - Only lead: 1d 25%→50%, +2.2 points (n=584, thin cells), not tradable as tested. Nothing wired live.
+
+### §123 follow-up (2026-12-28, independent review, before #159 merged)
+- A failed heartbeat write was swallowed, leaving the last healthy result readable. `record_run` now writes
+  atomically and raises; the run alerts, exits 1, leaves a marker so same-run readers see "failed", and the job
+  fails **after** the journal is committed. A write that fails cannot correct the copy already on GitHub; the job
+  failure and its alert cover that.
+- Both `journal-check` calls shared one name, so one could be missing unseen. Each now has its own `--step`.
+- A one-line `run:` containing ": " broke the workflow YAML in this fix; `test_workflows_are_valid_yaml` guards it.
