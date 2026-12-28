@@ -3217,3 +3217,9 @@ reached their limit in it. 37 of those were recorded as cancelled and would have
 The misses are mostly winners, because an order that fills and runs at once never comes back to its limit.
 Changing how fills are recorded changes the track record, so it is the owner's call (CROSSROADS X10).
 **Lesson:** a mark needs a position; check `filled_at` before quoting any R.
+
+## §119 · Market entry against waiting for the pullback, with equal fees (2026-12-28)
+Owner asked why paper trades wait for a fill instead of taking the market price. §42 tested it with cheaper fees for limit
+orders, so `scripts/market_entry_study.py` reran it under current rules with the same 0.09% for both. Rule fixed first.
+Market entry lost in every window, and every total-R range excluded zero: live coins 2019-22 +886R vs +1325R, 2022-24 -143R vs
++108R, 2024-06+ +135R vs +549R (average +0.015R vs +0.065R a trade); unseen coins -304R vs +975R. Keep the 0.25 ATR pullback.
