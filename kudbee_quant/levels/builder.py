@@ -68,6 +68,24 @@ def _round_step(price: pd.Series) -> pd.Series:
     return np.power(10.0, np.floor(np.log10(safe)) - 1)
 
 
+def _once_seen(value: pd.Series, seen: pd.Series, day: pd.Series) -> pd.Series:
+    """Hide a day-wide value on the bars before the first bar it was read from (§125)."""
+    return value.where(seen.astype(int).groupby(day).cummax().astype(bool))
+
+
+def _prior_period_mean(bars: pd.DataFrame, period: str, n: int) -> pd.Series:
+    """Mean high-low of the last ``n`` periods before each period. The first one is left out when the
+    data starts well inside it: its range is too small and used to drag the average down (§125).
+    Judged from the start of the data alone, so later bars cannot change the answer."""
+    g = bars.groupby(period).agg(_h=("high", "max"), _l=("low", "min"))
+    rng = g["_h"] - g["_l"]
+    first = pd.to_datetime(bars["timestamp"].iloc[0], utc=True).tz_convert(NY).tz_localize(None)
+    freq = "W" if period == "_week_id" else "M"
+    if first - first.to_period(freq).start_time > pd.Timedelta("2D"):
+        rng.iloc[0] = np.nan
+    return rng.rolling(n, min_periods=1).mean().shift(1)
+
+
 def range_stats(df: pd.DataFrame, adr_n: int = 14, awr_n: int = 8, amr_n: int = 6) -> dict:
     """Summary range statistics (ADR/AWR/AMR) over the sample, for reporting."""
     out = build_features(df)
@@ -110,9 +128,7 @@ def build_levels(df: pd.DataFrame, adr_n: int = 14, awr_n: int = 8, amr_n: int =
     out["adr_high"] = out["daily_open"] + out["adr"]
     out["adr_low"] = out["daily_open"] - out["adr"]
     out["_week_id"] = ny.dt.tz_localize(None).dt.to_period("W").astype(str)
-    wk = out.groupby("_week_id").agg(_wh=("high", "max"), _wl=("low", "min"))
-    wk["_wr"] = (wk["_wh"] - wk["_wl"]).shift(1).rolling(awr_n, min_periods=1).mean()
-    out["awr"] = out["_week_id"].map(wk["_wr"]).astype(float)
+    out["awr"] = out["_week_id"].map(_prior_period_mean(out, "_week_id", awr_n)).astype(float)
     out["awr_high"] = out["weekly_open"] + out["awr"]
     out["awr_low"] = out["weekly_open"] - out["awr"]
 
@@ -125,14 +141,16 @@ def build_levels(df: pd.DataFrame, adr_n: int = 14, awr_n: int = 8, amr_n: int =
     wk_lo = out.groupby("_week_id")["low"].cummin()
     out["pct_awr_used"] = ((wk_hi - wk_lo) / out["awr"]).replace([np.inf, -np.inf], np.nan)
 
-    # Session opens and prior-session NY high/low.
-    out["ny_open"] = out.where(out["session"] == "ny").groupby(out["ny_date"])["open"].transform("first")
-    out["asian_open"] = out.where(out["session"] == "asian").groupby(out["ny_date"])["open"].transform("first")
+    # Session opens (only from the session's first bar on) and the prior NY session's high/low.
+    for name in ("ny", "asian"):
+        inside = out["session"] == name
+        first = out["open"].where(inside).groupby(out["ny_date"]).transform("first")
+        out[f"{name}_open"] = _once_seen(first, inside, out["ny_date"])
     ny_sess = out[out["session"] == "ny"].groupby("ny_date").agg(_h=("high", "max"), _l=("low", "min"))
-    ny_sess["prior_ny_high"] = ny_sess["_h"].shift(1)
-    ny_sess["prior_ny_low"] = ny_sess["_l"].shift(1)
-    out["prior_ny_high"] = out["ny_date"].map(ny_sess["prior_ny_high"]).astype(float)
-    out["prior_ny_low"] = out["ny_date"].map(ny_sess["prior_ny_low"]).astype(float)
+    # Looked up over every date, so the hours before today's NY open already read yesterday's session.
+    days = pd.Index(sorted(out["ny_date"].unique()))
+    for col, src in (("prior_ny_high", "_h"), ("prior_ny_low", "_l")):
+        out[col] = out["ny_date"].map(ny_sess[src].reindex(days).ffill().shift(1)).astype(float)
 
     # Brinks box: the 1h pre-London window (08:00-09:00 UTC, the documented EU
     # Brinks box). Configurable/approximate — exact TR timings are community-
@@ -140,8 +158,9 @@ def build_levels(df: pd.DataFrame, adr_n: int = 14, awr_n: int = 8, amr_n: int =
     utc_hour = pd.to_datetime(out["timestamp"], utc=True).dt.hour
     in_brinks = (utc_hour >= 8) & (utc_hour < 9)
     brinks = out[in_brinks].groupby("ny_date").agg(_bh=("high", "max"), _bl=("low", "min"))
-    out["brinks_high"] = out["ny_date"].map(brinks["_bh"]).astype(float)
-    out["brinks_low"] = out["ny_date"].map(brinks["_bl"]).astype(float)
+    # A New York date starts at 04:00/05:00 UTC, before the 08:00 UTC box: hide it until then.
+    out["brinks_high"] = _once_seen(out["ny_date"].map(brinks["_bh"]).astype(float), in_brinks, out["ny_date"])
+    out["brinks_low"] = _once_seen(out["ny_date"].map(brinks["_bl"]).astype(float), in_brinks, out["ny_date"])
 
     # NEW YORK Brinks box: the 08:00-09:00 NY accumulation window the desk marks the
     # day's open against (MM load liquidity here before the ~09:50 run). CAUSAL — only
@@ -209,15 +228,15 @@ def build_levels(df: pd.DataFrame, adr_n: int = 14, awr_n: int = 8, amr_n: int =
     # Prior-day color (drives the TR day-projection): +1 green / -1 red, from the
     # PRIOR completed full NY day's open->close. Stub days inherit the last full
     # day's prior color (mirrors the pivot fallback). No current-day data used.
-    color_prior = np.sign(fd["_dc"].shift(1) - fd["_do"].shift(1))
-    out["prev_day_color"] = out["ny_date"].map(
-        color_prior.reindex(dd.index).ffill()).astype(float)
+    # Like the pivots: a day that is not full yet takes the last full day's OWN colour. It used to take
+    # that day's prior colour, so for the first half of every day this read two days back (§125).
+    color = (np.sign(fd["_dc"].shift(1) - fd["_do"].shift(1)).reindex(dd.index).ffill()
+             .where(full_day, np.sign(fd["_dc"] - fd["_do"]).reindex(dd.index).ffill()))
+    out["prev_day_color"] = out["ny_date"].map(color).astype(float)
 
     # AMR (Average Monthly Range) band — the monthly analogue of AWR. Lagged one
     # month (shift(1)) so the current month's own range never feeds its own band.
-    mo = out.groupby("_month_id").agg(_mh=("high", "max"), _ml=("low", "min"))
-    mo["_mr"] = (mo["_mh"] - mo["_ml"]).shift(1).rolling(amr_n, min_periods=1).mean()
-    out["amr"] = out["_month_id"].map(mo["_mr"]).astype(float)
+    out["amr"] = out["_month_id"].map(_prior_period_mean(out, "_month_id", amr_n)).astype(float)
     out["amr_high"] = out["monthly_open"] + out["amr"]
     out["amr_low"] = out["monthly_open"] - out["amr"]
 

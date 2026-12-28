@@ -46,7 +46,7 @@ _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "scripts"))  # reuse the validated universe/windows
 
 from kudbee_quant.backtest.bracket import _summarize, bracket_backtest  # noqa: E402
-from kudbee_quant.backtest.resolver import resolve_bracket  # noqa: E402
+from kudbee_quant.backtest.resolver import resolve_bracket, stopped_on_fill  # noqa: E402
 from kudbee_quant.config.validated_defaults import (  # noqa: E402
     ENTRY_WINDOW, FEE_PCT, MAX_BARS, MIN_PCT, RETRACE_ATR, STOP_ATR, TARGET_R,
     TREND_FILTER,
@@ -158,7 +158,9 @@ def paired_trades(df: pd.DataFrame, signal: pd.Series, mults: list[float]) -> li
                 entry_bar = j
                 break
         if entry_bar is None:
-            continue  # retrace never came; signal missed (realistic)
+            # The order rested the whole window. Skipping it as if it had never been placed uses hindsight (§125).
+            busy_until = t + ENTRY_WINDOW
+            continue
         entry = limit
         stop = entry - direction * sd
         target = entry + direction * sd * TARGET_R
@@ -166,6 +168,10 @@ def paired_trades(df: pd.DataFrame, signal: pd.Series, mults: list[float]) -> li
         hi = high[entry_bar + 1:end + 1]
         lo = low[entry_bar + 1:end + 1]
         cl = close[entry_bar + 1:end + 1]
+        first = entry_bar + 1
+        if stopped_on_fill(direction, stop, high, low, entry_bar):     # §125, as in bracket_backtest
+            hi = lo = cl = np.array([stop])
+            first = entry_bar
 
         # BASELINE — bank half @1R, BE, ride to 3R (shared resolver, partial path)
         tp1 = entry + direction * sd * 1.0
@@ -177,7 +183,7 @@ def paired_trades(df: pd.DataFrame, signal: pd.Series, mults: list[float]) -> li
             exit_b = end
         else:
             gross_b = ob.outcome_r
-            exit_b = entry_bar + 1 + ob.exit_offset
+            exit_b = first + ob.exit_offset
         cost_b = FEE * entry / sd * (1 + 0.5 * 0.5)   # extra half round-trip on the TP1 fraction
         row = {"gross_b": float(gross_b), "net_b": float(gross_b - cost_b)}
 

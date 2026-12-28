@@ -27,7 +27,7 @@ sys.path.insert(0, str(_REPO))
 sys.path.insert(0, str(_REPO / "research"))
 sys.path.insert(0, str(_REPO / "scripts"))
 
-from kudbee_quant.backtest.resolver import resolve_bracket  # noqa: E402
+from kudbee_quant.backtest.resolver import resolve_bracket, stopped_on_fill  # noqa: E402
 from kudbee_quant.config.validated_defaults import (  # noqa: E402
     FEE_PCT,
     MAX_BARS,
@@ -75,6 +75,8 @@ def ema800_trades(df: pd.DataFrame, signal: pd.Series) -> list[dict]:
                 entry_bar = j
                 break
         if entry_bar is None:
+            # The order rested the whole window. Skipping it as if it had never been placed uses hindsight (§125).
+            busy_until = t + ENTRY_WINDOW
             continue
         entry = limit
         stop = entry - direction * sd
@@ -83,6 +85,10 @@ def ema800_trades(df: pd.DataFrame, signal: pd.Series) -> list[dict]:
         hi = high[entry_bar + 1:end + 1]
         lo = low[entry_bar + 1:end + 1]
         cl = close[entry_bar + 1:end + 1]
+        first = entry_bar + 1
+        if stopped_on_fill(direction, stop, high, low, entry_bar):     # §125, as in bracket_backtest
+            hi = lo = cl = np.array([stop])
+            first = entry_bar
 
         tp1 = entry + direction * sd * 1.0
         ob = resolve_bracket(direction, entry, stop, target, sd, TARGET_R, hi, lo, cl,
@@ -93,7 +99,7 @@ def ema800_trades(df: pd.DataFrame, signal: pd.Series) -> list[dict]:
             exit_b = end
         else:
             gross = ob.outcome_r
-            exit_b = entry_bar + 1 + ob.exit_offset
+            exit_b = first + ob.exit_offset
         cost = FEE * entry / sd * (1 + 0.5 * 0.5)
 
         e = ema[t]

@@ -34,7 +34,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .resolver import resolve_bracket
+from .resolver import resolve_bracket, stopped_on_fill
 
 # Measured live fee rates (MEMORY §25). Maker side is an assumption pending a real
 # limit-fill confirmation; taker side is verified on 5 live BTCC fills.
@@ -55,20 +55,24 @@ def _classify_exit(outcome_r: float, target_r: float) -> str:
 
 
 def _resolve_and_cost(direction, entry, entry_side, sd, target_r, max_bars,
-                      high, low, close, entry_bar, n, taker_side, maker_side):
+                      high, low, close, entry_bar, n, taker_side, maker_side, at_open):
     """Walk the trade forward via the shared resolver and apply per-leg fees."""
     stop = entry - direction * sd
     target = entry + direction * sd * target_r
     end = min(entry_bar + max_bars, n - 1)
+    # A market order at the open owns its whole entry candle. A limit does not (only its stop counts).
+    first = entry_bar if at_open else entry_bar + 1
     out = resolve_bracket(direction, entry, stop, target, sd, target_r,
-                          high[entry_bar + 1:end + 1], low[entry_bar + 1:end + 1],
-                          close[entry_bar + 1:end + 1], force_close_at_end=True)
-    if out.exit_offset is None:        # no bars after entry -> mark to close at entry bar
+                          high[first:end + 1], low[first:end + 1],
+                          close[first:end + 1], force_close_at_end=True)
+    if not at_open and stopped_on_fill(direction, stop, high, low, entry_bar):
+        gross, exit_bar, exit_type = -1.0, entry_bar, _classify_exit(-1.0, target_r)
+    elif out.exit_offset is None:        # no bars after entry -> mark to close at entry bar
         gross = direction * (close[end] - entry) / sd
         exit_bar, exit_type = end, "time"
     else:
         gross = out.outcome_r
-        exit_bar = entry_bar + 1 + out.exit_offset
+        exit_bar = first + out.exit_offset
         exit_type = _classify_exit(gross, target_r)
     exit_side = taker_side if exit_type in _TAKER_EXITS else maker_side
     cost = (entry_side + exit_side) * entry / sd
@@ -86,9 +90,9 @@ def run_variant(df: pd.DataFrame, signal, *, mode: str, stop_atr: float = 1.5,
     Returns {"trades": [...], "attempts": [...]}. Each attempt is a non-busy signal
     the variant tried to enter (with a ``filled`` flag); each trade is a filled
     attempt with its net/gross R, cost, and exit type. ``start_idx`` skips warmup
-    bars (signals before the OOS window start). Non-overlap by default: a cancelled
-    maker attempt does NOT block later signals (it never tied up capital), but a
-    filled trade does until it exits.
+    bars (signals before the OOS window start). Non-overlap by default: a resting
+    order blocks later signals for its whole window even if it never fills (nobody
+    knows that in advance, §125), and a filled trade does until it exits.
     """
     need = {"open", "high", "low", "close", "atr"}
     if not need <= set(df.columns):
@@ -136,9 +140,12 @@ def run_variant(df: pd.DataFrame, signal, *, mode: str, stop_atr: float = 1.5,
 
         attempts.append({"t": int(t), "direction": float(direction), "filled": bool(filled)})
         if not filled:
+            if not allow_overlap:                 # it rested the whole window; knowing otherwise is hindsight (§125)
+                busy_until = t + entry_window
             continue
         rec = _resolve_and_cost(direction, entry, entry_side, sd, target_r, max_bars,
-                                high, low, close, entry_bar, n, taker_side, maker_side)
+                                high, low, close, entry_bar, n, taker_side, maker_side,
+                                at_open=entry_side == taker_side and mode != "maker_retrace")
         rec.update({"t": int(t), "entry_bar": int(entry_bar), "direction": float(direction),
                     "entry_side": float(entry_side)})
         trades.append(rec)
@@ -179,7 +186,8 @@ def adverse_selection(df: pd.DataFrame, signal, *, stop_atr: float = 1.5,
         if not np.isfinite(sd) or sd <= 0:
             continue
         rec = _resolve_and_cost(direction, op[t + 1], taker_side, sd, target_r, max_bars,
-                                high, low, close, t + 1, n, taker_side, maker_side)
+                                high, low, close, t + 1, n, taker_side, maker_side,
+                                at_open=True)
         rec.update({"t": int(t), "direction": float(direction)})
         recs.append(rec)
     return recs

@@ -16,7 +16,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from .resolver import resolve_bracket
+from .resolver import resolve_bracket, stopped_on_fill
 
 
 @dataclass(frozen=True)
@@ -158,7 +158,9 @@ def bracket_backtest(
                     entry_bar = j
                     break
             if entry_bar is None:
-                continue  # retrace never came; signal missed (realistic)
+                # The order rested the whole window: skipping it as if never placed uses hindsight (§125).
+                busy_until = t + entry_window
+                continue
             entry = limit
         stop = entry - direction * sd
         if tp_arr is None:
@@ -172,7 +174,10 @@ def bracket_backtest(
                 continue
         target = entry + direction * sd * tr_t  # == tgt when tp_arr is set
         end = min(entry_bar + max_bars, n - 1)
-        if tp1_r is None:
+        if limit_retrace_atr is not None and stopped_on_fill(direction, stop, high, low, entry_bar):
+            outcome, exit_j, _detail = -1.0, entry_bar, None
+            extra_exit = 0.0 if tp1_r is None else tp1_frac + (tp2_frac if tp2_r is not None else 0.0)
+        elif tp1_r is None:
             outcome, exit_j = _resolve_full(direction, entry, stop, target, sd,
                                             tr_t, high, low, close, entry_bar, end,
                                             atr_at_entry=atr[t], trailing_atr=trailing_atr,
@@ -250,19 +255,23 @@ def bracket_excursions(
                 if (direction > 0 and low[j] <= limit) or (direction < 0 and high[j] >= limit):
                     entry_bar = j; break
             if entry_bar is None:
+                # The order rested the whole window: skipping it as if never placed uses hindsight (§125).
+                busy_until = t + entry_window
                 continue
             entry = limit
         stop = entry - direction * sd
         end = min(entry_bar + max_bars, n - 1)
         mfe = 0.0; mae = 0.0; stopped = False; exit_j = end
+        if limit_retrace_atr is not None and stopped_on_fill(direction, stop, high, low, entry_bar):
+            mae, stopped, exit_j, end = -1.0, True, entry_bar, entry_bar
         for j in range(entry_bar + 1, end + 1):
             fav = direction * (high[j] - entry) / sd if direction > 0 else direction * (low[j] - entry) / sd
             adv = direction * (low[j] - entry) / sd if direction > 0 else direction * (high[j] - entry) / sd
-            mfe = max(mfe, fav)
             mae = min(mae, adv)
             hit_stop = (low[j] <= stop) if direction > 0 else (high[j] >= stop)
-            if hit_stop:
+            if hit_stop:        # stop first: the stop candle's favourable move cannot be banked
                 stopped = True; exit_j = j; mae = min(mae, -1.0); break
+            mfe = max(mfe, fav)
         rows.append({"entry_bar": int(entry_bar), "direction": direction,
                      "mfe_r": float(mfe), "mae_r": float(mae), "stopped": stopped})
         busy_until = exit_j
