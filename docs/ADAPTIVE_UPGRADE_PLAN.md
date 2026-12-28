@@ -105,6 +105,11 @@ Market Intelligence and Quant Researcher are new. One weekly researcher note is 
 | AI desk | DeepSeek, stops at the monthly cap | $0 now, up to $2 a month once a key is added |
 | Database (Phase 7) | A free Postgres tier should fit a few MB. Check its limits before choosing | $0 planned, owner's yes before anything paid |
 
+## First Phase 2 result (2026-12-28, MEMORY §122)
+Choosing coins by the hour's volume lost money in both periods, as did relative volume, volatility and a hybrid list. The fixed
+ten made money in both. The scanner is still worth building as a way to **reject**: a sudden volume spike on a coin outside the
+steady list is evidence against a trade. The only lead is a steady list by 90-day volume. It matches the fixed ten without beating them.
+
 ## Decisions recorded
 - New rules apply to new orders only. Old results are never rewritten; the corrected view is a separate study.
 - Universe selection stays research. Its pass rule was written in the script before the first run (MEMORY §122).

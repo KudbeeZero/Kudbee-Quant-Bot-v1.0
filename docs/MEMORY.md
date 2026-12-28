@@ -3249,3 +3249,27 @@ both books -51.4R recorded, +8.7R with first-hour fills only, **-5.4R with every
 trend -2.2R to +31.3R. Difference +46.0R, 95% -2.3 to +96.9, so not a proven improvement in the record.
 **Correction to §118:** its "+4.4R with those fills" counted only the errors that hid winners. Quote -5.4R instead.
 **Lesson:** when fixing a measurement error that helps, look for the ones that hurt before quoting a new total.
+
+## §122 · Picking coins by the hour's volume: rejected (2026-12-28)
+Owner asked for it. `scripts/adaptive_universe_study.py`, pass rule written before the first run. Same live rules for every group; coins
+chosen at each hourly close from closed candles only; 564 USDT coins, delisted ones included, stablecoins, currencies, metals,
+leveraged and stock tokens left out. Average net R per trade, 0.09% a round trip:
+
+| Group | 2022-09 to 2024-05 | 2024-06 to 2026-12 |
+|---|---|---|
+| Fixed ten (live) | +0.022 (+128R) | +0.063 (+532R) |
+| Top 10 by the hour's volume | -0.062 (-835R) | -0.026 (-419R) |
+| Top 20 | -0.059 (-1432R) | -0.028 (-870R) |
+| Top 40 | -0.035 (-1465R) | -0.018 (-1007R) |
+| Most volume against own history | -0.034 (-410R) | -0.020 (-346R) |
+| Most volatile | -0.043 (-308R) | -0.056 (-563R) |
+| Fixed ten plus top 10 | -0.051 (-774R) | -0.011 (-209R) |
+
+All six fail. In 2024-06+ every group is worse than the fixed ten with a 95% range below zero, and wider spreads make it worse.
+Inside "top 10", trades on our ten coins still made money (+0.057 later period) and the newcomers lost (-0.071).
+**Hindsight check, added after the first run, so not a tested candidate:** our ten were chosen knowing they survived. Ten coins picked daily by
+90-day volume, which could have been done at the time, made +0.006 and +0.079; not different from the fixed ten in either period.
+So the ten are not just lucky picks, and the useful trait looks like steady volume, not a busy hour.
+Limits: totals add every trade at equal risk with no cap on open trades, so they rank groups and do not forecast an
+account. Real spreads are not in the data; 0.20% a round trip stands in for them.
+**Lesson:** a volume spike picks out coins that are mid-move or in the news, which is where a pullback entry does worst.
