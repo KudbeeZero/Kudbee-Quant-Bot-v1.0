@@ -3384,3 +3384,7 @@ page `vector-lab.html`, code `signals/vector_events.py` (research only; a test s
   up to 30 minutes. Found only after the preregistered result, so labelled as added later.
 - Prospective window from 2026-12-29 00:00 UTC, evaluated once, not before 2027-06-29. No strategy change before that,
   and only with owner sign-off.
+
+## §131 · Telegram "cancelled" alerts explain themselves (2026-12-28)
+- A cancelled trade is a limit the price never reached inside its fill window (12 h core, 6 h in the lab). No position opened; 0R, not a loss. The batched alert now says so on the line and in a footnote, after the owner could not tell why it read "cancelled" with +0.00R.
+- Test: `tests/test_agent_brief.py::test_cancelled_trades_say_why_they_are_not_losses`.
