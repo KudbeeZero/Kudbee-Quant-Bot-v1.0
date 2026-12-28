@@ -13,7 +13,7 @@ sample size), 2 informative.
 - **Speed (V08):** after 50%, vector bodies reach 75% *less* often than matched ordinary bodies, fast, slow or
   accelerating alike.
 - **Trading the setups (V06, V07, V09 to V17):** differences from ordinary candles are a few hundredths of R, and
-  net results are negative on 5m, 15m and 1h.
+  every trading test from 5m to 4h lost after fees. Five daily tests ended positive, none of them significant.
 - **Informative (V14b):** a first touch of a fresh fair value gap did better than a return to a used one by about
   0.02 to 0.03R on 5m and 15m, in every year. Both still lose after fees. This is not about vector candles, and it is
   not the same thing as the live `v_fvg` vote, so it changes nothing. It is a reason to test that vote on its own.
