@@ -13,7 +13,7 @@ import re
 import time
 from typing import TYPE_CHECKING
 
-from .explain import factor_lines, hourly_detail, zone_line
+from .explain import NO_TARGET, factor_lines, hourly_detail, target_text, zone_line
 from .telegram import send_telegram, telegram_enabled
 
 if TYPE_CHECKING:  # type-only import; no runtime cost / cycle
@@ -599,7 +599,9 @@ def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
             "",
             f"Entry    ${_g(entry)}",
             f"Stop     ${_g(stop)}   ← 1R if wrong",
-            f"Target   ${_g(target)}   ← {rtxt} if right",
+            (f"Target   ${_g(target)}   ← {rtxt} if right"
+             if target_text(entry, target, 1.0 if side == "LONG" else -1.0) != NO_TARGET
+             else "Target   none   ← exits after 72 bars"),
         ]
         why = _why_fired(trade.get("note"), trade.get("setup"))
         if why:

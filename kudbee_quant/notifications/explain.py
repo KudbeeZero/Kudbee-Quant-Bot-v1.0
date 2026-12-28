@@ -60,7 +60,7 @@ def trade_detail(p, unrealized_r: float | None = None, vectors: list[str] | None
     lines = [f"[{p.id}] {p.symbol} {'LONG' if long else 'SHORT'} {p.timeframe} — {p.status}"]
     if p.status == "open" and unrealized_r is not None:
         lines.append(f"Now: {unrealized_r:+.2f}R")
-    lines.append(f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {p.target:.6g}")
+    lines.append(f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction)}")
     if risk:
         lines.append(f"Risk {risk / p.entry:.2%} of price | Reward {abs(p.target - p.entry) / risk:.1f}R")
     if p.signal_price:
@@ -80,6 +80,19 @@ def trade_detail(p, unrealized_r: float | None = None, vectors: list[str] | None
     if vectors:
         lines += ["Nearby vectors:", *vectors]
     return "\n".join(lines)
+
+
+NO_TARGET = "none, exits after 72 bars"
+
+
+def target_text(entry: float, target: float | None, direction: float) -> str:
+    """The target as a price, or 'none' when it is not a real price on the profit side of entry.
+
+    The let-run book has no profit cap: its stored 99R placeholder can sit below the entry
+    for a short (or above it for a long), which reads as a nonsense price."""
+    if target is None or target <= 0 or (target - entry) * direction <= 0:
+        return NO_TARGET
+    return f"{target:.6g}"
 
 
 HOURLY_NOTES = [
@@ -103,7 +116,7 @@ def hourly_detail(trades, unrealized: dict, hour: int) -> str:
         r = unrealized.get(p.id)
         state = f"{r:+.2f}R" if p.status == "open" and r is not None else p.status
         lines += ["", f"{p.symbol} {'LONG' if p.direction > 0 else 'SHORT'} · {state} · {p.setup} [{p.id}]",
-                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {p.target:.6g}",
+                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction)}",
                   *factor_lines(p.factors, p.direction)]
         if (z := zone_line(p.zone_ahead)):
             lines.append(z)
