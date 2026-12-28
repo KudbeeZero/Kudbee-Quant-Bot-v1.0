@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T14:03:32+00:00",
+ "generated_utc": "2026-12-28T15:03:27+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -319,14 +319,14 @@
   }
  },
  "test_book_let_winners_run": {
-  "closed": 10,
-  "unique_signals": 10,
-  "wins": 0,
-  "win_rate": 0.0,
-  "total_r_after_fees": -10.81,
-  "avg_r_after_fees": -1.081,
-  "total_r_before_fees": -10.0,
-  "avg_r_before_fees": -1.0,
+  "closed": 11,
+  "unique_signals": 11,
+  "wins": 1,
+  "win_rate": 0.091,
+  "total_r_after_fees": -6.97,
+  "avg_r_after_fees": -0.634,
+  "total_r_before_fees": -6.1,
+  "avg_r_before_fees": -0.555,
   "active": 9
  },
  "test_book_no_zone_ahead": {
@@ -338,7 +338,7 @@
   "avg_r_after_fees": -1.088,
   "total_r_before_fees": -6.0,
   "avg_r_before_fees": -1.0,
-  "active": 4
+  "active": 5
  },
  "active_trades": [
   {
@@ -617,13 +617,31 @@
    "side": "short",
    "book": "trend(_cts)",
    "confluence_pct": "60",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2026-12-28T14:03:15.318107+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-28T14:11:00+00:00",
    "closed_utc": null,
    "entry": 5.597875,
    "stop": 5.669125,
    "target": 5.384125,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
+  },
+  {
+   "id": "e31f12c6",
+   "symbol": "AVAXUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-28T15:02:50.336000+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 5.587982142857142,
+   "stop": 5.6598749999999995,
+   "target": 5.372303571428571,
    "result_r_before_fees": null,
    "result_r_after_fees": null,
    "zone_ahead": false,
@@ -993,7 +1011,7 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-28T14:03:31.865548+00:00",
+  "last_scan_utc": "2026-12-28T15:03:26.699931+00:00",
   "hours_scanned_last_24": 24,
   "hours_scanned_last_72": 72
  },
