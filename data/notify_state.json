@@ -1,12 +1,32 @@
 {
   "agg": {
     "losers": 0,
-    "n": 6,
-    "unrealized_r": 5.8068,
+    "n": 7,
+    "unrealized_r": 5.5671,
     "winners": 5
   },
-  "sent_at": "2026-12-28T00:02:52.780151+00:00",
+  "sent_at": "2026-12-28T02:03:25.854509+00:00",
   "trades": {
+    "05f6d507": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "AVAXUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    },
+    "0885ecb3": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "AVAXUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    },
     "1334b77f": {
       "dl_soon": false,
       "health": "healthy",
@@ -15,7 +35,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9244604316546822
+      "ur": 1.3848920863309397
     },
     "47b26f6b": {
       "dl_soon": false,
@@ -25,17 +45,17 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.5123456790123525
+      "ur": 0.7427983539094722
     },
     "5249c329": {
       "dl_soon": false,
-      "health": "pending",
+      "health": "healthy",
       "status": "pending",
       "stop_touched": false,
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.7592592592592514
     },
     "6d03fc09": {
       "dl_soon": false,
@@ -45,7 +65,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.491397849462364
+      "ur": 1.5516129032258066
     },
     "8164c24b": {
       "dl_soon": false,
@@ -55,17 +75,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9181427804616253
-    },
-    "c13c0f98": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "XRPUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 1.96046046046047
+      "ur": 1.128556092324215
     }
   }
 }
