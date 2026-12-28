@@ -147,9 +147,12 @@
         a 0.09% round-trip fee unless a chart says otherwise. For what the bot has
         actually recorded, see the <a href="live-signals.html">track record</a>,
         which can look much worse than a backtest.</p>
-      <p><strong>Correction, 28 December 2026: these charts read too high.</strong> The backtester behind them
-        skipped an order that never filled as if it knew that in advance. Without that hindsight, the live rules on
-        the ten coins averaged about zero from late 2022 to December 2026, after fees.</p>
+      <p><strong>Correction, 28 December 2026.</strong> Earlier charts read too high: the backtester skipped an
+        order that never filled as if it knew that in advance. These were rebuilt without that hindsight
+        (<a href="docs/research/lab_data_2026-12-26_superseded.js">previous figures</a>). They still leave out the
+        bot's Friday and Monday pauses; with every live rule applied, the ten coins averaged about zero from late
+        2022 to December 2026, after fees. The first tile below covers only the latest 300 trades, a short stretch;
+        the average over every trade in these charts is far lower (the "both combined" figure further down).</p>
     </section>
 
     <a href="leverage-report.html" style="display:block;margin:0 0 26px;padding:24px 26px;border-radius:16px;background:linear-gradient(180deg,rgba(232,132,44,.10),rgba(255,255,255,.03));border:1px solid rgba(232,132,44,.35);transition:border-color .2s;">
@@ -168,8 +171,8 @@
     <section class="panel">
       <h2>$100 over 300 trades — sizing is everything</h2>
       <p class="sub">The exact same 300 most-recent trades — the only thing that
-        changes is how much you bet per trade. At 10× full notional the account is
-        wiped out regardless of edge: variance ruins you before any edge can pay.
+        changes is how much you bet per trade. At 10× full notional the account lost
+        more than 99% of its value from a high at one point. Where it ends depends on the luck of the order, not on skill.
         Sizing decides whether you survive long enough to find out what your edge
         even is. Note the log scale.</p>
       <div class="chart-wrap"><div id="chart-equity"></div></div>

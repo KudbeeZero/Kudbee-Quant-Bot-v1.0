@@ -3348,3 +3348,11 @@ Owner directive; plan and preregistration in `docs/VECTOR_RECOVERY_RESEARCH_PLAN
   failure and its alert cover that.
 - Both `journal-check` calls shared one name, so one could be missing unseen. Each now has its own `--step`.
 - A one-line `run:` containing ": " broke the workflow YAML in this fix; `test_workflows_are_valid_yaml` guards it.
+
+## §127 · Public reports audited after #159 (2026-12-28)
+- Lab charts rebuilt with all 10 coins and 6 stocks; `generate_lab_data.py` now stops if any symbol fails (an
+  earlier attempt silently had 3 of 6 stocks). Previous data: `docs/research/lab_data_2026-12-26_superseded.js`.
+  All 1,476 trades +0.038R (was +0.100R); the latest-300 tile reads +0.22R, a short stretch. Stocks are negative
+  at 0.09%. The charts still omit the live pauses and the from-order deadline (lab.html says so).
+- `leverage-report.html` (June brief): correction notice. Recorded before #157/#158; its "maker fills measured"
+  claim is the paper journal's touch assumption. Not rerun.

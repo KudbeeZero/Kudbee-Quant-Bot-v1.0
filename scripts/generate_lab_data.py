@@ -1,5 +1,6 @@
 """Generate REAL chart data (assets/js/lab-data.js) from the live engine."""
 import json
+import time
 from datetime import date, timezone, datetime
 import numpy as np
 import pandas as pd
@@ -18,10 +19,14 @@ STOCKS=["yahoo:SPY","yahoo:AAPL","yahoo:NVDA","yahoo:MSFT","yahoo:TSLA","yahoo:A
 INT="1h"; LIM=4000; STOP=1.5; TR=3.0; RETR=0.25; MINPCT=0.5; FEE=TAKER_FEE_PCT  # the fee the journal and track record charge
 
 def frames(specs):
+    """Every symbol or nothing: a chart built on part of the list would not be the chart it says it is."""
     out={}
     for s in specs:
-        try: out[s]=build_levels(load_ohlcv(s,interval=INT,limit=LIM))
-        except Exception as e: print("skip",s,str(e)[:40])
+        for wait in (0,5,15,30):
+            time.sleep(wait)
+            try: out[s]=build_levels(load_ohlcv(s,interval=INT,limit=LIM)); break
+            except Exception as e: print("retry",s,str(e)[:40])
+        else: raise SystemExit(f"could not load {s}: charts left as they were")
     return out
 
 print("loading crypto..."); FC=frames(CRYPTO)
