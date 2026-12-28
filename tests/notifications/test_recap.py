@@ -10,8 +10,8 @@ from kudbee_quant.notifications.recap import (
 _NOW = datetime(2026, 6, 30, 5, 0, tzinfo=timezone.utc)
 
 
-def _p(symbol, r, resolved_at, status="hit"):
-    return SimpleNamespace(symbol=symbol, status=status, outcome_r=r,
+def _p(symbol, r, resolved_at, status="hit", setup="confluence_r_50pct_tf"):
+    return SimpleNamespace(symbol=symbol, status=status, outcome_r=r, setup=setup,
                            resolved_at=resolved_at, created_at=resolved_at)
 
 
@@ -84,3 +84,15 @@ def test_recap_command(monkeypatch):
     import kudbee_quant.telegram_commands as tc
     out = tc.cmd_recap("/recap", _journal())
     assert "WEEKLY RECAP" in out
+
+
+def test_recaps_leave_the_test_books_out(monkeypatch):
+    _net_is_gross(monkeypatch)
+    journal = _journal()
+    for tag in ("_run", "_zc"):
+        journal.predictions.append(_p("LINKUSDT", -5.0, "2026-06-29T09:00:00+00:00",
+                                      status="miss", setup="confluence_r_50pct_tf" + tag))
+    assert "Net R:      +6.50R" in format_weekly_recap(journal, now=_NOW)
+    daily = format_daily_recap(journal, now=_NOW)
+    assert "Yesterday: +0.00R  (0W/0L, 0 trades)" in daily
+    assert "Rolling 7d: +6.50R" in daily

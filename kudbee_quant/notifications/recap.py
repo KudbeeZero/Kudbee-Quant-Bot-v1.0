@@ -30,9 +30,9 @@ def _parse(ts):
 
 def _closed(journal, since, until):
     """Closed trades resolved in [since, until): net (fee-adjusted) + gross R per trade."""
-    from ..journal import net_outcome_r
+    from ..journal import main_book, net_outcome_r
     rows = []
-    for p in getattr(journal, "predictions", []) or []:
+    for p in main_book(getattr(journal, "predictions", []) or []):   # test books stay out (§100)
         if getattr(p, "status", None) not in ("hit", "miss"):
             continue
         r = getattr(p, "outcome_r", None)
