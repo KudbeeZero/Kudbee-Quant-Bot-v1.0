@@ -82,7 +82,7 @@ def trade_log(
         stop_pct = sd / entry
         net_r = outcome - fee_pct / stop_pct      # fee in R = fee_pct / stop_pct
         rows.append({"timestamp": ts[entry_bar], "direction": direction,
-                     "entry": float(entry), "stop_pct": float(stop_pct),
+                     "exit_timestamp": ts[exit_j], "entry": float(entry), "stop_pct": float(stop_pct),
                      "outcome_r": float(outcome), "net_r": float(net_r)})
         busy_until = exit_j
     return pd.DataFrame(rows)

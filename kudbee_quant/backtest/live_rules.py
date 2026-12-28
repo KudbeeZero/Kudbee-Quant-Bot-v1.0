@@ -7,8 +7,10 @@ Candle ``t`` is the signal candle; the order is placed as it closes. Then:
   * while it is pending or open, that coin takes no other order
   * no new orders in the Friday-close and Monday-open windows
 
-The one difference left: the journal reads the first candle minute by minute, so it can see a target
-reached after the fill inside that candle. Hourly data cannot.
+Differences left. The journal reads the first candle minute by minute, so it can see a target reached
+after the fill inside that candle; hourly data cannot. This module takes the signal frame it is given:
+the live scan builds its indicators (including the 800-EMA) from the latest 600 candles only, so a
+study that wants live signals must compute them that way (§129). Event-list pauses are not replayed.
 """
 from __future__ import annotations
 

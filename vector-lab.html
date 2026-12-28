@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vector Recovery Lab — Kudbee Quant research</title>
+<meta name="description" content="Every preregistered vector candle recovery experiment and its verdict, including the rejected ones. Backtest research, not trading signals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=7" />
+<style>
+  .vl{max-width:1040px;margin:0 auto;padding:104px 18px 60px}
+  .vl a{color:#F2A65A} .vl h1{margin:.2em 0;font-size:2rem} .vl p{color:#B7AC99;max-width:75ch;margin:.6em 0}
+  .vl table{font-size:.88rem}
+  select{background:#221c15;color:inherit;border:1px solid #4a3d2b;border-radius:8px;padding:6px 10px;margin:0 10px 12px 0}
+  .wrap{overflow-x:auto} table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td{padding:6px 6px;border-bottom:1px solid #2e261c;text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left} small{color:#8f8471;display:block;max-width:170px;white-space:normal}
+  .bar{position:relative;width:130px;height:14px;display:inline-block}
+  .bar i{position:absolute;top:6px;height:2px;background:#B7AC99}
+  .bar b{position:absolute;top:3px;width:8px;height:8px;margin-left:-4px;border-radius:4px;background:#F2A65A}
+  .bar s{position:absolute;left:50%;top:0;width:1px;height:14px;background:#6b5c45}
+  @media(max-width:640px){.bar{width:120px}}
+</style>
+</head>
+<body>
+  <header class="nav scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand" aria-label="Kudbee Quant home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <defs><linearGradient id="hexgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#E8842C"/></linearGradient></defs>
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="url(#hexgrad)"/>
+            <polygon points="16,8 23,12 23,20 16,24 9,20 9,12" fill="#141109"/>
+            <polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="url(#hexgrad)"/>
+          </svg>
+        </span>
+        <span class="brand__name">Kudbee<span class="brand__accent">Quant</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="live-signals.html">Track Record</a>
+        <a href="index.html#how">How it works</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="lab.html">The Lab</a>
+        <a href="blog/">Blog</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <a href="index.html#waitlist" class="btn btn--primary btn--sm nav__cta">Join the waitlist</a>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+<main class="vl">
+  <p><a href="lab.html">← The Lab</a></p>
+  <h1>Vector Recovery Lab</h1>
+  <p>Backtest research on ten crypto coins, 2019 to 2026. Nothing here trades or signals. Each vector candle case is
+    compared with ordinary candles of the same coin, direction, size, volatility and period, judged the same way (V14b and one V15 test compare something else, named in their rows).
+    Pass rules were written down before the run. Spread and slippage appear only as a cost stress test.</p>
+  <p id="summary">Loading…</p>
+  <label>Timeframe <select id="tf"></select></label>
+  <label>Experiment <select id="test"></select></label>
+  <div class="wrap"><table>
+    <thead><tr><th>Experiment</th><th>TF</th><th>Cases</th><th>Measure</th><th>Case</th><th>Compared with</th>
+      <th>Difference (95% range)</th><th>Case net R</th><th>Verdict</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p><strong>Gross R</strong> is the average result per trade before fees. <strong>Probability</strong> (V08 only) is
+    how often price went on to reach 75%; those rows are not trades and have no R. <strong>Difference</strong> is case
+    minus comparison, before fees, or in probability points divided by 100. <strong>Case net R</strong> is the case's own
+    result after a 0.09% round trip, not a difference. Most rows compare vector candles with ordinary ones; V14b compares
+    fresh gaps with used gaps, and one V15 row compares high-volume vectors with quieter vectors.
+    Full data: <a href="docs/research/vector_lab/round2_results.csv">results</a> ·
+    <a href="docs/research/vector_lab/round2_breakdowns.csv">by coin, direction and regime</a> ·
+    <a href="docs/research/vector_recovery_round2.md">report</a>.</p>
+</main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+      <a href="index.html" class="brand" aria-label="Kudbee Quant home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <defs><linearGradient id="hexgrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#E8842C"/></linearGradient></defs>
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="url(#hexgrad2)"/>
+            <polygon points="16,8 23,12 23,20 16,24 9,20 9,12" fill="#141109"/>
+            <polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="url(#hexgrad2)"/>
+          </svg>
+        </span>
+        <span class="brand__name">Kudbee<span class="brand__accent">Quant</span></span>
+      </a>
+        <p>Honest quant research for crypto. Paper trading, published with its losses.</p>
+      </div>
+      <nav class="footer__col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="live-signals.html">Track record</a>
+        <a href="index.html#how">How it works</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="lab.html">The Lab</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="compare.html">Compare</a>
+      </nav>
+      <nav class="footer__col" aria-label="Learn">
+        <h4>Learn</h4>
+        <a href="start-here.html">Start here</a>
+        <a href="blog/">Blog</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="trade-story.html">How a trade is read</a>
+      </nav>
+      <nav class="footer__col" aria-label="Company">
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#waitlist">Join the waitlist</a>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year">2026</span> Kudbee Quant. All rights reserved.</p>
+      <p class="footer__risk">Trading involves substantial risk of loss and is not suitable for every investor. Kudbee Quant provides research and analytics tools only and does not provide financial advice. Past performance and backtested results are not indicative of future results.</p>
+    </div>
+  </footer>
+<script src="assets/js/main.js?v=6" defer></script>
+<script src="assets/js/vector-lab.js"></script>
+</body>
+</html>

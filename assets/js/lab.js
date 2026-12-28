@@ -45,7 +45,7 @@
     function X(i, len) { return padL + (W - padL - padR) * (i / (len - 1)); }
     function Y(v) { return padT + (H - padT - padB) * (1 - (Math.log10(Math.max(v, 1)) - lo) / (hi - lo)); }
     // gridlines at $1,10,100,1k,10k
-    [1, 10, 100, 1000, 10000].forEach(function (g) {
+    [1, 10, 100, 1000, 10000, 100000, 1000000].forEach(function (g) {
       if (g < loMin || g > maxV * 1.15) return;
       var y = Y(g);
       s.appendChild(el("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: C.grid }));
@@ -73,7 +73,7 @@
         "  " + (info.ret >= 0 ? "+" : "") + info.ret + "%", { fill: info.ruined ? C.red : C.text, size: 11 }));
       legendY += 38;
     });
-    s.appendChild(txt(padL, H - 8, "trade # (most recent 300)", { fill: C.muted }));
+    s.appendChild(txt(padL, H - 8, "trade # in fill order (most recent 300)", { fill: C.muted }));
     host.appendChild(s);
   }
 
@@ -283,6 +283,7 @@
     setText("stat-win", sm.win + "%");
     setText("stat-stop", sm.stop + "%");
     setText("stat-n", sm.n);
+    setText("most-open", sm.most_open);
     setText("stat-pattern", (D.pattern.mean >= 0 ? "+" : "") + D.pattern.mean + "R");
     setText("stat-pattern-pos", D.pattern.pos + "%");
     setText("stat-assets", D.assets.crypto + " crypto + " + D.assets.stocks + " stocks");

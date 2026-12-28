@@ -3348,3 +3348,29 @@ Owner directive; plan and preregistration in `docs/VECTOR_RECOVERY_RESEARCH_PLAN
   failure and its alert cover that.
 - Both `journal-check` calls shared one name, so one could be missing unseen. Each now has its own `--step`.
 - A one-line `run:` containing ": " broke the workflow YAML in this fix; `test_workflows_are_valid_yaml` guards it.
+
+## §127 · Public reports audited after #159 (2026-12-28)
+- Lab charts rebuilt with all 10 coins and 6 stocks; `generate_lab_data.py` now stops if any symbol fails (an
+  earlier attempt silently had 3 of 6 stocks). Previous data: `docs/research/lab_data_2026-12-26_superseded.js`.
+  All 1,476 trades +0.038R (was +0.100R); the latest-300 tile reads +0.22R, a short stretch. Stocks are negative
+  at 0.09%. The charts still omit the live pauses and the from-order deadline (lab.html says so).
+- `leverage-report.html` (June brief): correction notice. Recorded before #157/#158; its "maker fills measured"
+  claim is the paper journal's touch assumption. Not rerun.
+
+## §128 · Vector Recovery Lab, Round 2: nothing qualifies (2026-12-28)
+124 preregistered tests (V06-V17, 5m to 1d, ten coins, matched placebo zones): 0 candidates, 92 rejected, 30
+inconclusive, 2 informative. Vector bodies progress 50%→75% less often than ordinary ones; no setup pays after fees
+on 5m-1h. Fresh FVG first touch beats a used-gap return by ~+0.02-0.03R (gross) on 5m/15m, both still losing: the
+live `v_fvg` vote (CROSSROADS X12) deserves its own test. Report `docs/research/vector_recovery_round2.md`,
+page `vector-lab.html`, code `signals/vector_events.py` (research only; a test stops trading code importing it).
+- Site CSP blocks inline scripts: page scripts go in `assets/js/`.
+
+## §129 · Lab report corrections; the live scan is not the full-history backtest (2026-12-28)
+- Compounded sizing: the END balance is the same in any trade order (product of the same factors). Order changes only
+  drawdown and whether the $10 stop (10% of the START, not of the high) is hit. §127's "luck of the order" was wrong.
+- **The live scan computes indicators on 600 candles**, so its "800-EMA" trend filter sits on the other side of price
+  in ~7.7% of hours versus full history (ten coins, 2019-2026). `live_rules` studies used full history. Any study of
+  "the current strategy" must window indicators the way `paper_scan` does. Fixing the live window would change the
+  strategy: owner decision, not made.
+- Lab vs paper differences are listed on `lab.html#differences`; `tests/test_lab_reports.py` pins them.
+- First scan after #159 (10:03 UTC): healthy, all six steps, journal intact, no new order yet.
