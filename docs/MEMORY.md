@@ -3388,3 +3388,8 @@ page `vector-lab.html`, code `signals/vector_events.py` (research only; a test s
 ## §131 · Telegram "cancelled" alerts explain themselves (2026-12-28)
 - A cancelled trade is a limit the price never reached inside its fill window (12 h core, 6 h in the lab). No position opened; 0R, not a loss. The batched alert now says so on the line and in a footnote, after the owner could not tell why it read "cancelled" with +0.00R.
 - Test: `tests/test_agent_brief.py::test_cancelled_trades_say_why_they_are_not_losses`.
+
+## §132 · Entry rule replay: a correction to the cancelled-order answer (2026-12-28)
+- Replay over full history (`scripts/entry_rule_replay.py`, `docs/research/entry_rule_replay.csv`): 157,296 signals, 91.4% fill at the limit. Per signal with unfilled = no trade: limit +0.0067R, market at next open +0.0125R. Per taken trade the limit beats market by +0.16R on the same signals. Net effect small, not a clear win for either.
+- The earlier answer that cancelled orders "would not have made money" was WRONG. I had tested only whether they filled at the limit. Entered at market, all 28 cancelled orders since 1 Dec would have been positive (mean +2.1R, `scripts/cancelled_orders_market_check.py`).
+- But the 28 were selected because price moved away from the limit within the window, which is known only afterwards. This is hindsight, not an edge the bot can take. Do not change the entry rule on it. Any change needs a preregistered test and owner sign-off.
