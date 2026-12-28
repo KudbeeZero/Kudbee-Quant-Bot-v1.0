@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Would picking coins by the hour's volume beat the fixed ten? (read-only)
 
-Same live rules for every group (signals, pullback entry, stop, 3R, 24 bars, fill-candle stops). Only the list of
+Same live rules for every group, from the engine that is tested against the paper journal (backtest/live_rules.py):
+12h fill window, 24h counted from the order, pending orders block their coin, no orders in the Friday-close and
+Monday-open windows. (The first run used 6h and counted from the fill: MEMORY §124.) Only the list of
 coins allowed at each signal changes, using nothing later than the signal candle. The pool is every USDT coin
 Binance lists, including those since delisted, without stablecoins, currencies, metals, leveraged tokens and stock tokens.
 
@@ -33,6 +35,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import fresh_window_test as f  # noqa: E402
+from kudbee_quant.backtest.live_rules import entries_allowed, run_order  # noqa: E402
 
 START, END = "2022-08-01", "2026-12-25"
 PERIODS = {"2022-09 to 2024-05": ("2022-09-05", "2024-06-01"), "2024-06 to 2026-12": ("2024-06-01", END)}
@@ -83,26 +86,16 @@ def work(sym):
     n, ts, out = len(df), pd.to_datetime(df["timestamp"], utc=True), []
     for t in np.flatnonzero(sig):
         sd = f.STOP_ATR * atr[t]
-        if t < 800 or t >= n - 1 or not np.isfinite(sd) or sd <= 0:   # 800 EMA needs its history
+        if t < 800 or t >= n - 1 or not np.isfinite(sd) or sd <= 0 or not entries_allowed(ts[t]):   # 800 EMA history
             continue
         d = 1.0 if sig[t] > 0 else -1.0
         lim = cl[t] - d * f.RETRACE_ATR * atr[t]
-        w = slice(t + 1, min(t + f.ENTRY_WINDOW, n - 1) + 1)
-        hit = np.flatnonzero(lo[w] <= lim if d > 0 else hi[w] >= lim)
-        if not len(hit):
-            continue
-        e = t + 1 + hit[0]
-        stop, end = lim - d * sd, min(e + f.MAX_BARS, n - 1)
-        if (lo[e] <= stop) if d > 0 else (hi[e] >= stop):
-            r, x = -1.0, e
-        else:
-            o = f.resolve_bracket(d, lim, stop, lim + d * sd * f.TARGET_R, sd, f.TARGET_R, hi[e + 1:end + 1],
-                                  lo[e + 1:end + 1], cl[e + 1:end + 1], force_close_at_end=True)
-            r, x = (d * (cl[end] - lim) / sd, end) if o.exit_offset is None else (o.outcome_r, e + 1 + o.exit_offset)
-        out.append((sym, ts[t], ts[x], r, lim / sd))
+        filled, r, x = run_order(hi, lo, cl, t, d, lim, sd, f.TARGET_R)
+        when = ts[t] + pd.Timedelta(hours=x - t)          # hours, so a gap in the data cannot shift it
+        out.append((sym, ts[t], when, filled, r, lim / sd))
     qv = raw["quote_volume"] if "quote_volume" in raw else raw["volume"] * raw["close"]
     side = pd.DataFrame({"qv": qv.to_numpy("float32"), "atrp": (atr / cl).astype("float32")}, index=ts)
-    return sym, pd.DataFrame(out, columns=["sym", "t", "x", "gross", "notional"]), side[~side.index.duplicated()]
+    return sym, pd.DataFrame(out, columns=["sym", "t", "x", "filled", "gross", "notional"]), side[~side.index.duplicated()]
 
 
 def members(qv, atrp):
@@ -121,7 +114,7 @@ def members(qv, atrp):
 
 
 def take(c, member):
-    """Signals from coins allowed at that hour, one open trade per coin."""
+    """Orders from coins allowed at that hour, one pending or open order per coin; returns the filled ones."""
     ok = member.stack()
     ok = ok[ok].index
     c = c[pd.MultiIndex.from_frame(c[["t", "sym"]]).isin(ok)].sort_values(["sym", "t"])
@@ -132,7 +125,8 @@ def take(c, member):
         if free is None or r.t > free:
             keep.append(i)
             free = r.x
-    return c.loc[keep]
+    k = c.loc[keep]
+    return k[k.filled]
 
 
 def stat(c, cost):

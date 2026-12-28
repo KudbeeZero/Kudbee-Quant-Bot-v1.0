@@ -46,3 +46,18 @@ def test_late_scan_records_the_same_time_exit(tmp_path):
     assert (late.status, late.outcome_r) == ("hit", 0.5)
     assert on_time.status == "open" or on_time.outcome_r == 0.5
     assert _run(tmp_path, 34, day + [(99, 96, 96.5)] * 10, False).outcome_r == 3.0
+
+
+def test_fill_window_does_not_depend_on_the_second_of_the_scan(tmp_path):
+    """12 hours from 10:02 ends at 22:02. The 22:00 candle only touches it for two minutes."""
+    late_fill = [(99.5, 99, 99.2)] * 11 + [(100.5, 99, 99.5), (99.6, 99, 99.2)]
+    for strict, status in ((True, "cancelled"), (False, "open")):
+        made = NOW - timedelta(hours=14) + timedelta(minutes=2)
+        p = Prediction(symbol="X", kind="bracket", level=100, entry=100, stop=101, target=97, direction=-1.0,
+                       target_r=3.0, deadline_days=1.0, fill_deadline_days=0.5, pending_limit=True, strict_exits=True,
+                       strict_fill=strict, setup="c", created_at=made.isoformat())
+        j = TradeJournal(path=tmp_path / f"{strict}.json",
+                         client=_Client(made.replace(minute=0) + timedelta(hours=1), late_fill))
+        j.add(p)
+        j.check_open()
+        assert j.predictions[0].status == status

@@ -110,6 +110,14 @@ Choosing coins by the hour's volume lost money in both periods, as did relative 
 ten made money in both. The scanner is still worth building as a way to **reject**: a sudden volume spike on a coin outside the
 steady list is evidence against a trade. The only lead is a steady list by 90-day volume. It matches the fixed ten without beating them.
 
+## Status 2026-12-28 (MEMORY §123 to §125)
+- **1a done** (#157, #158), confirmed by an independent minute replay on 1,365 of 1,365 orders.
+- **1b done:** four health states, honest stamps, alerts only when trouble lasts, journal persistence check.
+- **1c done** except the live fair-value-gap vote (CROSSROADS X12).
+- **6a started:** `backtest/live_rules.py` is the shared engine. It showed that the ten coins have no demonstrated
+  edge since late 2022 (CROSSROADS X11). Every later phase must use it.
+- **New research track:** `docs/VECTOR_RECOVERY_RESEARCH_PLAN.md`.
+
 ## Decisions recorded
 - New rules apply to new orders only. Old results are never rewritten; the corrected view is a separate study.
 - Universe selection stays research. Its pass rule was written in the script before the first run (MEMORY §122).

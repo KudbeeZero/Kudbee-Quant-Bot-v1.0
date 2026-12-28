@@ -42,6 +42,12 @@ class ResolveOutcome:
                                          # (set once the trade is in the runner phase)
 
 
+def stopped_on_fill(direction, stop, high, low, entry_bar) -> bool:
+    """A resting limit fills on the way to the stop, so a fill candle that reaches the stop is a loss.
+    (A target reached in that candle may have come before the fill, so it is not counted.) §125"""
+    return bool(low[entry_bar] <= stop) if direction > 0 else bool(high[entry_bar] >= stop)
+
+
 def resolve_bracket(
     direction: float,
     entry: float,

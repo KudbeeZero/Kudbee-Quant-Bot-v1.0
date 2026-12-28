@@ -8,6 +8,8 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import time
+from datetime import datetime, timezone
 
 from .backtest import (
     BacktestConfig,
@@ -521,7 +523,10 @@ def _ingest_alerts(args) -> None:
 def _journal_check(args) -> None:
     from .notifications import notify_trade_close_events, notify_trades_resolved
     j = TradeJournal()
+    began = time.monotonic()
     changed = j.check_open()
+    from .notifications.scan_health import note_step
+    note_step(args.step, failed=j.check_failed, seconds=round(time.monotonic() - began, 1))
     if changed:
         for p in changed:
             print(f"  {p.id} {p.symbol} {p.setup}: {p.status.upper()}")
@@ -697,27 +702,41 @@ def _record_intelligence(symbols: list[str], timeframe: str = "1h") -> None:
 def _paper_scan(args) -> None:
     from .notifications import notify_trade_open_events, notify_trades_opened
     from .paper import paper_scan
-    logged = paper_scan(args.symbols, min_pct=args.min_pct, target_r=args.target_r,
-                        stop_atr=args.stop_atr, intervals=args.intervals, tp1_r=args.tp1_r,
-                        tp1_frac=args.tp1_frac, be_after_tp1=not args.no_be,
-                        risk_per_trade=args.risk_per_trade, max_symbol_risk=args.max_symbol_risk,
-                        trend_filter=args.trend_filter,
-                        long_only=args.long_only, killzone_gate=args.killzone_gate,
-                        trailing_atr=args.trailing_atr,
-                        clean_trend_stack=args.clean_trend_stack,
-                        dxy_gate=args.dxy_gate,
-                        fingerprint_gate=args.fingerprint_gate,
-                        fingerprint_min_expectancy=args.fingerprint_min_exp,
-                        fingerprint_min_win_rate=args.fingerprint_min_wr,
-                        drawdown_circuit_breaker=args.drawdown_circuit_breaker,
-                        dcb_window=args.dcb_window, dcb_pause_r=args.dcb_pause_r,
-                        dcb_resume_r=args.dcb_resume_r,
-                        session_sizing=args.session_sizing,
-                        correlation_guard=args.correlation_guard,
-                        corr_threshold=args.corr_threshold, corr_lookback=args.corr_lookback,
-                        adr_filter=args.adr_filter, adr_threshold=args.adr_threshold,
-                        let_run=args.let_run, zone_clear=args.zone_clear,
-                        dry_run=args.dry_run)
+    from .notifications.scan_health import CORE, note_step
+    step = ("trend" if args.clean_trend_stack else "let-run test" if args.let_run
+            else "zone test" if args.zone_clear else CORE)
+    report: dict = {}
+    began = time.monotonic()
+    try:
+        logged = paper_scan(args.symbols, min_pct=args.min_pct, target_r=args.target_r,
+                            stop_atr=args.stop_atr, intervals=args.intervals, tp1_r=args.tp1_r,
+                            tp1_frac=args.tp1_frac, be_after_tp1=not args.no_be,
+                            risk_per_trade=args.risk_per_trade, max_symbol_risk=args.max_symbol_risk,
+                            trend_filter=args.trend_filter,
+                            long_only=args.long_only, killzone_gate=args.killzone_gate,
+                            trailing_atr=args.trailing_atr,
+                            clean_trend_stack=args.clean_trend_stack,
+                            dxy_gate=args.dxy_gate,
+                            fingerprint_gate=args.fingerprint_gate,
+                            fingerprint_min_expectancy=args.fingerprint_min_exp,
+                            fingerprint_min_win_rate=args.fingerprint_min_wr,
+                            drawdown_circuit_breaker=args.drawdown_circuit_breaker,
+                            dcb_window=args.dcb_window, dcb_pause_r=args.dcb_pause_r,
+                            dcb_resume_r=args.dcb_resume_r,
+                            session_sizing=args.session_sizing,
+                            correlation_guard=args.correlation_guard,
+                            corr_threshold=args.corr_threshold, corr_lookback=args.corr_lookback,
+                            adr_filter=args.adr_filter, adr_threshold=args.adr_threshold,
+                            let_run=args.let_run, zone_clear=args.zone_clear,
+                            dry_run=args.dry_run, report=report)
+    except Exception as e:
+        report["error"] = type(e).__name__
+        raise
+    finally:
+        if not args.dry_run:
+            note_step(step, **report, seconds=round(time.monotonic() - began, 1))
+    if not args.dry_run:
+        note_step(step, new=[p.id for p in logged])
     notify_trades_opened(logged)   # batched digest — no-op unless Telegram is configured
     try:
         # When the rich Signal Intelligence Card is enabled, paper_scan already sent a
@@ -959,8 +978,34 @@ def _agent_review(args) -> None:
 def _record_run(args) -> None:
     """Stamp the run heartbeat and print scheduler health (gap since last run +
     24h coverage). Called once per hourly scan so dropped runs become visible."""
-    from .notifications.heartbeat import record_run, health_line
-    health = record_run()
+    from .notifications.heartbeat import HEARTBEAT_PATH, _load, health_line, record_run
+    from .notifications.notify import notify_error
+    from .notifications.scan_health import judge, next_alert
+    now = datetime.now(timezone.utc)
+    scan = alert = None
+    if args.expect:
+        scan = judge(args.expect, now=now)
+        for name, st in scan["steps"].items():
+            print(f"  {name}: " + ", ".join(f"{k} {len(v) if isinstance(v, list) else v}" for k, v in st.items() if v not in (None, [])))
+        if scan["reasons"]:
+            print(f"::warning::scan {scan['state']}: {'; '.join(scan['reasons'])}")
+        text, alert = next_alert(_load(HEARTBEAT_PATH).get("alert"), scan, now)
+        if text:
+            try:
+                notify_error(text)
+            except Exception as e:  # noqa: BLE001 — the run must still be recorded
+                print(f"[notify] health alert failed: {type(e).__name__}")
+    try:
+        health = record_run(now=now, scan=scan, alert=alert)
+    except OSError as e:
+        why = f"The hourly run's health record could not be saved ({type(e).__name__})."
+        print(f"::error::{why}")
+        try:
+            notify_error(why)
+        except Exception as ne:  # noqa: BLE001 — the exit code below still reports it
+            print(f"[notify] health alert failed: {type(ne).__name__}")
+        raise SystemExit(1)
+    print(f"System state: {health['state']}")
     line = health_line(health)
     if line:
         print(line)
@@ -1272,6 +1317,8 @@ def main() -> None:
     ia = sub.add_parser("ingest-alerts", help="ingest hosted TV alerts (data/alert_inbox/) into the journal")
     ia.set_defaults(func=_ingest_alerts)
     jc = sub.add_parser("journal-check", help="re-evaluate open predictions vs price")
+    jc.add_argument("--step", default="trade check",
+                    help="name under which this check is recorded for the run's health")
     jc.set_defaults(func=_journal_check)
     jl = sub.add_parser("journal-list", help="list all predictions")
     jl.set_defaults(func=_journal_list)
@@ -1481,6 +1528,8 @@ def main() -> None:
     ar.set_defaults(func=_agent_review)
     rr = sub.add_parser("record-run",
                         help="stamp the run heartbeat (data/heartbeat.json) — scheduler-gap visibility")
+    rr.add_argument("--expect", nargs="*", default=[],
+                    help="steps that should have run; without it the run is stamped unjudged")
     rr.set_defaults(func=_record_run)
     scd = sub.add_parser("scorecard",
                          help="forward-validation scorecard: per-book KEEP/REVERT/WAIT (net of fees)")

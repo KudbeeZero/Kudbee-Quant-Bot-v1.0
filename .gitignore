@@ -46,3 +46,6 @@ kudbee_quant/backtest/results/
 
 # Drawdown circuit-breaker state (experiment '_dcb'; generated, machine-local — NEVER the journal)
 data/drawdown_state.json
+data/scan_steps.jsonl
+data/heartbeat.unsaved
+data/heartbeat.json.tmp

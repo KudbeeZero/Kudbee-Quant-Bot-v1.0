@@ -98,7 +98,7 @@ jobs:
           # scorecard verdict REVERT (~-0.29R net over n=46; it led a -4R day on
           # 2026-06-22). The Yahoo universe is no longer scanned. Any still-open
           # tradfi positions resolve normally via journal-check below.
-          python -m kudbee_quant.cli journal-check || true
+          python -m kudbee_quant.cli journal-check --step "trade check: core" || true
           echo "---- scorecard ----"
           python -m kudbee_quant.cli journal-score || true
 
@@ -127,7 +127,7 @@ jobs:
             $CRYPTO_UNIVERSE \
             --intervals 1h \
             --trend-filter --clean-trend-stack || true
-          python -m kudbee_quant.cli journal-check || true
+          python -m kudbee_quant.cli journal-check --step "trade check: trend" || true
 
       - name: "§100 — let winners run (1h, paper test book)"
         # Same signals, entry and stop as the core book, but no 3R cap and a 72h exit.
@@ -152,11 +152,19 @@ jobs:
             --intervals 1h --trend-filter --zone-clear || true
 
       - name: Stamp run heartbeat
-        # Records this run in data/heartbeat.json BEFORE the summary, so the
-        # summary's scheduler-health line reflects how many of the last 24h
-        # actually had a run (vs. were silently dropped by GitHub's cron). The
-        # heartbeat is committed below alongside the journal.
-        run: python -m kudbee_quant.cli record-run || true
+        # The scan steps never fail the job, so this is where a broken scan is caught (§123):
+        # healthy / degraded / failed goes in the heartbeat, a failed scan is not stamped, and
+        # Telegram hears about it only when it lasts. Runs before the summary, which reads it.
+        id: health
+        if: always()
+        # Not allowed to stop the job here, so the journal is still committed below; the job is
+        # then failed by "Fail if the health record was not saved".
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python -m kudbee_quant.cli record-run --expect core trend "let-run test" "zone test" "trade check: core" "trade check: trend"
 
       - name: Write the data files AI agents read
         # data/agent_brief.md/.json + data/trades.csv, rebuilt from the journal (§101).
@@ -198,6 +206,7 @@ jobs:
           git config user.name "kudbee-paper-bot"
           git config user.email "actions@users.noreply.github.com"
           bash scripts/commit_journal.sh
+          python scripts/verify_saved.py     # every order here must also be on GitHub
 
       - name: AI agents review new trades
         # Opinions only (§115): saved in data/agent_reviews.json and sent to Telegram. Runs after
@@ -214,6 +223,12 @@ jobs:
           if [ -z "$DEEPSEEK_API_KEY" ]; then echo "agent desk: off (no key)"; exit 0; fi
           python -m kudbee_quant.cli agent-review
           bash scripts/commit_journal.sh
+
+      - name: Fail if the health record was not saved
+        if: ${{ always() && steps.health.outcome == 'failure' }}
+        run: |
+          echo "::error::record-run failed: the health state on GitHub may be an older run's."
+          exit 1
 
       - name: Telegram failure alert
         # Fires only if an earlier step hard-failed (the scan steps use `|| true`,

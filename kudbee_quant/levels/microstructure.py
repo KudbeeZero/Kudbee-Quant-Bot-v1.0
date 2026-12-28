@@ -51,8 +51,10 @@ def add_fvg(df: pd.DataFrame) -> pd.DataFrame:
     """Fair Value Gaps (3-candle imbalance), confirmed at the 3rd candle.
 
     Bullish FVG: low[t] > high[t-2] (gap up). Bearish FVG: high[t] < low[t-2].
-    Exposes the most recent unfilled FVG zone edges (forward-filled, cleared
-    when price trades through them) for fill/retest scenarios.
+    Exposes the most recent FVG zone edges, forward-filled until a newer gap forms.
+    A zone is NOT cleared when price trades through it (this used to claim it was).
+    The live ``v_fvg`` vote reads these columns, so clearing them would change the
+    strategy: measured, not changed (§125, CROSSROADS).
     """
     out = df.copy()
     h2, l2 = out["high"].shift(2), out["low"].shift(2)

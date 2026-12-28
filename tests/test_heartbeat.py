@@ -57,9 +57,10 @@ def test_stale_gap_warns_even_with_recent_coverage():
     assert health_line(h).startswith("⚠️ No scan for 13h00m")
 
 
-def test_normal_github_gap_is_not_stale():
-    h = health_from_history([(NOW - timedelta(hours=7)).isoformat()], now=NOW)
-    assert h["stale"] is False
+def test_stale_after_three_missed_hours():
+    """Scans run hourly since late December 2026 (§123); before that, 4-7h gaps were normal (§98)."""
+    assert health_from_history([(NOW - timedelta(hours=2, minutes=50)).isoformat()], now=NOW)["stale"] is False
+    assert health_from_history([(NOW - timedelta(hours=7)).isoformat()], now=NOW)["stale"] is True
 
 
 def test_gap_formatting_minutes_and_hours():

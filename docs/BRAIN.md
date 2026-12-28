@@ -95,6 +95,7 @@ placed in the brain, given subsections, and cross-wired to the regions it talks 
   grid, lookahead-audited via `shift(1)`), `confluence/stack.py` (10 factor votes → a
   score). This is where bars become "a setup."
   - **Subsections:** vector candles, key levels, the confluence vote stack.
+  - **Vector recovery** (research only): `signals/vector_recovery.py`, plan and results under `docs/` (§126).
 - **Talks to:** the Prefrontal gate consumes perception; the Hippocampus stores it.
 
 ## 🤸 Cerebellum — fine motor execution: place the trade precisely (the "how")
@@ -115,6 +116,8 @@ placed in the brain, given subsections, and cross-wired to the regions it talks 
 they can never diverge (the §18 structural win).*
 - **Route:** `backtest/resolver.py` — a pure function; `bracket.py` (backtest) and
   `journal/` (live) both delegate. No global state, no same-bar look-ahead.
+- **Studies use `backtest/live_rules.py`** (§124): the journal's fill window, deadline, blocking and pauses.
+- **Is the scan itself healthy?** `notifications/scan_health.py` (§123).
 
 ## 🛡 Amygdala — threat & risk: the survival veto
 *Fear, sized correctly. Stops the account from dying before the edge pays.*

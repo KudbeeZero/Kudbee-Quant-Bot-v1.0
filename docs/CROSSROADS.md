@@ -16,6 +16,17 @@
 
 ## 🔴 DECIDE — needs the owner
 
+### X11 · The live rules show no edge since late 2022: what to do  · **OWNER** (§124, 2026-12-28)
+- With hindsight fills removed, the fixed ten average +0.090R a trade 2019→2022, -0.050R 2022→2024, -0.010R 2024→2026.
+  The real paper record since July is -0.003R. Nothing is at risk: paper only.
+- **Recommended:** change nothing in the strategy now. Keep the paper books running, treat earlier "validated" figures as
+  withdrawn, and put new research (Vector Recovery Lab, ranking) through the shared live-rules engine.
+- Other options: pause the books (loses the forward record) · tune parameters to find an edge (invites overfitting).
+
+### X12 · The `v_fvg` vote uses gaps already traded through  · **OWNER** (§125)
+- 59% of its non-zero votes come from a used gap; the docstring said such gaps were cleared. Clearing them changes the
+  strategy. **Recommended:** leave it; test it as its own experiment (the lab's V18) before touching the live vote.
+
 ### X9 · Real AI agents behind the trade-story windows  · **OWNER** (idea raised 2026-12-27)
 - Today the Liquidity, PVSRA, Structure, Reviewer and Risk windows are a scripted animation. Owner wants specialised agents.
 - **Recommended:** an AI model reviews each new paper trade once, one role per window, using only the bot's own numbers. Save each
@@ -196,7 +207,8 @@
   ny_open/FVG) and leave fill simulation for later; (c) leave as documented caveats.
 - **Recommended:** (a) — one honest PR, since the whole point of the harness is that
   its numbers are trustworthy. **Not merge-on-green — backtest core.**
-- **Status:** OPEN, awaiting owner.
+- **Status:** DECIDED (owner, 2026-12-28: "Begin Phase 1C"). Fixed in §125 except the FVG vote (now X12); in a
+  pull request for owner review, never merge-on-green.
 
 ---
 

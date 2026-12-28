@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 from .bracket import _resolve_full
+from .resolver import stopped_on_fill
 
 
 def trade_log(
@@ -66,13 +67,18 @@ def trade_log(
                 if (direction > 0 and low[j] <= limit) or (direction < 0 and high[j] >= limit):
                     entry_bar = j; break
             if entry_bar is None:
+                # The order rested the whole window. Skipping it as if it had never been placed uses hindsight (§125).
+                busy_until = t + entry_window
                 continue
             entry = limit
         stop = entry - direction * sd
         target = entry + direction * sd * target_r
         end = min(entry_bar + max_bars, n - 1)
-        outcome, exit_j = _resolve_full(direction, entry, stop, target, sd, target_r,
-                                        high, low, close, entry_bar, end)
+        if limit_retrace_atr is not None and stopped_on_fill(direction, stop, high, low, entry_bar):
+            outcome, exit_j = -1.0, entry_bar
+        else:
+            outcome, exit_j = _resolve_full(direction, entry, stop, target, sd, target_r,
+                                            high, low, close, entry_bar, end)
         stop_pct = sd / entry
         net_r = outcome - fee_pct / stop_pct      # fee in R = fee_pct / stop_pct
         rows.append({"timestamp": ts[entry_bar], "direction": direction,

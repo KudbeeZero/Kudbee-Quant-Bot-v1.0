@@ -22,7 +22,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from ..backtest.resolver import resolve_bracket
+from ..backtest.resolver import resolve_bracket, stopped_on_fill
 from ..confluence.stack import confluence_score, factor_votes
 
 
@@ -127,12 +127,20 @@ def trade_outcomes(
                 if (direction > 0 and low[j] <= limit) or (direction < 0 and high[j] >= limit):
                     entry_bar = j; break
             if entry_bar is None:
+                # The order rested the whole window. Skipping it as if it had never been placed uses hindsight (§125).
+                busy = t + entry_window
                 continue
             entry = limit
         stop = entry - direction * sd
         target = entry + direction * sd * target_r
         end = min(entry_bar + max_bars, n - 1)
         hs, ls, cs = high[entry_bar + 1:end + 1], low[entry_bar + 1:end + 1], close[entry_bar + 1:end + 1]
+        if limit_retrace_atr is not None and stopped_on_fill(direction, stop, high, low, entry_bar):
+            rows.append({"entry_bar": int(entry_bar), "direction": direction,
+                         "realized_r": float(-1.0 - fee_pct * entry / sd), "mfe_r": 0.0,
+                         "mae_r": -1.0, "adverse_pct": float(sd / entry)})
+            busy = entry_bar
+            continue
         out = resolve_bracket(direction, entry, stop, target, sd, target_r, hs, ls, cs,
                               force_close_at_end=True, atr_at_entry=atr[t],
                               trailing_atr=trailing_atr, mae_giveup=mae_giveup,
