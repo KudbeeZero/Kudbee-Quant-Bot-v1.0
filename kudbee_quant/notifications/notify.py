@@ -140,7 +140,7 @@ def _resolved_line(p: "Prediction") -> str:
     icon = {"hit": "◆", "miss": "◇", "cancelled": "—"}.get(p.status, "•")
     r = getattr(p, "outcome_r", None)
     rtxt = f" {r:+.2f}R" if r is not None else ""
-    label = {"hit": "TARGET", "miss": "STOPPED", "cancelled": "cancelled"}.get(p.status, p.status)
+    label = {"hit": "TARGET", "miss": "STOPPED", "cancelled": "cancelled (entry never reached)"}.get(p.status, p.status)
     return f"{icon} {p.symbol} [{p.timeframe}] {_side(p)} {label}{rtxt}{_id_tag(p)}"
 
 
@@ -153,6 +153,11 @@ def format_trades_resolved(preds: list["Prediction"]) -> str:
     lines = [_resolved_line(p) for p in closed[:_MAX_LINES]]
     if n > _MAX_LINES:
         lines.append(f"…and {n - _MAX_LINES} more")
+    if any(p.status == "cancelled" for p in closed):
+        # A cancelled order was a limit that the price never reached inside its fill window.
+        # No position was ever opened, so it is 0R and not a loss.
+        lines.append("ℹ️ Cancelled = the limit price was never reached inside the fill window, "
+                     "so no trade was opened. It counts as 0R, not a loss.")
     return "\n".join([head, *lines])
 
 

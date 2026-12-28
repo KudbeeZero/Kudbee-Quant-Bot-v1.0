@@ -100,3 +100,14 @@ def test_public_record_hides_levels_and_tracks_drawdown(journal):
     assert d["active"]
     text = json.dumps(d)
     assert not any(k in text for k in ('"entry"', '"stop"', '"target"', '"id"', "factors"))
+
+
+def test_cancelled_trades_say_why_they_are_not_losses(journal):
+    from kudbee_quant.notifications import notify as nt
+    cancelled = next(p for p in journal.predictions if p.status == "cancelled")
+    msg = nt.format_trades_resolved([cancelled])
+    assert "entry never reached" in msg
+    assert "no trade was opened" in msg and "0R, not a loss" in msg
+    won = next(p for p in journal.predictions if p.status == "hit")
+    hit = nt.format_trades_resolved([won])
+    assert "no trade was opened" not in hit and "entry never reached" not in hit
