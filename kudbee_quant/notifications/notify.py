@@ -13,7 +13,8 @@ import re
 import time
 from typing import TYPE_CHECKING
 
-from .explain import NO_TARGET, factor_lines, hourly_detail, target_text, zone_line
+from .explain import factor_lines, hourly_detail, zone_line
+from .runner_display import NO_PROFIT_TARGET, RUNNER_EXIT, RUNNER_EXIT_SHORT, is_runner, reward_label, target_label
 from .telegram import send_telegram, telegram_enabled
 
 if TYPE_CHECKING:  # type-only import; no runtime cost / cycle
@@ -121,9 +122,14 @@ def _id_tag(p) -> str:
 
 def _opened_line(p: "Prediction") -> str:
     pend = " (limit pending)" if getattr(p, "pending_limit", False) else ""
-    tr = f" {p.target_r:g}R" if getattr(p, "target_r", None) is not None else ""
-    return (f"• {_side(p)} {p.symbol} [{p.timeframe}]{_book_tag(getattr(p, 'setup', None))} "
-            f"entry {_g(p.entry)} stop {_g(p.stop)} target {_g(p.target)}{tr}{pend}{_id_tag(p)}")
+    setup = getattr(p, "setup", None)
+    if is_runner(setup):
+        tgt = f"{NO_PROFIT_TARGET} {RUNNER_EXIT_SHORT}"
+    else:
+        tr = f" {p.target_r:g}R" if getattr(p, "target_r", None) is not None else ""
+        tgt = f"target {target_label(setup, p.entry, p.target, 1.0 if (p.direction or 0) > 0 else -1.0)}{tr}"
+    return (f"• {_side(p)} {p.symbol} [{p.timeframe}]{_book_tag(setup)} "
+            f"entry {_g(p.entry)} stop {_g(p.stop)} {tgt}{pend}{_id_tag(p)}")
 
 
 def format_trades_opened(preds: list["Prediction"]) -> str:
@@ -590,7 +596,9 @@ def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
         entry, stop, target = (trade["entry_price"], trade["stop_price"],
                                trade["target_price"])
         risk = abs(entry - stop)
-        rtxt = f"{abs(target - entry) / risk:.0f}R" if risk else "target"
+        setup = trade.get("setup")
+        direction = 1.0 if side == "LONG" else -1.0
+        rtxt = reward_label(setup, entry, target, stop, direction) or ""
         parts = [
             "⚡ KUDBEE QUANT",
             "◇ Trade Opened",
@@ -599,9 +607,10 @@ def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
             "",
             f"Entry    ${_g(entry)}",
             f"Stop     ${_g(stop)}   ← 1R if wrong",
-            (f"Target   ${_g(target)}   ← {rtxt} if right"
-             if target_text(entry, target, 1.0 if side == "LONG" else -1.0) != NO_TARGET
-             else "Target   none   ← exits after 72 bars"),
+            *(["Target   " + NO_PROFIT_TARGET, "Exit     " + RUNNER_EXIT]
+              if is_runner(setup) else
+              [f"Target   {target_label(setup, entry, target, direction)}"
+               + (f"   ← {rtxt} if right" if rtxt else "")]),
         ]
         why = _why_fired(trade.get("note"), trade.get("setup"))
         if why:

@@ -10,6 +10,7 @@ couldn't survive an ephemeral runner). Default-off behind ``TELEGRAM_LIVE_TRACKE
 from __future__ import annotations
 
 from .notify import _g
+from .runner_display import NO_PROFIT_TARGET, is_runner
 from .telegram import send_telegram, telegram_enabled
 
 
@@ -37,8 +38,11 @@ def format_trade_update(p, t: dict) -> str:
             tp1_s = f"⏳ ${_g(p.tp1)} (+{abs(p.tp1 - p.entry) / risk:.1f}R)"
         else:
             tp1_s = "—"
-        tp2_r = p.target_r if p.target_r is not None else (abs(p.target - p.entry) / risk if risk else 0.0)
-        tp2_s = f"⏳ ${_g(p.target)} (+{tp2_r:.1f}R)"
+        if is_runner(getattr(p, "setup", None)):
+            tp2_s = NO_PROFIT_TARGET + " Time exit after 72 bars unless stopped."
+        else:
+            tp2_r = p.target_r if p.target_r is not None else (abs(p.target - p.entry) / risk if risk else 0.0)
+            tp2_s = f"⏳ ${_g(p.target)} (+{tp2_r:.1f}R)"
         return "\n".join([
             f"📊 TRADE UPDATE — {p.symbol} {side} #{p.id}",
             f"Open since: {_dur(t.get('time_in_trade_hours'))}",

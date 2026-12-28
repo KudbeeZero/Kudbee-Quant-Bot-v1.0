@@ -164,8 +164,9 @@ def to_markdown(b: dict) -> str:
 
     def trade(t: dict) -> str:
         r = t["result_r_after_fees"]
+        tgt = "no fixed profit target, time exit after 72 bars" if t["target"] is None else f"target {t['target']:.6g}"
         end = f", {r:+.2f}R after fees, closed {t['closed_utc'][:16]}" if r is not None else (
-            f", stop {t['stop']:.6g}, target {t['target']:.6g}, "
+            f", stop {t['stop']:.6g}, {tgt}, "
             + ("limit order not filled yet" if t["status"] == "pending" else "in the trade"))
         return f"- `{t['id']}` {t['symbol']} {t['side']} ({t['book']}), entry {t['entry']:.6g}{end}"
 

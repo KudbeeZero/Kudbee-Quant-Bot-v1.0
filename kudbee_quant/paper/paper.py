@@ -105,7 +105,7 @@ def _maybe_send_card(p, last, f, pct, direction, sd, dxy_state, fp_db, adr_thres
             tp2_r=(p.target_r if p.target_r is not None else 3.0),
             session_name=_session_label_for(last.get("timestamp")),
             dxy_regime=regime, adr_pct=adr_pct, adr_threshold=adr_threshold,
-            fp_winrate=wr, fp_trades=n,
+            fp_winrate=wr, fp_trades=n, setup=p.setup,
         )
         notify_signal_card(ev)
     except Exception:  # noqa: BLE001

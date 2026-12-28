@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 from ..config.validated_defaults import MIN_PCT, RETRACE_ATR, STOP_ATR, TARGET_R
+from .runner_display import NO_PROFIT_TARGET, RUNNER_EXIT, is_runner, reward_label, target_label
 
 FACTOR_NAMES = {
     "v_emastack": "price / 50 / 800 EMA stack",
@@ -60,9 +61,13 @@ def trade_detail(p, unrealized_r: float | None = None, vectors: list[str] | None
     lines = [f"[{p.id}] {p.symbol} {'LONG' if long else 'SHORT'} {p.timeframe} — {p.status}"]
     if p.status == "open" and unrealized_r is not None:
         lines.append(f"Now: {unrealized_r:+.2f}R")
-    lines.append(f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction)}")
-    if risk:
-        lines.append(f"Risk {risk / p.entry:.2%} of price | Reward {abs(p.target - p.entry) / risk:.1f}R")
+    lines.append(f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction, getattr(p, "setup", None))}")
+    if is_runner(getattr(p, "setup", None)):
+        lines.append(RUNNER_EXIT)
+    elif risk and (rw := reward_label(getattr(p, "setup", None), p.entry, p.target, p.stop, p.direction)):
+        lines.append(f"Risk {risk / p.entry:.2%} of price | Reward {rw}")
+    elif risk:
+        lines.append(f"Risk {risk / p.entry:.2%} of price")
     if p.signal_price:
         lines.append(f"Signal price {p.signal_price:.6g} (limit waits for a pullback)")
     made = datetime.fromisoformat(p.created_at)
@@ -82,17 +87,12 @@ def trade_detail(p, unrealized_r: float | None = None, vectors: list[str] | None
     return "\n".join(lines)
 
 
-NO_TARGET = "none, exits after 72 bars"
+NO_TARGET = NO_PROFIT_TARGET
 
 
-def target_text(entry: float, target: float | None, direction: float) -> str:
-    """The target as a price, or 'none' when it is not a real price on the profit side of entry.
-
-    The let-run book has no profit cap: its stored 99R placeholder can sit below the entry
-    for a short (or above it for a long), which reads as a nonsense price."""
-    if target is None or target <= 0 or (target - entry) * direction <= 0:
-        return NO_TARGET
-    return f"{target:.6g}"
+def target_text(entry: float, target: float | None, direction: float, setup=None) -> str:
+    """The target as a price, or NO_PROFIT_TARGET for let-run trades and placeholder prices."""
+    return target_label(setup, entry, target, direction)
 
 
 HOURLY_NOTES = [
@@ -116,7 +116,8 @@ def hourly_detail(trades, unrealized: dict, hour: int) -> str:
         r = unrealized.get(p.id)
         state = f"{r:+.2f}R" if p.status == "open" and r is not None else p.status
         lines += ["", f"{p.symbol} {'LONG' if p.direction > 0 else 'SHORT'} · {state} · {p.setup} [{p.id}]",
-                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction)}",
+                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction, getattr(p, "setup", None))}",
+                  *([RUNNER_EXIT] if is_runner(getattr(p, "setup", None)) else []),
                   *factor_lines(p.factors, p.direction)]
         if (z := zone_line(p.zone_ahead)):
             lines.append(z)
