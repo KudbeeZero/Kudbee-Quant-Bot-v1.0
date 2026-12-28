@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-28T03:03:39+00:00. All times UTC.
+Written by the bot at 2026-12-28T04:03:18+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,7 +45,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 19 | 9 (47%) | -3.5R | -0.182R | -1.9R |
+| Last 24 hours | 17 | 7 (41%) | -5.0R | -0.294R | -3.6R |
 | Last 7 days | 53 | 22 (42%) | +0.3R | +0.006R | +4.1R |
 | Last 30 days | 167 | 48 (29%) | -27.1R | -0.162R | -17.2R |
 | Current rules (since 2026-07-01) | 1194 | 388 (32%) | -45.7R | -0.038R | +57.5R |
@@ -102,7 +102,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 144 | 46 (32%) | -10.0R | -0.069R | -2.2R |
 
-## Active trades (11)
+## Active trades (12)
 
 - `6d03fc09` ADAUSDT short (core), entry 0.126177, stop 0.127838, target 0.121195, limit order not filled yet
 - `8164c24b` DOGEUSDT short (core), entry 0.0486509, stop 0.0493162, target 0.0466548, limit order not filled yet
@@ -115,6 +115,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `be3971f9` BNBUSDT short (core), entry 461.245, stop 466.312, target 446.041, limit order not filled yet
 - `6a8a1994` SOLUSDT short (core), entry 59.2645, stop 60.1912, target 56.4841, limit order not filled yet
 - `390fc91c` XRPUSDT short (core), entry 0.781938, stop 0.793563, target 0.747062, limit order not filled yet
+- `ee02d363` DOTUSDT short (trend(_cts)), entry 0.5315, stop 0.5405, target 0.5045, limit order not filled yet
 
 ## Last 20 closed
 
@@ -141,7 +142,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-28T03:03:39.530561+00:00. The bot scanned in 24 of the last 24 hours and 67 of the last 72. The goal is every hour.
+Last scan: 2026-12-28T04:03:18.371351+00:00. The bot scanned in 25 of the last 24 hours and 68 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
