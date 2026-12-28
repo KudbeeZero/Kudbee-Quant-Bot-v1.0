@@ -21,6 +21,7 @@ only on trades opened from 2026-12-25.
 | What was tested and learned (newest sections last) | `docs/MEMORY.md` |
 | Last session's handoff | `docs/HANDOFF.md` |
 | Open decisions | `docs/CROSSROADS.md` |
+| Upgrade plan: findings, phases, acceptance criteria | `docs/ADAPTIVE_UPGRADE_PLAN.md` |
 | Map of the memory layers | `docs/BRAIN.md` |
 | Study scripts behind the numbers | `scripts/*_study.py`, `scripts/confluence_lab.py` |
 

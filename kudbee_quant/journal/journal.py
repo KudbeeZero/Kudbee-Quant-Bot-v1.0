@@ -56,6 +56,9 @@ class Prediction:
     # look for a fill in the rest of the hour the order was placed in (§120). Off for
     # orders saved before this existed, so their recorded results never change.
     first_hour_fill: bool = False
+    # count a stop hit in the same candle as the fill, and take the time exit at the deadline
+    # however late the scan runs (§121). Off for orders saved before this existed.
+    strict_exits: bool = False
     filled_at: str | None = None
     # partial profit-taking (TARGET ONE / TARGET TWO):
     tp1: float | None = None        # TARGET ONE price; `target` is TARGET TWO
@@ -306,6 +309,11 @@ class TradeJournal:
                     return ("cancelled", None)   # limit never filled -> no trade
                 return ("pending", None)
             p.filled_at = str(rows["timestamp"].iloc[fill_i])   # record the BAR time of the fill
+            # The limit sits between the open price and the stop, so a candle that reached the
+            # stop passed the limit first: the trade filled and was stopped out.
+            bar = rows.iloc[fill_i]
+            if p.strict_exits and (bar["low"] <= p.stop if p.direction > 0 else bar["high"] >= p.stop):
+                return ("miss", -1.0)
         elif p.pending_limit:
             # Already filled on an earlier pass — NEVER re-run the fill search. A
             # stale/limited window could fail to re-detect the fill bar and would
@@ -320,6 +328,11 @@ class TradeJournal:
         # 2) RESOLVE phase from the bar after fill — via the SHARED resolver
         # (backtest/resolver.py) so a live trade and a backtest never disagree.
         fwd = rows.iloc[fill_i + 1:]
+        if p.strict_exits:
+            # Only candles that closed by the deadline count, so a late or skipped scan
+            # records the same exit as one that ran on time.
+            step = pd.Timedelta(p.timeframe)
+            fwd = fwd[pd.to_datetime(fwd["timestamp"], utc=True) + step <= pd.Timestamp(p.deadline)]
         d = p.direction
         win_r = float(p.target_r) if p.target_r is not None else d * (p.target - p.entry) / risk
         tp1_r = (d * (p.tp1 - p.entry) / risk) if p.tp1 is not None else None
