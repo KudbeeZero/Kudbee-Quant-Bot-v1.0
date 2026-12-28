@@ -3356,3 +3356,11 @@ Owner directive; plan and preregistration in `docs/VECTOR_RECOVERY_RESEARCH_PLAN
   at 0.09%. The charts still omit the live pauses and the from-order deadline (lab.html says so).
 - `leverage-report.html` (June brief): correction notice. Recorded before #157/#158; its "maker fills measured"
   claim is the paper journal's touch assumption. Not rerun.
+
+## §128 · Vector Recovery Lab, Round 2: nothing qualifies (2026-12-28)
+124 preregistered tests (V06-V17, 5m to 1d, ten coins, matched placebo zones): 0 candidates, 92 rejected, 30
+inconclusive, 2 informative. Vector bodies progress 50%→75% less often than ordinary ones; no setup pays after fees
+on 5m-1h. Fresh FVG first touch beats a used-gap return by ~+0.02-0.03R (gross) on 5m/15m, both still losing: the
+live `v_fvg` vote (CROSSROADS X12) deserves its own test. Report `docs/research/vector_recovery_round2.md`,
+page `vector-lab.html`, code `signals/vector_events.py` (research only; a test stops trading code importing it).
+- Site CSP blocks inline scripts: page scripts go in `assets/js/`.

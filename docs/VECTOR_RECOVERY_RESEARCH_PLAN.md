@@ -77,6 +77,11 @@ per-coin tables are descriptive only.
 The more that is tested, the more will pass by luck: corrections are applied within a round, and a candidate from
 any round must then hold up in forward paper trading.
 
+## Status 2026-12-28
+Round 1 and Round 2 (owner's V06-V17 list, which replaces the numbering above) are done: no candidates (MEMORY
+§126, §128). A results page exists (`vector-lab.html`). Open: the deferred ideas in the Round 2 preregistration,
+V20 recovery exits (no candidate to test them on), a stored zone history, and zone charts.
+
 ## 5. Deliverables and order
 
 1. This plan. 2. `signals/vector_recovery.py` and tests. 3. Round 1 script and report. 4. Persistent store
