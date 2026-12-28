@@ -17,3 +17,14 @@ bracket backtest, 2024-06 to 2026-12, ten coins        trades   total R   avg R
   fvg_fill                   old          11102       +18 +0.0016
   fvg_fill                   new          10941      -425 -0.0389
 ```
+
+## Live view (not visible in the table above)
+
+The table compares finished history, where `prior_ny_high/low` and `prev_day_color` do not change. The fault was
+live only. BTC 1h, 2026, 98 moments: the latest candle's value against the same candle in the full history.
+
+| Column | Old code disagreed | Fixed code disagreed |
+|---|---|---|
+| prior_ny_high | 49 | 0 |
+| prior_ny_low | 49 | 0 |
+| prev_day_color | 23 | 0 |
