@@ -1,0 +1,541 @@
+variant,by,group,net
+A01 baseline,sym,ADAUSDT,0.02395
+A01 baseline,sym,AVAXUSDT,-0.01869
+A01 baseline,sym,BNBUSDT,-0.001803
+A01 baseline,sym,BTCUSDT,0.00101
+A01 baseline,sym,DOGEUSDT,0.04521
+A01 baseline,sym,DOTUSDT,-0.05382
+A01 baseline,sym,ETHUSDT,0.05774
+A01 baseline,sym,LINKUSDT,0.02497
+A01 baseline,sym,SOLUSDT,0.02594
+A01 baseline,sym,XRPUSDT,-0.00787
+A01 baseline,year,2019,0.06995
+A01 baseline,year,2020,0.1306
+A01 baseline,year,2021,0.0718
+A01 baseline,year,2022,0.03142
+A01 baseline,year,2023,-0.06492
+A01 baseline,year,2024,0.00132
+A01 baseline,year,2025,-0.09045
+A01 baseline,year,2026,-0.004252
+A01 baseline,d,-1,0.01533
+A01 baseline,d,1,0.007016
+A02 no v_fvg (5 of 9),sym,ADAUSDT,0.01618
+A02 no v_fvg (5 of 9),sym,AVAXUSDT,0.006728
+A02 no v_fvg (5 of 9),sym,BNBUSDT,0.005074
+A02 no v_fvg (5 of 9),sym,BTCUSDT,-0.01818
+A02 no v_fvg (5 of 9),sym,DOGEUSDT,0.01178
+A02 no v_fvg (5 of 9),sym,DOTUSDT,-0.02641
+A02 no v_fvg (5 of 9),sym,ETHUSDT,0.04318
+A02 no v_fvg (5 of 9),sym,LINKUSDT,-0.005151
+A02 no v_fvg (5 of 9),sym,SOLUSDT,0.003538
+A02 no v_fvg (5 of 9),sym,XRPUSDT,-0.007549
+A02 no v_fvg (5 of 9),year,2019,0.0508
+A02 no v_fvg (5 of 9),year,2020,0.1185
+A02 no v_fvg (5 of 9),year,2021,0.05722
+A02 no v_fvg (5 of 9),year,2022,0.0194
+A02 no v_fvg (5 of 9),year,2023,-0.07301
+A02 no v_fvg (5 of 9),year,2024,-0.001063
+A02 no v_fvg (5 of 9),year,2025,-0.08044
+A02 no v_fvg (5 of 9),year,2026,-0.01287
+A02 no v_fvg (5 of 9),d,-1,0.00676
+A02 no v_fvg (5 of 9),d,1,-0.0001068
+A02 no v_fvg (4 of 9),sym,ADAUSDT,0.01869
+A02 no v_fvg (4 of 9),sym,AVAXUSDT,0.03204
+A02 no v_fvg (4 of 9),sym,BNBUSDT,0.003621
+A02 no v_fvg (4 of 9),sym,BTCUSDT,0.005592
+A02 no v_fvg (4 of 9),sym,DOGEUSDT,0.03179
+A02 no v_fvg (4 of 9),sym,DOTUSDT,-0.01935
+A02 no v_fvg (4 of 9),sym,ETHUSDT,0.05352
+A02 no v_fvg (4 of 9),sym,LINKUSDT,0.0006336
+A02 no v_fvg (4 of 9),sym,SOLUSDT,0.01628
+A02 no v_fvg (4 of 9),sym,XRPUSDT,-0.02813
+A02 no v_fvg (4 of 9),year,2019,0.08836
+A02 no v_fvg (4 of 9),year,2020,0.1146
+A02 no v_fvg (4 of 9),year,2021,0.06555
+A02 no v_fvg (4 of 9),year,2022,0.02897
+A02 no v_fvg (4 of 9),year,2023,-0.06322
+A02 no v_fvg (4 of 9),year,2024,-0.01081
+A02 no v_fvg (4 of 9),year,2025,-0.06252
+A02 no v_fvg (4 of 9),year,2026,-0.008049
+A02 no v_fvg (4 of 9),d,-1,0.002001
+A02 no v_fvg (4 of 9),d,1,0.02153
+A06 no v_vector (5 of 9),sym,ADAUSDT,0.02382
+A06 no v_vector (5 of 9),sym,AVAXUSDT,-0.01407
+A06 no v_vector (5 of 9),sym,BNBUSDT,0.0114
+A06 no v_vector (5 of 9),sym,BTCUSDT,-0.006564
+A06 no v_vector (5 of 9),sym,DOGEUSDT,0.0358
+A06 no v_vector (5 of 9),sym,DOTUSDT,-0.04746
+A06 no v_vector (5 of 9),sym,ETHUSDT,0.03702
+A06 no v_vector (5 of 9),sym,LINKUSDT,0.02949
+A06 no v_vector (5 of 9),sym,SOLUSDT,0.04371
+A06 no v_vector (5 of 9),sym,XRPUSDT,0.003272
+A06 no v_vector (5 of 9),year,2019,0.0901
+A06 no v_vector (5 of 9),year,2020,0.1135
+A06 no v_vector (5 of 9),year,2021,0.07038
+A06 no v_vector (5 of 9),year,2022,0.04036
+A06 no v_vector (5 of 9),year,2023,-0.06462
+A06 no v_vector (5 of 9),year,2024,-0.01937
+A06 no v_vector (5 of 9),year,2025,-0.07746
+A06 no v_vector (5 of 9),year,2026,0.004687
+A06 no v_vector (5 of 9),d,-1,0.02395
+A06 no v_vector (5 of 9),d,1,0.001747
+A06 no v_vector (4 of 9),sym,ADAUSDT,0.01995
+A06 no v_vector (4 of 9),sym,AVAXUSDT,0.03226
+A06 no v_vector (4 of 9),sym,BNBUSDT,-0.005952
+A06 no v_vector (4 of 9),sym,BTCUSDT,0.01415
+A06 no v_vector (4 of 9),sym,DOGEUSDT,0.002494
+A06 no v_vector (4 of 9),sym,DOTUSDT,-0.007298
+A06 no v_vector (4 of 9),sym,ETHUSDT,0.03043
+A06 no v_vector (4 of 9),sym,LINKUSDT,-0.01703
+A06 no v_vector (4 of 9),sym,SOLUSDT,0.01267
+A06 no v_vector (4 of 9),sym,XRPUSDT,-0.01947
+A06 no v_vector (4 of 9),year,2019,0.06191
+A06 no v_vector (4 of 9),year,2020,0.1103
+A06 no v_vector (4 of 9),year,2021,0.05898
+A06 no v_vector (4 of 9),year,2022,0.02077
+A06 no v_vector (4 of 9),year,2023,-0.06264
+A06 no v_vector (4 of 9),year,2024,-0.03209
+A06 no v_vector (4 of 9),year,2025,-0.05845
+A06 no v_vector (4 of 9),year,2026,-0.002807
+A06 no v_vector (4 of 9),d,-1,0.002889
+A06 no v_vector (4 of 9),d,1,0.00848
+A07 no v_emastack (5 of 9),sym,ADAUSDT,-0.01072
+A07 no v_emastack (5 of 9),sym,AVAXUSDT,-0.03962
+A07 no v_emastack (5 of 9),sym,BNBUSDT,-0.02662
+A07 no v_emastack (5 of 9),sym,BTCUSDT,-0.03197
+A07 no v_emastack (5 of 9),sym,DOGEUSDT,0.02212
+A07 no v_emastack (5 of 9),sym,DOTUSDT,-0.09597
+A07 no v_emastack (5 of 9),sym,ETHUSDT,0.02195
+A07 no v_emastack (5 of 9),sym,LINKUSDT,-0.01018
+A07 no v_emastack (5 of 9),sym,SOLUSDT,-0.01267
+A07 no v_emastack (5 of 9),sym,XRPUSDT,0.02796
+A07 no v_emastack (5 of 9),year,2019,-0.004373
+A07 no v_emastack (5 of 9),year,2020,0.149
+A07 no v_emastack (5 of 9),year,2021,0.07049
+A07 no v_emastack (5 of 9),year,2022,-0.01133
+A07 no v_emastack (5 of 9),year,2023,-0.1082
+A07 no v_emastack (5 of 9),year,2024,-0.03827
+A07 no v_emastack (5 of 9),year,2025,-0.1045
+A07 no v_emastack (5 of 9),year,2026,-0.0168
+A07 no v_emastack (5 of 9),d,-1,-0.01624
+A07 no v_emastack (5 of 9),d,1,-0.01101
+A07 no v_emastack (4 of 9),sym,ADAUSDT,0.01128
+A07 no v_emastack (4 of 9),sym,AVAXUSDT,0.0008757
+A07 no v_emastack (4 of 9),sym,BNBUSDT,-0.006856
+A07 no v_emastack (4 of 9),sym,BTCUSDT,0.01025
+A07 no v_emastack (4 of 9),sym,DOGEUSDT,0.03734
+A07 no v_emastack (4 of 9),sym,DOTUSDT,-0.02003
+A07 no v_emastack (4 of 9),sym,ETHUSDT,0.04445
+A07 no v_emastack (4 of 9),sym,LINKUSDT,0.011
+A07 no v_emastack (4 of 9),sym,SOLUSDT,0.03898
+A07 no v_emastack (4 of 9),sym,XRPUSDT,-0.01604
+A07 no v_emastack (4 of 9),year,2019,0.07349
+A07 no v_emastack (4 of 9),year,2020,0.1087
+A07 no v_emastack (4 of 9),year,2021,0.05473
+A07 no v_emastack (4 of 9),year,2022,0.0315
+A07 no v_emastack (4 of 9),year,2023,-0.05437
+A07 no v_emastack (4 of 9),year,2024,0.000495
+A07 no v_emastack (4 of 9),year,2025,-0.07833
+A07 no v_emastack (4 of 9),year,2026,0.004152
+A07 no v_emastack (4 of 9),d,-1,0.01343
+A07 no v_emastack (4 of 9),d,1,0.009042
+A07 no v_emafast (5 of 9),sym,ADAUSDT,0.001755
+A07 no v_emafast (5 of 9),sym,AVAXUSDT,0.004711
+A07 no v_emafast (5 of 9),sym,BNBUSDT,0.004415
+A07 no v_emafast (5 of 9),sym,BTCUSDT,-0.02823
+A07 no v_emafast (5 of 9),sym,DOGEUSDT,-0.0112
+A07 no v_emafast (5 of 9),sym,DOTUSDT,-0.05939
+A07 no v_emafast (5 of 9),sym,ETHUSDT,-0.02241
+A07 no v_emafast (5 of 9),sym,LINKUSDT,-0.02106
+A07 no v_emafast (5 of 9),sym,SOLUSDT,-0.005228
+A07 no v_emafast (5 of 9),sym,XRPUSDT,0.02723
+A07 no v_emafast (5 of 9),year,2019,0.04628
+A07 no v_emafast (5 of 9),year,2020,0.1265
+A07 no v_emafast (5 of 9),year,2021,0.06658
+A07 no v_emafast (5 of 9),year,2022,0.0002149
+A07 no v_emafast (5 of 9),year,2023,-0.09356
+A07 no v_emafast (5 of 9),year,2024,-0.06636
+A07 no v_emafast (5 of 9),year,2025,-0.1036
+A07 no v_emafast (5 of 9),year,2026,-0.001086
+A07 no v_emafast (5 of 9),d,-1,-0.02196
+A07 no v_emafast (5 of 9),d,1,0.0003196
+A07 no v_emafast (4 of 9),sym,ADAUSDT,0.01036
+A07 no v_emafast (4 of 9),sym,AVAXUSDT,-0.01154
+A07 no v_emafast (4 of 9),sym,BNBUSDT,0.002248
+A07 no v_emafast (4 of 9),sym,BTCUSDT,-0.005263
+A07 no v_emafast (4 of 9),sym,DOGEUSDT,0.01834
+A07 no v_emafast (4 of 9),sym,DOTUSDT,-0.01352
+A07 no v_emafast (4 of 9),sym,ETHUSDT,0.05625
+A07 no v_emafast (4 of 9),sym,LINKUSDT,-0.004123
+A07 no v_emafast (4 of 9),sym,SOLUSDT,0.01582
+A07 no v_emafast (4 of 9),sym,XRPUSDT,0.02059
+A07 no v_emafast (4 of 9),year,2019,0.06403
+A07 no v_emafast (4 of 9),year,2020,0.1105
+A07 no v_emafast (4 of 9),year,2021,0.05855
+A07 no v_emafast (4 of 9),year,2022,0.04561
+A07 no v_emafast (4 of 9),year,2023,-0.05667
+A07 no v_emafast (4 of 9),year,2024,-0.01128
+A07 no v_emafast (4 of 9),year,2025,-0.09217
+A07 no v_emafast (4 of 9),year,2026,0.008555
+A07 no v_emafast (4 of 9),d,-1,0.01454
+A07 no v_emafast (4 of 9),d,1,0.004982
+A07 no v_cloud (5 of 9),sym,ADAUSDT,0.01058
+A07 no v_cloud (5 of 9),sym,AVAXUSDT,-0.02893
+A07 no v_cloud (5 of 9),sym,BNBUSDT,-0.004004
+A07 no v_cloud (5 of 9),sym,BTCUSDT,-0.01918
+A07 no v_cloud (5 of 9),sym,DOGEUSDT,0.01818
+A07 no v_cloud (5 of 9),sym,DOTUSDT,-0.09687
+A07 no v_cloud (5 of 9),sym,ETHUSDT,-0.0121
+A07 no v_cloud (5 of 9),sym,LINKUSDT,-0.008271
+A07 no v_cloud (5 of 9),sym,SOLUSDT,0.0002316
+A07 no v_cloud (5 of 9),sym,XRPUSDT,0.02489
+A07 no v_cloud (5 of 9),year,2019,0.01785
+A07 no v_cloud (5 of 9),year,2020,0.1348
+A07 no v_cloud (5 of 9),year,2021,0.09083
+A07 no v_cloud (5 of 9),year,2022,-0.02256
+A07 no v_cloud (5 of 9),year,2023,-0.1051
+A07 no v_cloud (5 of 9),year,2024,-0.05118
+A07 no v_cloud (5 of 9),year,2025,-0.09194
+A07 no v_cloud (5 of 9),year,2026,-0.006495
+A07 no v_cloud (5 of 9),d,-1,-0.009267
+A07 no v_cloud (5 of 9),d,1,-0.0098
+A07 no v_cloud (4 of 9),sym,ADAUSDT,0.004772
+A07 no v_cloud (4 of 9),sym,AVAXUSDT,-0.03182
+A07 no v_cloud (4 of 9),sym,BNBUSDT,-0.004812
+A07 no v_cloud (4 of 9),sym,BTCUSDT,0.01801
+A07 no v_cloud (4 of 9),sym,DOGEUSDT,0.03243
+A07 no v_cloud (4 of 9),sym,DOTUSDT,-0.03462
+A07 no v_cloud (4 of 9),sym,ETHUSDT,0.05246
+A07 no v_cloud (4 of 9),sym,LINKUSDT,0.01621
+A07 no v_cloud (4 of 9),sym,SOLUSDT,0.04618
+A07 no v_cloud (4 of 9),sym,XRPUSDT,-0.01491
+A07 no v_cloud (4 of 9),year,2019,0.06539
+A07 no v_cloud (4 of 9),year,2020,0.1383
+A07 no v_cloud (4 of 9),year,2021,0.06108
+A07 no v_cloud (4 of 9),year,2022,0.02999
+A07 no v_cloud (4 of 9),year,2023,-0.04685
+A07 no v_cloud (4 of 9),year,2024,-0.01046
+A07 no v_cloud (4 of 9),year,2025,-0.1022
+A07 no v_cloud (4 of 9),year,2026,-0.002902
+A07 no v_cloud (4 of 9),d,-1,0.01058
+A07 no v_cloud (4 of 9),d,1,0.007968
+A07 no v_vwap (5 of 9),sym,ADAUSDT,0.004636
+A07 no v_vwap (5 of 9),sym,AVAXUSDT,-0.02301
+A07 no v_vwap (5 of 9),sym,BNBUSDT,-0.02747
+A07 no v_vwap (5 of 9),sym,BTCUSDT,-0.026
+A07 no v_vwap (5 of 9),sym,DOGEUSDT,0.003216
+A07 no v_vwap (5 of 9),sym,DOTUSDT,-0.09392
+A07 no v_vwap (5 of 9),sym,ETHUSDT,-0.03012
+A07 no v_vwap (5 of 9),sym,LINKUSDT,-0.04156
+A07 no v_vwap (5 of 9),sym,SOLUSDT,-0.003265
+A07 no v_vwap (5 of 9),sym,XRPUSDT,0.01992
+A07 no v_vwap (5 of 9),year,2019,-0.042
+A07 no v_vwap (5 of 9),year,2020,0.1358
+A07 no v_vwap (5 of 9),year,2021,0.06814
+A07 no v_vwap (5 of 9),year,2022,-0.0147
+A07 no v_vwap (5 of 9),year,2023,-0.1265
+A07 no v_vwap (5 of 9),year,2024,-0.05152
+A07 no v_vwap (5 of 9),year,2025,-0.09071
+A07 no v_vwap (5 of 9),year,2026,-0.0171
+A07 no v_vwap (5 of 9),d,-1,-0.01633
+A07 no v_vwap (5 of 9),d,1,-0.02446
+A07 no v_vwap (4 of 9),sym,ADAUSDT,0.01431
+A07 no v_vwap (4 of 9),sym,AVAXUSDT,-0.03337
+A07 no v_vwap (4 of 9),sym,BNBUSDT,-0.01356
+A07 no v_vwap (4 of 9),sym,BTCUSDT,0.00386
+A07 no v_vwap (4 of 9),sym,DOGEUSDT,0.02974
+A07 no v_vwap (4 of 9),sym,DOTUSDT,-0.05148
+A07 no v_vwap (4 of 9),sym,ETHUSDT,0.03008
+A07 no v_vwap (4 of 9),sym,LINKUSDT,0.002735
+A07 no v_vwap (4 of 9),sym,SOLUSDT,0.01215
+A07 no v_vwap (4 of 9),sym,XRPUSDT,-0.0002076
+A07 no v_vwap (4 of 9),year,2019,0.03088
+A07 no v_vwap (4 of 9),year,2020,0.1257
+A07 no v_vwap (4 of 9),year,2021,0.05046
+A07 no v_vwap (4 of 9),year,2022,0.01962
+A07 no v_vwap (4 of 9),year,2023,-0.07146
+A07 no v_vwap (4 of 9),year,2024,-0.006543
+A07 no v_vwap (4 of 9),year,2025,-0.09383
+A07 no v_vwap (4 of 9),year,2026,-0.002701
+A07 no v_vwap (4 of 9),d,-1,0.006117
+A07 no v_vwap (4 of 9),d,1,-0.004242
+A07 no v_dopen (5 of 9),sym,ADAUSDT,0.04399
+A07 no v_dopen (5 of 9),sym,AVAXUSDT,-0.02567
+A07 no v_dopen (5 of 9),sym,BNBUSDT,0.008002
+A07 no v_dopen (5 of 9),sym,BTCUSDT,-0.01142
+A07 no v_dopen (5 of 9),sym,DOGEUSDT,0.0144
+A07 no v_dopen (5 of 9),sym,DOTUSDT,-0.1022
+A07 no v_dopen (5 of 9),sym,ETHUSDT,0.004324
+A07 no v_dopen (5 of 9),sym,LINKUSDT,0.008017
+A07 no v_dopen (5 of 9),sym,SOLUSDT,0.01886
+A07 no v_dopen (5 of 9),sym,XRPUSDT,0.00784
+A07 no v_dopen (5 of 9),year,2019,0.03792
+A07 no v_dopen (5 of 9),year,2020,0.1379
+A07 no v_dopen (5 of 9),year,2021,0.09219
+A07 no v_dopen (5 of 9),year,2022,-0.02107
+A07 no v_dopen (5 of 9),year,2023,-0.1092
+A07 no v_dopen (5 of 9),year,2024,-0.03363
+A07 no v_dopen (5 of 9),year,2025,-0.07515
+A07 no v_dopen (5 of 9),year,2026,0.005918
+A07 no v_dopen (5 of 9),d,-1,-0.01338
+A07 no v_dopen (5 of 9),d,1,0.009451
+A07 no v_dopen (4 of 9),sym,ADAUSDT,0.03515
+A07 no v_dopen (4 of 9),sym,AVAXUSDT,-0.01392
+A07 no v_dopen (4 of 9),sym,BNBUSDT,-0.0009227
+A07 no v_dopen (4 of 9),sym,BTCUSDT,0.001266
+A07 no v_dopen (4 of 9),sym,DOGEUSDT,0.03448
+A07 no v_dopen (4 of 9),sym,DOTUSDT,-0.04744
+A07 no v_dopen (4 of 9),sym,ETHUSDT,0.07148
+A07 no v_dopen (4 of 9),sym,LINKUSDT,0.0051
+A07 no v_dopen (4 of 9),sym,SOLUSDT,0.02916
+A07 no v_dopen (4 of 9),sym,XRPUSDT,-0.0148
+A07 no v_dopen (4 of 9),year,2019,0.07422
+A07 no v_dopen (4 of 9),year,2020,0.123
+A07 no v_dopen (4 of 9),year,2021,0.06969
+A07 no v_dopen (4 of 9),year,2022,0.04141
+A07 no v_dopen (4 of 9),year,2023,-0.07257
+A07 no v_dopen (4 of 9),year,2024,-0.01024
+A07 no v_dopen (4 of 9),year,2025,-0.07582
+A07 no v_dopen (4 of 9),year,2026,-0.005478
+A07 no v_dopen (4 of 9),d,-1,0.008042
+A07 no v_dopen (4 of 9),d,1,0.01417
+A07 no v_pivot (5 of 9),sym,ADAUSDT,0.01683
+A07 no v_pivot (5 of 9),sym,AVAXUSDT,-0.0105
+A07 no v_pivot (5 of 9),sym,BNBUSDT,-0.02494
+A07 no v_pivot (5 of 9),sym,BTCUSDT,-0.02867
+A07 no v_pivot (5 of 9),sym,DOGEUSDT,0.008361
+A07 no v_pivot (5 of 9),sym,DOTUSDT,-0.07386
+A07 no v_pivot (5 of 9),sym,ETHUSDT,-0.01399
+A07 no v_pivot (5 of 9),sym,LINKUSDT,-0.02
+A07 no v_pivot (5 of 9),sym,SOLUSDT,0.007426
+A07 no v_pivot (5 of 9),sym,XRPUSDT,0.01317
+A07 no v_pivot (5 of 9),year,2019,0.01284
+A07 no v_pivot (5 of 9),year,2020,0.1536
+A07 no v_pivot (5 of 9),year,2021,0.07552
+A07 no v_pivot (5 of 9),year,2022,-0.02502
+A07 no v_pivot (5 of 9),year,2023,-0.1106
+A07 no v_pivot (5 of 9),year,2024,-0.05147
+A07 no v_pivot (5 of 9),year,2025,-0.08679
+A07 no v_pivot (5 of 9),year,2026,-0.01601
+A07 no v_pivot (5 of 9),d,-1,-0.01338
+A07 no v_pivot (5 of 9),d,1,-0.01057
+A07 no v_pivot (4 of 9),sym,ADAUSDT,0.01918
+A07 no v_pivot (4 of 9),sym,AVAXUSDT,-0.02438
+A07 no v_pivot (4 of 9),sym,BNBUSDT,-0.007388
+A07 no v_pivot (4 of 9),sym,BTCUSDT,-0.007606
+A07 no v_pivot (4 of 9),sym,DOGEUSDT,0.04821
+A07 no v_pivot (4 of 9),sym,DOTUSDT,-0.03441
+A07 no v_pivot (4 of 9),sym,ETHUSDT,0.06488
+A07 no v_pivot (4 of 9),sym,LINKUSDT,0.01198
+A07 no v_pivot (4 of 9),sym,SOLUSDT,0.007988
+A07 no v_pivot (4 of 9),sym,XRPUSDT,-0.02983
+A07 no v_pivot (4 of 9),year,2019,0.06932
+A07 no v_pivot (4 of 9),year,2020,0.1217
+A07 no v_pivot (4 of 9),year,2021,0.05661
+A07 no v_pivot (4 of 9),year,2022,0.02072
+A07 no v_pivot (4 of 9),year,2023,-0.06246
+A07 no v_pivot (4 of 9),year,2024,-0.006318
+A07 no v_pivot (4 of 9),year,2025,-0.08348
+A07 no v_pivot (4 of 9),year,2026,-0.01058
+A07 no v_pivot (4 of 9),d,-1,0.007636
+A07 no v_pivot (4 of 9),d,1,0.004272
+A07 no v_pd (5 of 9),sym,ADAUSDT,0.02626
+A07 no v_pd (5 of 9),sym,AVAXUSDT,0.009187
+A07 no v_pd (5 of 9),sym,BNBUSDT,-0.006115
+A07 no v_pd (5 of 9),sym,BTCUSDT,0.02185
+A07 no v_pd (5 of 9),sym,DOGEUSDT,0.001429
+A07 no v_pd (5 of 9),sym,DOTUSDT,-0.04067
+A07 no v_pd (5 of 9),sym,ETHUSDT,0.04267
+A07 no v_pd (5 of 9),sym,LINKUSDT,-0.0105
+A07 no v_pd (5 of 9),sym,SOLUSDT,0.03109
+A07 no v_pd (5 of 9),sym,XRPUSDT,0.003003
+A07 no v_pd (5 of 9),year,2019,0.07142
+A07 no v_pd (5 of 9),year,2020,0.1001
+A07 no v_pd (5 of 9),year,2021,0.07194
+A07 no v_pd (5 of 9),year,2022,0.03014
+A07 no v_pd (5 of 9),year,2023,-0.07278
+A07 no v_pd (5 of 9),year,2024,-0.01725
+A07 no v_pd (5 of 9),year,2025,-0.06508
+A07 no v_pd (5 of 9),year,2026,-0.001756
+A07 no v_pd (5 of 9),d,-1,0.004723
+A07 no v_pd (5 of 9),d,1,0.01189
+A07 no v_pd (4 of 9),sym,ADAUSDT,0.03195
+A07 no v_pd (4 of 9),sym,AVAXUSDT,0.02339
+A07 no v_pd (4 of 9),sym,BNBUSDT,-0.01563
+A07 no v_pd (4 of 9),sym,BTCUSDT,0.017
+A07 no v_pd (4 of 9),sym,DOGEUSDT,-0.002991
+A07 no v_pd (4 of 9),sym,DOTUSDT,-0.01108
+A07 no v_pd (4 of 9),sym,ETHUSDT,0.04539
+A07 no v_pd (4 of 9),sym,LINKUSDT,0.003587
+A07 no v_pd (4 of 9),sym,SOLUSDT,0.02705
+A07 no v_pd (4 of 9),sym,XRPUSDT,-0.01588
+A07 no v_pd (4 of 9),year,2019,0.07682
+A07 no v_pd (4 of 9),year,2020,0.1009
+A07 no v_pd (4 of 9),year,2021,0.05452
+A07 no v_pd (4 of 9),year,2022,0.0402
+A07 no v_pd (4 of 9),year,2023,-0.05979
+A07 no v_pd (4 of 9),year,2024,0.003464
+A07 no v_pd (4 of 9),year,2025,-0.07975
+A07 no v_pd (4 of 9),year,2026,-0.005792
+A07 no v_pd (4 of 9),d,-1,0.004638
+A07 no v_pd (4 of 9),d,1,0.01555
+A07 no v_sweep (5 of 9),sym,ADAUSDT,0.02624
+A07 no v_sweep (5 of 9),sym,AVAXUSDT,-0.003826
+A07 no v_sweep (5 of 9),sym,BNBUSDT,0.0056
+A07 no v_sweep (5 of 9),sym,BTCUSDT,0.00893
+A07 no v_sweep (5 of 9),sym,DOGEUSDT,0.03516
+A07 no v_sweep (5 of 9),sym,DOTUSDT,-0.04828
+A07 no v_sweep (5 of 9),sym,ETHUSDT,0.02891
+A07 no v_sweep (5 of 9),sym,LINKUSDT,0.008509
+A07 no v_sweep (5 of 9),sym,SOLUSDT,0.01619
+A07 no v_sweep (5 of 9),sym,XRPUSDT,-0.005522
+A07 no v_sweep (5 of 9),year,2019,0.05345
+A07 no v_sweep (5 of 9),year,2020,0.1038
+A07 no v_sweep (5 of 9),year,2021,0.07541
+A07 no v_sweep (5 of 9),year,2022,0.03227
+A07 no v_sweep (5 of 9),year,2023,-0.06323
+A07 no v_sweep (5 of 9),year,2024,-0.001245
+A07 no v_sweep (5 of 9),year,2025,-0.07896
+A07 no v_sweep (5 of 9),year,2026,-0.009881
+A07 no v_sweep (5 of 9),d,-1,0.007491
+A07 no v_sweep (5 of 9),d,1,0.009243
+A07 no v_sweep (4 of 9),sym,ADAUSDT,0.02708
+A07 no v_sweep (4 of 9),sym,AVAXUSDT,0.01659
+A07 no v_sweep (4 of 9),sym,BNBUSDT,-0.0117
+A07 no v_sweep (4 of 9),sym,BTCUSDT,0.005684
+A07 no v_sweep (4 of 9),sym,DOGEUSDT,0.004609
+A07 no v_sweep (4 of 9),sym,DOTUSDT,0.003864
+A07 no v_sweep (4 of 9),sym,ETHUSDT,0.03088
+A07 no v_sweep (4 of 9),sym,LINKUSDT,-0.02648
+A07 no v_sweep (4 of 9),sym,SOLUSDT,0.005951
+A07 no v_sweep (4 of 9),sym,XRPUSDT,-0.01042
+A07 no v_sweep (4 of 9),year,2019,0.06595
+A07 no v_sweep (4 of 9),year,2020,0.1089
+A07 no v_sweep (4 of 9),year,2021,0.0582
+A07 no v_sweep (4 of 9),year,2022,0.02018
+A07 no v_sweep (4 of 9),year,2023,-0.06527
+A07 no v_sweep (4 of 9),year,2024,-0.03053
+A07 no v_sweep (4 of 9),year,2025,-0.06229
+A07 no v_sweep (4 of 9),year,2026,-0.008895
+A07 no v_sweep (4 of 9),d,-1,-6.905e-05
+A07 no v_sweep (4 of 9),d,1,0.008437
+A03 fresh gaps only,sym,ADAUSDT,0.01602
+A03 fresh gaps only,sym,AVAXUSDT,0.01117
+A03 fresh gaps only,sym,BNBUSDT,0.01332
+A03 fresh gaps only,sym,BTCUSDT,-0.01409
+A03 fresh gaps only,sym,DOGEUSDT,0.01471
+A03 fresh gaps only,sym,DOTUSDT,-0.02434
+A03 fresh gaps only,sym,ETHUSDT,0.05412
+A03 fresh gaps only,sym,LINKUSDT,0.008158
+A03 fresh gaps only,sym,SOLUSDT,0.0001571
+A03 fresh gaps only,sym,XRPUSDT,-0.004887
+A03 fresh gaps only,year,2019,0.04202
+A03 fresh gaps only,year,2020,0.1171
+A03 fresh gaps only,year,2021,0.0641
+A03 fresh gaps only,year,2022,0.02579
+A03 fresh gaps only,year,2023,-0.06557
+A03 fresh gaps only,year,2024,0.008058
+A03 fresh gaps only,year,2025,-0.07226
+A03 fresh gaps only,year,2026,-0.009801
+A03 fresh gaps only,d,-1,0.01231
+A03 fresh gaps only,d,1,0.003721
+A04 partly used gaps only,sym,ADAUSDT,0.01787
+A04 partly used gaps only,sym,AVAXUSDT,-0.0002322
+A04 partly used gaps only,sym,BNBUSDT,-0.005538
+A04 partly used gaps only,sym,BTCUSDT,-0.01551
+A04 partly used gaps only,sym,DOGEUSDT,0.02403
+A04 partly used gaps only,sym,DOTUSDT,-0.05055
+A04 partly used gaps only,sym,ETHUSDT,0.03994
+A04 partly used gaps only,sym,LINKUSDT,-0.01212
+A04 partly used gaps only,sym,SOLUSDT,0.007047
+A04 partly used gaps only,sym,XRPUSDT,-0.006276
+A04 partly used gaps only,year,2019,0.05004
+A04 partly used gaps only,year,2020,0.123
+A04 partly used gaps only,year,2021,0.06775
+A04 partly used gaps only,year,2022,0.01887
+A04 partly used gaps only,year,2023,-0.07852
+A04 partly used gaps only,year,2024,-0.01409
+A04 partly used gaps only,year,2025,-0.09432
+A04 partly used gaps only,year,2026,-0.01352
+A04 partly used gaps only,d,-1,0.001672
+A04 partly used gaps only,d,1,-0.0003442
+A05 no fully used gaps,sym,ADAUSDT,0.01251
+A05 no fully used gaps,sym,AVAXUSDT,0.008516
+A05 no fully used gaps,sym,BNBUSDT,0.0002107
+A05 no fully used gaps,sym,BTCUSDT,-0.01449
+A05 no fully used gaps,sym,DOGEUSDT,0.02886
+A05 no fully used gaps,sym,DOTUSDT,-0.04481
+A05 no fully used gaps,sym,ETHUSDT,0.04839
+A05 no fully used gaps,sym,LINKUSDT,0.0002109
+A05 no fully used gaps,sym,SOLUSDT,0.007005
+A05 no fully used gaps,sym,XRPUSDT,-0.001325
+A05 no fully used gaps,year,2019,0.04201
+A05 no fully used gaps,year,2020,0.1216
+A05 no fully used gaps,year,2021,0.07954
+A05 no fully used gaps,year,2022,0.02117
+A05 no fully used gaps,year,2023,-0.07124
+A05 no fully used gaps,year,2024,-0.001313
+A05 no fully used gaps,year,2025,-0.08432
+A05 no fully used gaps,year,2026,-0.01754
+A05 no fully used gaps,d,-1,0.006859
+A05 no fully used gaps,d,1,0.003609
+A08 no trend filter,sym,ADAUSDT,0.007079
+A08 no trend filter,sym,AVAXUSDT,-0.01395
+A08 no trend filter,sym,BNBUSDT,0.007316
+A08 no trend filter,sym,BTCUSDT,-0.03363
+A08 no trend filter,sym,DOGEUSDT,0.01692
+A08 no trend filter,sym,DOTUSDT,-0.06894
+A08 no trend filter,sym,ETHUSDT,0.02691
+A08 no trend filter,sym,LINKUSDT,0.008137
+A08 no trend filter,sym,SOLUSDT,0.01741
+A08 no trend filter,sym,XRPUSDT,-0.02329
+A08 no trend filter,year,2019,0.05877
+A08 no trend filter,year,2020,0.09805
+A08 no trend filter,year,2021,0.04764
+A08 no trend filter,year,2022,-0.01198
+A08 no trend filter,year,2023,-0.07279
+A08 no trend filter,year,2024,0.01577
+A08 no trend filter,year,2025,-0.09234
+A08 no trend filter,year,2026,-0.02431
+A08 no trend filter,d,-1,0.01574
+A08 no trend filter,d,1,-0.02308
+A08 no friday filter,sym,ADAUSDT,0.02187
+A08 no friday filter,sym,AVAXUSDT,-0.009451
+A08 no friday filter,sym,BNBUSDT,-0.003439
+A08 no friday filter,sym,BTCUSDT,0.002228
+A08 no friday filter,sym,DOGEUSDT,0.04696
+A08 no friday filter,sym,DOTUSDT,-0.04674
+A08 no friday filter,sym,ETHUSDT,0.05934
+A08 no friday filter,sym,LINKUSDT,0.02504
+A08 no friday filter,sym,SOLUSDT,0.03025
+A08 no friday filter,sym,XRPUSDT,0.003241
+A08 no friday filter,year,2019,0.0546
+A08 no friday filter,year,2020,0.1363
+A08 no friday filter,year,2021,0.07347
+A08 no friday filter,year,2022,0.02933
+A08 no friday filter,year,2023,-0.05483
+A08 no friday filter,year,2024,0.004382
+A08 no friday filter,year,2025,-0.08661
+A08 no friday filter,year,2026,0.0054
+A08 no friday filter,d,-1,0.01376
+A08 no friday filter,d,1,0.01445
+A08 no monday filter,sym,ADAUSDT,0.02688
+A08 no monday filter,sym,AVAXUSDT,-0.02071
+A08 no monday filter,sym,BNBUSDT,-0.007299
+A08 no monday filter,sym,BTCUSDT,0.004509
+A08 no monday filter,sym,DOGEUSDT,0.04232
+A08 no monday filter,sym,DOTUSDT,-0.05011
+A08 no monday filter,sym,ETHUSDT,0.05933
+A08 no monday filter,sym,LINKUSDT,0.02144
+A08 no monday filter,sym,SOLUSDT,0.03183
+A08 no monday filter,sym,XRPUSDT,-0.0003527
+A08 no monday filter,year,2019,0.06644
+A08 no monday filter,year,2020,0.1301
+A08 no monday filter,year,2021,0.06965
+A08 no monday filter,year,2022,0.03291
+A08 no monday filter,year,2023,-0.05471
+A08 no monday filter,year,2024,-0.001386
+A08 no monday filter,year,2025,-0.08344
+A08 no monday filter,year,2026,-0.00735
+A08 no monday filter,d,-1,0.01544
+A08 no monday filter,d,1,0.009052

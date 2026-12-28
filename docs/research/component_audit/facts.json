@@ -1,0 +1,50 @@
+{
+ "live_check": {
+  "coin_hours": 2000,
+  "differences": {}
+ },
+ "votes_active_share": {
+  "v_emastack": 0.585453889189677,
+  "v_emafast": 1.0,
+  "v_cloud": 0.7831836653411248,
+  "v_vwap": 0.9997417371444218,
+  "v_dopen": 0.9956795424702375,
+  "v_pivot": 0.9991832048242256,
+  "v_pd": 0.9988767121582685,
+  "v_sweep": 0.18533004748302623,
+  "v_vector": 0.12644144901019982,
+  "v_fvg": 0.5380968827984491
+ },
+ "effective_independent_votes": 4.122649708498937,
+ "exposure": {
+  "mean_open": 5.818407462268305,
+  "max_open": 10,
+  "max_same_direction": 10,
+  "share_with_3_same_open": 0.6784098642860003,
+  "correlation_of_overlapping_same_direction_results": 0.3112532232048704,
+  "overlapping_pairs": 84562,
+  "independent_bets_in_10_same_direction": 2.6306935051951155
+ },
+ "verdicts": {
+  "v_fvg": "INCONCLUSIVE",
+  "v_vector": "INCONCLUSIVE",
+  "v_emastack": "INCONCLUSIVE",
+  "v_emafast": "INCONCLUSIVE",
+  "v_cloud": "INCONCLUSIVE",
+  "v_vwap": "KEEP",
+  "v_dopen": "INCONCLUSIVE",
+  "v_pivot": "INCONCLUSIVE",
+  "v_pd": "REDUNDANT",
+  "v_sweep": "INCONCLUSIVE",
+  "trend filter": "INCONCLUSIVE",
+  "friday filter": "INCONCLUSIVE",
+  "monday filter": "REDUNDANT"
+ },
+ "weeks": 412.61309523809524,
+ "actual_delay_minutes": {
+  "orders": 108,
+  "p10": 2.8040710083333336,
+  "p50": 24.483016633333335,
+  "p90": 59.34844540833333
+ }
+}

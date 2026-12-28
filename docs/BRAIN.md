@@ -96,6 +96,7 @@ placed in the brain, given subsections, and cross-wired to the regions it talks 
   score). This is where bars become "a setup."
   - **Subsections:** vector candles, key levels, the confluence vote stack.
   - **Vector recovery** (research only): `signals/vector_recovery.py`, plan and results under `docs/` (§126, §128); round 2 events in `signals/vector_events.py`, page `vector-lab.html`.
+  - **Component audit** (research only, §130): `scripts/component_audit.py`, prereg and report in `docs/research/`.
 - **Talks to:** the Prefrontal gate consumes perception; the Hippocampus stores it.
 
 ## 🤸 Cerebellum — fine motor execution: place the trade precisely (the "how")

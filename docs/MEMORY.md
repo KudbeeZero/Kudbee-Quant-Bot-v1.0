@@ -3374,3 +3374,13 @@ page `vector-lab.html`, code `signals/vector_events.py` (research only; a test s
   strategy: owner decision, not made.
 - Lab vs paper differences are listed on `lab.html#differences`; `tests/test_lab_reports.py` pins them.
 - First scan after #159 (10:03 UTC): healthy, all six steps, journal intact, no new order yet.
+
+## §130 · Component audit A01-A15 (2026-12-28, `docs/research/component_audit.md`)
+- Unchanged strategy, live rules and the live 599-candle indicator window, ten coins 2019-2026: **+0.011R** per trade
+  (-0.027 to +0.047); negative since 2023. Only **v_vwap** passed KEEP; v_pd and the Monday pause are REDUNDANT; no
+  REMOVE CANDIDATE; FVG, vector and trend filter INCONCLUSIVE. ~4.1 independent votes; 68% of orders open into 3+ same
+  direction positions. Longs/shorts, regime, volatility, session: no distinguishable difference.
+- **Delay cost is mostly the booking rule** (CROSSROADS X13): filling passed orders at market removes nearly all of it
+  up to 30 minutes. Found only after the preregistered result, so labelled as added later.
+- Prospective window from 2026-12-29 00:00 UTC, evaluated once, not before 2027-06-29. No strategy change before that,
+  and only with owner sign-off.
