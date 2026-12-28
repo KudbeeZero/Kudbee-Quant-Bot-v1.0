@@ -3215,7 +3215,7 @@ replays that hour on one-minute candles for 1,339 finished core/trend orders sin
 reached their limit in it. 37 of those were recorded as cancelled and would have made +61.2R. Book total -50.3R as recorded,
 +4.4R with those fills; difference +54.7R, 95% range +9.1 to +102.3. Core still negative (-30.8R), trend +35.2R.
 The misses are mostly winners, because an order that fills and runs at once never comes back to its limit.
-Changing how fills are recorded changes the track record, so it is the owner's call (CROSSROADS X10).
+Changing how fills are recorded changes the track record, so it is the owner's call (CROSSROADS X11).
 **Lesson:** a mark needs a position; check `filled_at` before quoting any R.
 
 ## §119 · Market entry against waiting for the pullback, with equal fees (2026-12-28)
@@ -3225,7 +3225,7 @@ Market entry lost in every window, and every total-R range excluded zero: live c
 +108R, 2024-06+ +135R vs +549R (average +0.015R vs +0.065R a trade); unseen coins -304R vs +975R. Keep the 0.25 ATR pullback.
 
 ## §120 · First-hour fills now count, for new orders (2026-12-28)
-Owner approved option (a) of CROSSROADS X10. Orders from the hourly scan carry `first_hour_fill=True`; the journal replays the
+Owner approved option (a) of CROSSROADS X11. Orders from the hourly scan carry `first_hour_fill=True`; the journal replays the
 rest of their first hour on one-minute candles (`_first_hour`), records the fill minute, and settles a stop or target inside that
 hour. A stop inside the fill minute counts as a loss. No minute data: retry every scan, then hourly bars once the fill window ends.
 Orders saved before this keep the old rule, so **results before and after 2026-12-28 are not measured the same way**: compare
@@ -3250,6 +3250,8 @@ trend -2.2R to +31.3R. Difference +46.0R, 95% -2.3 to +96.9, so not a proven imp
 **Correction to §118:** its "+4.4R with those fills" counted only the errors that hid winners. Quote -5.4R instead.
 **Lesson:** when fixing a measurement error that helps, look for the ones that hurt before quoting a new total.
 
+> §122 is superseded by §124: its backtest used hindsight fills and a fill-based deadline.
+
 ## §122 · Picking coins by the hour's volume: rejected (2026-12-28)
 Owner asked for it. `scripts/adaptive_universe_study.py`, pass rule written before the first run. Same live rules for every group; coins
 chosen at each hourly close from closed candles only; 564 USDT coins, delisted ones included, stablecoins, currencies, metals,
@@ -3273,3 +3275,59 @@ So the ten are not just lucky picks, and the useful trait looks like steady volu
 Limits: totals add every trade at equal risk with no cap on open trades, so they rank groups and do not forecast an
 account. Real spreads are not in the data; 0.20% a round trip stands in for them.
 **Likely reason, not tested:** a volume spike picks out coins already mid-move, where a pullback entry does worst.
+
+## §123 · Scan health: four states, honest failures (2026-12-28)
+
+A scan step that failed still left a green, "healthy" run, because the steps never fail the job. Now
+`notifications/scan_health.py` judges each run from per-step notes: healthy, degraded (something missing),
+failed (core scan broke, or the journal lost an order), stale (no good scan for 3h, was 12h; scans are hourly now).
+Recorded per step: coins requested / read / failed / old data / already in a trade / paused, seconds, new orders,
+journal readability; `scripts/verify_saved.py` checks after the push that every order is on GitHub.
+A failed run is not stamped, so the backup run retries. Telegram hears after 2 failed or 3 degraded runs, once a
+day while it lasts, at once for a lost order, and once on recovery. The stale alarm used to repeat every 30
+minutes; it now speaks once per outage per day. One dead coin no longer stops a book's scan.
+New orders also get `strict_fill`: the 12h window no longer depends on the second the scan ran.
+
+## §124 · Backtests did not trade the way the bot does. Under the live rules the ten lose since 2022-09 (2026-12-28)
+
+**Read this before quoting any earlier backtest figure.** `backtest/live_rules.py` is one engine with the journal's
+rules; `tests/test_live_rules.py` holds it to the real `TradeJournal`. Differences from how studies ran:
+1. **Hindsight (the big one):** an order that never filled was skipped as if never placed, so the next signal got
+   in. Live, it rests 12h and blocks the coin, and nobody knows it will expire.
+2. 24h ran from the fill, not from the order. 3. 6h fill window, not 12h. 4. No Friday/Monday pauses.
+
+Fixed ten, 1h, net R per trade (`docs/research/execution_rules_2026-12-28.md`):
+| window | as studied | live rules | 95% (live rules) |
+|---|---|---|---|
+| 2019-01→2022-05 | +0.152 | +0.090 | +0.027 to +0.151 |
+| 2022-09→2024-06 | +0.019 | -0.050 | -0.113 to +0.015 |
+| 2024-06→2026-12 | +0.063 | -0.010 | -0.082 to +0.063 |
+
+**No demonstrated edge since late 2022.** The 2019-2022 edge is real under the live rules and has not held.
+"A newer signal replaces the resting order" (causal, tried after seeing this) does not recover it
+(+0.099 / -0.041 / -0.001), so no change is proposed. No strategy setting was changed.
+
+Volume-universe rerun under these rules: every volume group still fails the pre-set rule; fixed ten -0.048 /
+-0.011 (first run said +0.022 / +0.063). `adaptive_universe_v2_2026-12-28.md`; v1 kept.
+Still on the old assumptions, do not quote without rerunning: §99-§122 studies, `fresh_window_test.py`, the
+factor-vote and zone studies (their A/B differences may hold; their levels are too high).
+
+**Independent check of #157/#158:** a minute-by-minute replay written from the rules alone matches the journal
+on 1,365/1,365 finished orders. The hourly engine matches 97.4%; the gap is orders placed late in the hour
+(scans used to run late): 2 of 466 differ for orders placed in minutes 0-5, 32 of 667 after minute 15.
+The real record since July under today's rules: 1,220 trades, -3.4R (about zero).
+Live view check: signals from the live 600-candle window match full history on 222 of 228 (120 random hours per coin).
+
+## §125 · Phase 1C: future data and missed stops removed (2026-12-28)
+
+`tests/test_causality.py`: no column may change when later bars arrive; a stop in the fill candle is a loss in every
+backtester; an unfilled order blocks its window.
+- `ny_open`, `brinks_high/low` were shown on bars before their session. `prior_ny_high/low` and `prev_day_color`
+  were wrong in the **live** view (empty before the NY open; yesterday's colour read two days back for half of
+  every day). AWR/AMR counted a part first week or month.
+- `bracket_backtest`, `bracket_excursions`, `money`, `execution_modes`, `ml/labels` and five `research/`
+  enumerators: fill-candle stop, unfilled-order blocking; excursions no longer credit the stop candle.
+- **Live votes changed on 0 of 224,890 bars**, so no trade can differ. Backtest of the live signals 2024-06→2026-12:
+  +0.0744R → +0.0012R a trade; fvg_fill +0.002 → -0.039.
+- **Not changed (owner decision, CROSSROADS X12):** the live `v_fvg` vote keeps gaps price has already traded
+  through; 59% of its non-zero votes come from such a gap. Docstring corrected.

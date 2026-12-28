@@ -115,6 +115,8 @@ placed in the brain, given subsections, and cross-wired to the regions it talks 
 they can never diverge (the §18 structural win).*
 - **Route:** `backtest/resolver.py` — a pure function; `bracket.py` (backtest) and
   `journal/` (live) both delegate. No global state, no same-bar look-ahead.
+- **Studies use `backtest/live_rules.py`** (§124): the journal's fill window, deadline, blocking and pauses.
+- **Is the scan itself healthy?** `notifications/scan_health.py` (§123).
 
 ## 🛡 Amygdala — threat & risk: the survival veto
 *Fear, sized correctly. Stops the account from dying before the edge pays.*
