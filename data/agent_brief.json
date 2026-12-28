@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T04:03:18+00:00",
+ "generated_utc": "2026-12-28T05:03:19+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -511,7 +511,7 @@
    "confluence_pct": "50",
    "status": "pending",
    "opened_utc": "2026-12-28T03:03:16.400032+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-28 04:00:00+00:00",
    "closed_utc": null,
    "entry": 59.26446428571428,
    "stop": 60.19125,
@@ -529,7 +529,7 @@
    "confluence_pct": "50",
    "status": "pending",
    "opened_utc": "2026-12-28T03:03:20.420720+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-28 04:00:00+00:00",
    "closed_utc": null,
    "entry": 0.7819375000000001,
    "stop": 0.7935625000000001,
@@ -555,6 +555,24 @@
    "result_r_before_fees": null,
    "result_r_after_fees": null,
    "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "2be0622f",
+   "symbol": "DOGEUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-28T05:03:01.021921+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.04766392857142857,
+   "stop": 0.0484075,
+   "target": 0.045433214285714285,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   }
  ],
@@ -921,9 +939,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-28T04:03:18.371351+00:00",
-  "hours_scanned_last_24": 25,
-  "hours_scanned_last_72": 68
+  "last_scan_utc": "2026-12-28T05:03:19.365163+00:00",
+  "hours_scanned_last_24": 24,
+  "hours_scanned_last_72": 69
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
