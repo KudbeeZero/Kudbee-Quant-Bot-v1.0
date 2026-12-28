@@ -415,7 +415,8 @@ def paper_scan(
             trailing_atr=trailing_atr,
             atr_at_entry=(atr if trailing_atr is not None else None),
             deadline_days=tf_deadline, timeframe=interval,
-            pending_limit=True, first_hour_fill=True, signal_price=signal_price, fill_deadline_days=tf_fill,
+            pending_limit=True, first_hour_fill=not is_tradfi, strict_exits=not is_tradfi,
+            signal_price=signal_price, fill_deadline_days=tf_fill,
             setup=("bias_scalp" if bias is not None else "confluence_r") + f"_{int(round(pct*100))}pct"
                   + ("_tf" if trend_filter else "")
                   + ("_lo" if long_only else "")

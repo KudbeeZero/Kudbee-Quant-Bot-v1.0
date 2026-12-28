@@ -3235,3 +3235,17 @@ and /trades called live trades "waiting", and the per-trade status job never sen
 send one message per open trade twice an hour, so its schedule is off (manual only), in line with §117.
 **Universe reminder:** the scan is a fixed list of ten coins (`TOP_10_CRYPTO`), not the top coins by volume. Volume-ranked
 scans were tried and dropped (§48, §60). Picking coins by the hour's volume has not been tested.
+
+## §121 · Two more journal errors: stops in the fill candle, and late time exits (2026-12-28)
+Found by the audit of PR #157, where a separate replay matched the new first-hour code on 334 of 336 orders (the other two are
+time exits measured to a different candle) but the old rule on only 292.
+(1) **A stop hit in the same hourly candle as the fill was ignored.** 126 of 1,183 closed core/trend trades. Most hit the stop
+again later, but 9 are recorded as wins (+25.1R). Counting all as losses costs 34.1R.
+(2) **The 24-hour exit used the candle of whichever scan ran next**, so a late scan gave a different result. 120 trades closed
+over an hour late, one after 849 hours. In total this cost about 5R; single trades moved by up to 2R either way.
+New orders carry `strict_exits=True`, which fixes both. Older orders keep their recorded result.
+`scripts/corrected_record_study.py` replays 1,340 finished orders through the real journal under each rule, after fees:
+both books -51.4R recorded, +8.7R with first-hour fills only, **-5.4R with everything**. Core -49.2R to -36.7R (still losing),
+trend -2.2R to +31.3R. Difference +46.0R, 95% -2.3 to +96.9, so not a proven improvement in the record.
+**Correction to §118:** its "+4.4R with those fills" counted only the errors that hid winners. Quote -5.4R instead.
+**Lesson:** when fixing a measurement error that helps, look for the ones that hurt before quoting a new total.
