@@ -1,6 +1,6 @@
 name: Telegram scheduled notifications (new)
 
-# Cron-driven Telegram features (live tracker, session briefs, weekly digest). Each
+# Cron-driven Telegram features (session briefs, recaps; live tracker by hand). Each
 # emitter SELF-GATES on its feature toggle (env TELEGRAM_*_ENABLED or the committed
 # data/feature_flags.json that the Telegram /enable command writes), so this workflow is
 # a no-op until the owner turns a feature on — no laptop needed. A missing TELEGRAM_*
@@ -9,7 +9,6 @@ name: Telegram scheduled notifications (new)
 
 on:
   schedule:
-    - cron: "0,30 * * * *"   # live tracker — twice an hour
     - cron: "3 8 * * *"      # London open brief (~08:00 UTC)
     - cron: "3 13 * * *"     # NY open brief (~13:00 UTC)
     - cron: "5 13 * * *"     # daily recap (~13:05 UTC)
@@ -41,7 +40,8 @@ env:
 
 jobs:
   live-tracker:
-    if: github.event.schedule == '0,30 * * * *' || github.event.inputs.job == 'tracker'
+    # Manual only: one message per open trade twice an hour is too many (owner, §117, §120).
+    if: github.event.inputs.job == 'tracker'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

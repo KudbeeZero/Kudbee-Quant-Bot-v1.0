@@ -53,6 +53,9 @@ class Prediction:
     pending_limit: bool = False     # True = limit at `entry` not yet filled
     signal_price: float | None = None  # close at signal time (for reference)
     fill_deadline_days: float = 0.5    # cancel the limit if unfilled in this window
+    # look for a fill in the rest of the hour the order was placed in (§120). Off for
+    # orders saved before this existed, so their recorded results never change.
+    first_hour_fill: bool = False
     filled_at: str | None = None
     # partial profit-taking (TARGET ONE / TARGET TWO):
     tp1: float | None = None        # TARGET ONE price; `target` is TARGET TWO
@@ -82,8 +85,8 @@ class Prediction:
     def __post_init__(self):
         if self.kind not in KINDS:
             raise ValueError(f"kind must be one of {sorted(KINDS)}")
-        if self.pending_limit and self.status == "open":
-            self.status = "pending"   # limit orders start unfilled
+        if self.pending_limit and self.status == "open" and self.filled_at is None:
+            self.status = "pending"   # limit orders start unfilled; a filled one stays open
 
     @property
     def deadline(self) -> datetime:
@@ -178,6 +181,9 @@ class TradeJournal:
         predictions (None otherwise).
         """
         now = datetime.now(timezone.utc)
+        early = self._first_hour(p, now)
+        if early is not None:
+            return early
         df = self.client.klines(p.symbol, interval=p.timeframe, limit=1000)
         window = df[pd.to_datetime(df["timestamp"], utc=True) >= datetime.fromisoformat(p.created_at)]
         deadline_passed = now >= p.deadline
@@ -186,6 +192,8 @@ class TradeJournal:
             # traded yet — returning "open" here used to make check_open stamp
             # a fictitious fill seconds after creation (§29). It stays pending
             # (or cancels if the fill window lapses with no bars at all).
+            if p.first_hour_fill and p.filled_at is not None:
+                return ("open", None)     # filled in the first hour; next bar not closed yet
             if p.status == "pending" and p.filled_at is None:
                 fill_deadline = (datetime.fromisoformat(p.created_at)
                                  + timedelta(days=p.fill_deadline_days))
@@ -218,6 +226,55 @@ class TradeJournal:
         if hit:
             return ("hit", None)
         return ("miss" if deadline_passed else "open", None)
+
+    def _first_hour(self, p: Prediction, now: datetime) -> tuple[str, float | None] | None:
+        """Fill (and maybe finish) an order in the rest of the hour it was placed in (§120).
+
+        Hourly bars only start counting at the next hour, so without this a limit reached at 10:20
+        on an order placed at 10:02 is missed. Records ``filled_at`` and returns None when the
+        hourly logic should carry on; returns a status when it must not.
+        """
+        if not (p.first_hour_fill and p.pending_limit and p.filled_at is None and p.timeframe == "1h"):
+            return None
+        start = pd.Timestamp(p.created_at).ceil("min")
+        end = pd.Timestamp(p.created_at).floor("h") + pd.Timedelta(hours=1)
+        if now < end:
+            return ("pending", None)
+        if start >= end:
+            return None
+        try:
+            m = self.client.minutes(p.symbol, start, end)
+            ts = pd.to_datetime(m["timestamp"], utc=True)
+            m = m[(ts >= start) & (ts < end)].reset_index(drop=True)
+            if len(m) < 0.9 * (end - start) / pd.Timedelta(minutes=1):
+                raise ValueError(f"only {len(m)} minute candles")
+        except Exception:
+            if now >= datetime.fromisoformat(p.created_at) + timedelta(days=p.fill_deadline_days):
+                logger.warning("first-hour check: no minute data for %s (id=%s); using hourly bars", p.symbol, p.id)
+                return None
+            raise       # check_open logs it, leaves the order as it was, and retries next scan
+        d, risk = p.direction, abs(p.entry - p.stop)
+        reached = (m["low"] <= p.entry) if d > 0 else (m["high"] >= p.entry)
+        if risk <= 0 or not reached.any():
+            return None
+        i = int(reached.idxmax())
+        p.filled_at = m["timestamp"].iloc[i].isoformat()
+        # Order inside the fill minute is unknown, so a stop touched there counts as hit.
+        if (m["low"].iloc[i] <= p.stop) if d > 0 else (m["high"].iloc[i] >= p.stop):
+            return ("miss", -1.0)
+        rest = m.iloc[i + 1:]
+        out = resolve_bracket(
+            d, p.entry, p.stop, p.target, risk,
+            float(p.target_r) if p.target_r is not None else d * (p.target - p.entry) / risk,
+            rest["high"].to_numpy(), rest["low"].to_numpy(), rest["close"].to_numpy(),
+            force_close_at_end=False,
+            tp1=p.tp1, tp1_r=(d * (p.tp1 - p.entry) / risk) if p.tp1 is not None else None,
+            tp1_frac=p.tp1_frac, be_after_tp1=p.be_after_tp1,
+            trailing_atr=p.trailing_atr, atr_at_entry=p.atr_at_entry,
+        )
+        if not out.exited:
+            return None
+        return ("hit" if out.outcome_r > 0 else "miss", float(out.outcome_r))
 
     def _evaluate_bracket(self, p: Prediction, window, deadline_passed: bool) -> tuple[str, float | None]:
         """Lifecycle of a (possibly pending limit) stop/target bracket, in R.
