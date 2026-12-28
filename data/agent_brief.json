@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T18:03:18+00:00",
+ "generated_utc": "2026-12-28T19:03:17+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -432,24 +432,6 @@
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   },
   {
-   "id": "a8043bb6",
-   "symbol": "XRPUSDT",
-   "side": "short",
-   "book": "trend(_cts)",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2026-12-28T06:03:05.900183+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 0.7818053571428571,
-   "stop": 0.7920375000000001,
-   "target": 0.7511089285714284,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": true,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
-  {
    "id": "5d50d0e1",
    "symbol": "LINKUSDT",
    "side": "short",
@@ -617,9 +599,9 @@
    "side": "short",
    "book": "core",
    "confluence_pct": "50",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2026-12-28T18:02:55.301237+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-28T18:17:00+00:00",
    "closed_utc": null,
    "entry": 0.12278392857142857,
    "stop": 0.1244875,
@@ -628,6 +610,24 @@
    "result_r_after_fees": null,
    "zone_ahead": false,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+1 v_vector:+0 v_fvg:-1"
+  },
+  {
+   "id": "0e26177d",
+   "symbol": "XRPUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-28T19:03:02.716750+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.7637857142857143,
+   "stop": 0.7726999999999999,
+   "target": 0.7370428571428572,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   }
  ],
  "last_20_closed": [
@@ -993,7 +993,7 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-28T18:03:18.025386+00:00",
+  "last_scan_utc": "2026-12-28T19:03:16.490563+00:00",
   "hours_scanned_last_24": 24,
   "hours_scanned_last_72": 72
  },
