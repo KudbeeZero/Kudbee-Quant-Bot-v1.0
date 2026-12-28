@@ -3203,3 +3203,23 @@ Owner asked to cut notifications in half. The scan stays hourly. Live Read and T
 longer repeat them). Trade changes (filled, near stop, recovered) arrive with that read, as one message. The
 status ping is manual only, and the heartbeat speaks only if no scan ran for 12+ hours. Trade opened/closed
 alerts are still sent straight away.
+
+## §118 · Unfilled orders shown as profit, and fills the journal misses (2026-12-28)
+Found from a Live Read that said "14 open, all in profit, +23.48R".
+(1) **Display bug, fixed.** `compute_excursion` measured an unfilled limit order from its creation time, so waiting orders
+showed profit. Of those 14 trades the journal had only 5 as filled (+7.56R); the other +15.9R came from 9 waiting orders.
+Unfilled and cancelled orders now have no R. Closed results never used this number.
+(2) **Missed fills, measured, NOT changed.** Orders are placed a few minutes after the hour, but `_evaluate` only looks for
+a fill from the next hourly candle. A fill in the rest of the first hour is missed. `scripts/first_hour_fill_study.py`
+replays that hour on one-minute candles for 1,339 finished core/trend orders since 2026-07-02 (26 had no minute data): 770
+reached their limit in it. 37 of those were recorded as cancelled and would have made +61.2R. Book total -50.3R as recorded,
++4.4R with those fills; difference +54.7R, 95% range +9.1 to +102.3. Core still negative (-30.8R), trend +35.2R.
+The misses are mostly winners, because an order that fills and runs at once never comes back to its limit.
+Changing how fills are recorded changes the track record, so it is the owner's call (CROSSROADS X10).
+**Lesson:** a mark needs a position; check `filled_at` before quoting any R.
+
+## §119 · Market entry against waiting for the pullback, with equal fees (2026-12-28)
+Owner asked why paper trades wait for a fill instead of taking the market price. §42 tested it with cheaper fees for limit
+orders, so `scripts/market_entry_study.py` reran it under current rules with the same 0.09% for both. Rule fixed first.
+Market entry lost in every window, and every total-R range excluded zero: live coins 2019-22 +886R vs +1325R, 2022-24 -143R vs
++108R, 2024-06+ +135R vs +549R (average +0.015R vs +0.065R a trade); unseen coins -304R vs +975R. Keep the 0.25 ATR pullback.

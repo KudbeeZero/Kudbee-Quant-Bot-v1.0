@@ -165,6 +165,13 @@
   reaches `main`.
 - **Status:** BUILT, awaiting merge. Check a day after merge: ~24 of 24 hours scanned.
 
+### X10 · Record fills in the hour an order is placed  · **OWNER**
+- **Evidence:** MEMORY §118. The journal misses fills in the first partial hour: 37 orders recorded as cancelled since
+  July would have made +61.2R. Book -50.3R as recorded, +4.4R with those fills (difference 95% +9.1 to +102.3).
+- **Options:** (a) check that hour on one-minute candles for new orders only; (b) also correct past trades, with the
+  original results kept alongside; (c) leave as is.
+- **Recommended:** (a) first, in its own PR. It changes how results are measured, so never merge-on-green.
+
 ### X8 · Paper-test "let winners run"  · **OWNER**
 - **Why (§99):** best lead found, not proven. No 3R cap, 72h exit, same entries and stop.
 - **Option (recommended):** a separately tagged paper book beside the current one.
