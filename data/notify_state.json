@@ -2,30 +2,40 @@
   "agg": {
     "losers": 2,
     "n": 16,
-    "unrealized_r": 9.9779,
-    "winners": 12
+    "unrealized_r": 6.4682,
+    "winners": 11
   },
-  "sent_at": "2026-12-28T16:03:08.743386+00:00",
+  "sent_at": "2026-12-28T18:03:19.805126+00:00",
   "trades": {
     "00c653e3": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "warning",
       "status": "open",
       "stop_touched": false,
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.05177304964539306
+      "ur": -0.34964539007092543
     },
     "1491f1a0": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "warning",
       "status": "open",
       "stop_touched": false,
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.24069319640565426
+      "ur": -0.5641848523748423
+    },
+    "1529feba": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "DOTUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "2be0622f": {
       "dl_soon": false,
@@ -35,7 +45,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.8390970220941456
+      "ur": 0.6911623439001024
     },
     "390fc91c": {
       "dl_soon": false,
@@ -45,7 +55,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.8440860215053863
+      "ur": 1.792473118279576
     },
     "4b29d5a6": {
       "dl_soon": false,
@@ -55,7 +65,17 @@
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.11636584246493029
+      "ur": 0.03514226019458885
+    },
+    "5a37a129": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "ADAUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "5d50d0e1": {
       "dl_soon": false,
@@ -65,7 +85,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.09389213775178529
+      "ur": 0.3304093567251434
     },
     "6a8a1994": {
       "dl_soon": false,
@@ -75,17 +95,7 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.4040462427745628
-    },
-    "6d03fc09": {
-      "dl_soon": false,
-      "health": "near TP",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "ADAUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 2.454838709677416
+      "ur": 0.11271676300578083
     },
     "8164c24b": {
       "dl_soon": false,
@@ -95,7 +105,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 2.421095008051539
+      "ur": 2.2557702630166503
     },
     "8c9a9199": {
       "dl_soon": false,
@@ -105,7 +115,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.0464949928469199
+      "ur": 0.3068669527896927
     },
     "9fc156d3": {
       "dl_soon": false,
@@ -135,7 +145,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.6637080867850113
+      "ur": 0.44280078895463676
     },
     "ca932b7e": {
       "dl_soon": false,
@@ -145,7 +155,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.6298245614035115
+      "ur": 0.6438596491228145
     },
     "e31f12c6": {
       "dl_soon": false,
@@ -155,17 +165,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.4865871833084881
-    },
-    "ee02d363": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "DOTUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": null
+      "ur": 0.5004967709885723
     }
   }
 }
