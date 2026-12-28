@@ -3215,5 +3215,5 @@ replays that hour on one-minute candles for 1,339 finished core/trend orders sin
 reached their limit in it. 37 of those were recorded as cancelled and would have made +61.2R. Book total -50.3R as recorded,
 +4.4R with those fills; difference +54.7R, 95% range +9.1 to +102.3. Core still negative (-30.8R), trend +35.2R.
 The misses are mostly winners, because an order that fills and runs at once never comes back to its limit.
-Changing how fills are recorded changes the track record, so it is the owner's call (CROSSROADS X9).
+Changing how fills are recorded changes the track record, so it is the owner's call (CROSSROADS X10).
 **Lesson:** a mark needs a position; check `filled_at` before quoting any R.
