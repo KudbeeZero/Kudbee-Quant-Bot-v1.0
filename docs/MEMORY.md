@@ -3331,3 +3331,12 @@ backtester; an unfilled order blocks its window.
   +0.0744R → +0.0012R a trade; fvg_fill +0.002 → -0.039.
 - **Not changed (owner decision, CROSSROADS X12):** the live `v_fvg` vote keeps gaps price has already traded
   through; 59% of its non-zero votes come from such a gap. Docstring corrected.
+
+## §126 · Vector Recovery Lab, Round 1: no advantage over ordinary candles (2026-12-28)
+
+Owner directive; plan and preregistration in `docs/VECTOR_RECOVERY_RESEARCH_PLAN.md`, results in
+`docs/research/vector_recovery_round1.md`, shared code `signals/vector_recovery.py`. Ten coins, 1h/4h/1d, 2019-2026.
+- P(75% | reached 50%) 95.9% on 1h against 96.6% for matched ordinary bodies; P(100% | 75%) 96.1% vs 96.6%.
+  High, but not special. On 1h/4h vector bodies are recovered slightly less often.
+- Trading the rejection at 25/50/75/100% (1 ATR stop and target) loses after fees and matches controls.
+- Only lead: 1d 25%→50%, +2.2 points (n=584, thin cells), not tradable as tested. Nothing wired live.
