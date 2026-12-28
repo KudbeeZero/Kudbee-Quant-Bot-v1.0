@@ -595,7 +595,6 @@ def notify_trade_opened(bot_token: str, chat_id: str, trade: dict) -> bool:
         side = "LONG" if trade["direction"] == "LONG" else "SHORT"
         entry, stop, target = (trade["entry_price"], trade["stop_price"],
                                trade["target_price"])
-        risk = abs(entry - stop)
         setup = trade.get("setup")
         direction = 1.0 if side == "LONG" else -1.0
         rtxt = reward_label(setup, entry, target, stop, direction) or ""

@@ -1,6 +1,6 @@
 """Let-run ('_run') trades never show a placeholder price, reward or 99R anywhere (§133)."""
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 import pytest
 

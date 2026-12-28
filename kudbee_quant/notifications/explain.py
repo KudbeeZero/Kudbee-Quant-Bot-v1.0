@@ -58,10 +58,11 @@ def trade_detail(p, unrealized_r: float | None = None, vectors: list[str] | None
     """Everything stored about one open or pending bracket."""
     long = p.direction > 0
     risk = abs(p.entry - p.stop) if p.stop is not None else 0.0
+    setup_tag = getattr(p, "setup", None)
     lines = [f"[{p.id}] {p.symbol} {'LONG' if long else 'SHORT'} {p.timeframe} — {p.status}"]
     if p.status == "open" and unrealized_r is not None:
         lines.append(f"Now: {unrealized_r:+.2f}R")
-    lines.append(f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction, getattr(p, "setup", None))}")
+    lines.append(f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction, setup_tag)}")
     if is_runner(getattr(p, "setup", None)):
         lines.append(RUNNER_EXIT)
     elif risk and (rw := reward_label(getattr(p, "setup", None), p.entry, p.target, p.stop, p.direction)):
@@ -114,9 +115,10 @@ def hourly_detail(trades, unrealized: dict, hour: int) -> str:
     lines = [f"⬡ Trade detail — {len(live)} open/pending"]
     for p in live[:_MAX_LISTED]:
         r = unrealized.get(p.id)
+        setup_tag = getattr(p, "setup", None)
         state = f"{r:+.2f}R" if p.status == "open" and r is not None else p.status
         lines += ["", f"{p.symbol} {'LONG' if p.direction > 0 else 'SHORT'} · {state} · {p.setup} [{p.id}]",
-                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction, getattr(p, "setup", None))}",
+                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction, setup_tag)}",
                   *([RUNNER_EXIT] if is_runner(getattr(p, "setup", None)) else []),
                   *factor_lines(p.factors, p.direction)]
         if (z := zone_line(p.zone_ahead)):
