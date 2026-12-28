@@ -59,6 +59,9 @@ class Prediction:
     # count a stop hit in the same candle as the fill, and take the time exit at the deadline
     # however late the scan runs (§121). Off for orders saved before this existed.
     strict_exits: bool = False
+    # only candles that closed inside the fill window can fill the order. Without it the last,
+    # partly covered candle counted or not depending on the second the scan ran (§123).
+    strict_fill: bool = False
     filled_at: str | None = None
     # partial profit-taking (TARGET ONE / TARGET TWO):
     tp1: float | None = None        # TARGET ONE price; `target` is TARGET TWO
@@ -297,7 +300,8 @@ class TradeJournal:
             fill_deadline = datetime.fromisoformat(p.created_at) + timedelta(days=p.fill_deadline_days)
             fill_i = None
             for i in range(len(rows)):
-                if ts.iloc[i] >= fill_deadline:   # window closed before any fill
+                end = ts.iloc[i] + pd.Timedelta(p.timeframe) if p.strict_fill else ts.iloc[i]
+                if end > fill_deadline or ts.iloc[i] >= fill_deadline:   # window closed before any fill
                     break
                 bar = rows.iloc[i]
                 if (p.direction > 0 and bar["low"] <= p.entry) or \
@@ -359,6 +363,7 @@ class TradeJournal:
         the rest of the book from resolving. Whatever DID successfully change
         is still saved (a partial save beats none)."""
         changed = []
+        self.check_failed = []      # coins whose trades could not be checked this time
         for p in self.predictions:
             if p.status not in ("open", "pending"):
                 continue
@@ -371,6 +376,7 @@ class TradeJournal:
                     "check_open: failed to evaluate %s (id=%s) — skipping this cycle, "
                     "rest of the book continues", p.symbol, p.id, exc_info=True,
                 )
+                self.check_failed.append(p.symbol)
                 continue
             if p.filled_at is not None and status == "pending":
                 status = "open"   # invariant: a filled limit is never 'pending'

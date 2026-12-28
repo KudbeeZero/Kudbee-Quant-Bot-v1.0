@@ -152,11 +152,14 @@ jobs:
             --intervals 1h --trend-filter --zone-clear || true
 
       - name: Stamp run heartbeat
-        # Records this run in data/heartbeat.json BEFORE the summary, so the
-        # summary's scheduler-health line reflects how many of the last 24h
-        # actually had a run (vs. were silently dropped by GitHub's cron). The
-        # heartbeat is committed below alongside the journal.
-        run: python -m kudbee_quant.cli record-run || true
+        # The scan steps never fail the job, so this is where a broken scan is caught (§123):
+        # healthy / degraded / failed goes in the heartbeat, a failed scan is not stamped, and
+        # Telegram hears about it only when it lasts. Runs before the summary, which reads it.
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m kudbee_quant.cli record-run --expect core trend "let-run test" "zone test" "trade check" || true
 
       - name: Write the data files AI agents read
         # data/agent_brief.md/.json + data/trades.csv, rebuilt from the journal (§101).
@@ -198,6 +201,7 @@ jobs:
           git config user.name "kudbee-paper-bot"
           git config user.email "actions@users.noreply.github.com"
           bash scripts/commit_journal.sh
+          python scripts/verify_saved.py     # every order here must also be on GitHub
 
       - name: AI agents review new trades
         # Opinions only (§115): saved in data/agent_reviews.json and sent to Telegram. Runs after

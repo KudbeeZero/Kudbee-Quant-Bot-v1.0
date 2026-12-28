@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import logging
 
+import pandas as pd
+
 from ..confluence.stack import KILLZONE_GATE_FLAGS, confluence_score, factor_votes
 from ..ingest import RouterClient
 from ..ingest.router import parse_spec
@@ -169,6 +171,7 @@ def paper_scan(
     let_run: bool = False,             # '_run' test book: no 3R cap, 72-bar exit, own risk count (§100)
     zone_clear: bool = False,          # '_zc' test book: skip a trade with a vector zone ahead (§114)
     dry_run: bool = False,             # compute brackets WITHOUT persisting (read-only preview)
+    report: dict | None = None,        # filled in with what happened to each coin (§123)
 ) -> list[Prediction]:
     """Log a bracket paper trade for each symbol currently signalling.
 
@@ -193,11 +196,14 @@ def paper_scan(
     test_tag = RUNNER_TAG if let_run else ZONE_TAG if zone_clear else ""
     if let_run:
         target_r = RUNNER_TARGET_R
+    report = {} if report is None else report
+    report.update(requested=len(symbols), ok=[], failed=[], stale=[], in_trade=[], paused=None)
     # --- Manual pause kill-switch (Telegram /pause) ---------------------------
     # A phone-set flag in data/control.json halts ALL new entries. Default-off
     # (no file / flag false -> byte-identical scan); read-only here.
     if _manual_paused():
         logger.info("SCAN HALTED: manual pause active (Telegram /pause).")
+        report["paused"] = "paused from Telegram"
         return []
     # --- Binary-event gate (read-only, checked BEFORE any signal evaluation) ---
     # Tino's rule: do not open NEW positions near a known high-impact scheduled
@@ -218,6 +224,7 @@ def paper_scan(
         block_event, block_reason = "Monday open gap risk", "Monday open gap risk"
     if block_reason:
         logger.info("SCAN BLOCKED: %s — no new entries", block_reason)
+        report["paused"] = block_reason
         # The hourly job runs one scan per book; only the baseline's scan announces it.
         if not dry_run and not (clean_trend_stack or test_tag):
             from ..notifications import notify_scan_blocked
@@ -238,6 +245,7 @@ def paper_scan(
         guard.update(main_book(j.predictions), persist=not dry_run)
         if guard.is_paused:
             logger.info("SCAN PAUSED: %s", guard.status_message())
+            report["paused"] = "drawdown limit"
             return []
     # Signal-fingerprint expectancy DB + correlation guard, each built ONCE per scan.
     fp_db = SignalFingerprintDB.from_predictions(main_book(j.predictions)) if fingerprint_gate else None
@@ -254,6 +262,7 @@ def paper_scan(
     tf_list = intervals or [interval]
 
     logged = []
+    errors = []
     for interval in tf_list:
       # Trade horizon scales with the timeframe unless explicitly overridden.
       tf_deadline = deadline_days if deadline_days is not None else _bars_to_days(
@@ -275,8 +284,21 @@ def paper_scan(
                 + ("_ss" if session_sizing else "") + ("_cg" if correlation_guard else "")
                 + ("_adr" if adr_filter else "") + venue_tag + test_tag)
         if (sym, interval, book) in open_keys:
+            report["in_trade"].append(sym)
             continue  # already in a paper trade on this symbol+timeframe+book
-        f = build_levels(client.klines(sym, interval=interval, limit=600))
+        try:
+            f = build_levels(client.klines(sym, interval=interval, limit=600))
+        except Exception as e:  # noqa: BLE001 — one coin's bad feed must not stop the others
+            logger.warning("scan: no data for %s %s, skipped: %s", sym, interval, e)
+            report["failed"].append(sym)
+            errors.append(e)
+            continue
+        report["ok"].append(sym)
+        # Every candle is a closed one, so the newest should have closed within the last bar.
+        # Noted only: what the scan does with the data is unchanged.
+        bar = pd.Timedelta(interval)
+        if not is_tradfi and "timestamp" in f and pd.Timestamp.now("UTC") - (pd.to_datetime(f["timestamp"].iloc[-1], utc=True) + bar) > 1.5 * bar:
+            report["stale"].append(sym)
         # Persist the engine's own level grid + unrecovered vectors to the LOCAL
         # store (data/levels_snapshot.json / data/vectors_snapshot.json) so the
         # owner's Telegram /levels /history /vectors commands have real data even
@@ -415,7 +437,7 @@ def paper_scan(
             trailing_atr=trailing_atr,
             atr_at_entry=(atr if trailing_atr is not None else None),
             deadline_days=tf_deadline, timeframe=interval,
-            pending_limit=True, first_hour_fill=not is_tradfi, strict_exits=not is_tradfi,
+            pending_limit=True, first_hour_fill=not is_tradfi, strict_exits=not is_tradfi, strict_fill=not is_tradfi,
             signal_price=signal_price, fill_deadline_days=tf_fill,
             setup=("bias_scalp" if bias is not None else "confluence_r") + f"_{int(round(pct*100))}pct"
                   + ("_tf" if trend_filter else "")
@@ -446,4 +468,6 @@ def paper_scan(
             _maybe_send_card(p, last, f, pct, direction, sd,
                              dxy_state if dxy_gate else None,
                              fp_db if fingerprint_gate else None, adr_threshold)
+    if errors and not report["ok"]:
+        raise RuntimeError(f"no market data for any coin ({len(errors)} tried)") from errors[0]
     return logged
