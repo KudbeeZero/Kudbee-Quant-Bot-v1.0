@@ -3272,4 +3272,4 @@ Inside "top 10", trades on our ten coins still made money (+0.057 later period) 
 So the ten are not just lucky picks, and the useful trait looks like steady volume, not a busy hour.
 Limits: totals add every trade at equal risk with no cap on open trades, so they rank groups and do not forecast an
 account. Real spreads are not in the data; 0.20% a round trip stands in for them.
-**Lesson:** a volume spike picks out coins that are mid-move or in the news, which is where a pullback entry does worst.
+**Likely reason, not tested:** a volume spike picks out coins already mid-move, where a pullback entry does worst.
