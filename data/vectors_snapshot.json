@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T10:02:56.880149+00:00",
+  "generated_at": "2026-12-28T11:03:21.502630+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -827,6 +827,20 @@
         "body_bot": 0.535,
         "candle_time": "2026-12-27 20:00:00+00:00",
         "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "DOTUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.525,
+        "candle_low": 0.509,
+        "body_open": 0.525,
+        "body_close": 0.515,
+        "body_top": 0.525,
+        "body_bot": 0.515,
+        "candle_time": "2026-12-28 07:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],
