@@ -19,6 +19,7 @@ import html
 from dataclasses import dataclass
 
 from .notify import _g
+from .runner_display import NO_PROFIT_TARGET, RUNNER_EXIT, is_runner
 from .telegram import send_telegram, telegram_enabled
 
 _RULE = "━" * 21
@@ -65,6 +66,7 @@ class SignalEvent:
     gates_passed: int | None = None
     gates_total: int = _GATES_TOTAL
     near_threshold: bool = False
+    setup: str | None = None   # book tag; let-run ('_run') cards say no fixed target (§133)
 
 
 def _is_long(ev: SignalEvent) -> bool:
@@ -167,7 +169,8 @@ def build_signal_card(ev: SignalEvent) -> str:
             f"Entry:      <code>${_g(ev.entry)}</code>",
             f"Stop:       <code>${_g(ev.stop)}</code>  (−{_stop_pct(ev):.1f}%)",
             f"Target 1:   {tp1}",
-            f"Target 2:   <code>${_g(ev.target)}</code>  (+{ev.tp2_r:.1f}R)",
+            *([f"Target 2:   {NO_PROFIT_TARGET} {RUNNER_EXIT}"] if is_runner(ev.setup) else
+              [f"Target 2:   <code>${_g(ev.target)}</code>  (+{ev.tp2_r:.1f}R)"]),
             _RULE,
             "<b>Why now:</b>",
             f"-  PVSRA: {pvsra}",
@@ -184,8 +187,9 @@ def build_signal_card(ev: SignalEvent) -> str:
     except Exception:  # noqa: BLE001 — a formatting bug must never break the send
         try:
             side = "LONG" if ev.direction > 0 else "SHORT"
-            return (f"{side} signal — {ev.symbol}: entry {_g(ev.entry)} "
-                    f"stop {_g(ev.stop)} target {_g(ev.target)}")
+            tgt = (f"{NO_PROFIT_TARGET} {RUNNER_EXIT}" if is_runner(ev.setup)
+                   else f"target {_g(ev.target)}")
+            return f"{side} signal — {ev.symbol}: entry {_g(ev.entry)} stop {_g(ev.stop)} {tgt}"
         except Exception:  # noqa: BLE001
             return "New signal (details unavailable)."
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 from ..config.validated_defaults import MIN_PCT, RETRACE_ATR, STOP_ATR, TARGET_R
+from .runner_display import NO_PROFIT_TARGET, RUNNER_EXIT, is_runner, reward_label, target_label
 
 FACTOR_NAMES = {
     "v_emastack": "price / 50 / 800 EMA stack",
@@ -57,12 +58,17 @@ def trade_detail(p, unrealized_r: float | None = None, vectors: list[str] | None
     """Everything stored about one open or pending bracket."""
     long = p.direction > 0
     risk = abs(p.entry - p.stop) if p.stop is not None else 0.0
+    setup_tag = getattr(p, "setup", None)
     lines = [f"[{p.id}] {p.symbol} {'LONG' if long else 'SHORT'} {p.timeframe} — {p.status}"]
     if p.status == "open" and unrealized_r is not None:
         lines.append(f"Now: {unrealized_r:+.2f}R")
-    lines.append(f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {p.target:.6g}")
-    if risk:
-        lines.append(f"Risk {risk / p.entry:.2%} of price | Reward {abs(p.target - p.entry) / risk:.1f}R")
+    lines.append(f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction, setup_tag)}")
+    if is_runner(getattr(p, "setup", None)):
+        lines.append(RUNNER_EXIT)
+    elif risk and (rw := reward_label(getattr(p, "setup", None), p.entry, p.target, p.stop, p.direction)):
+        lines.append(f"Risk {risk / p.entry:.2%} of price | Reward {rw}")
+    elif risk:
+        lines.append(f"Risk {risk / p.entry:.2%} of price")
     if p.signal_price:
         lines.append(f"Signal price {p.signal_price:.6g} (limit waits for a pullback)")
     made = datetime.fromisoformat(p.created_at)
@@ -80,6 +86,14 @@ def trade_detail(p, unrealized_r: float | None = None, vectors: list[str] | None
     if vectors:
         lines += ["Nearby vectors:", *vectors]
     return "\n".join(lines)
+
+
+NO_TARGET = NO_PROFIT_TARGET
+
+
+def target_text(entry: float, target: float | None, direction: float, setup=None) -> str:
+    """The target as a price, or NO_PROFIT_TARGET for let-run trades and placeholder prices."""
+    return target_label(setup, entry, target, direction)
 
 
 HOURLY_NOTES = [
@@ -101,9 +115,11 @@ def hourly_detail(trades, unrealized: dict, hour: int) -> str:
     lines = [f"⬡ Trade detail — {len(live)} open/pending"]
     for p in live[:_MAX_LISTED]:
         r = unrealized.get(p.id)
+        setup_tag = getattr(p, "setup", None)
         state = f"{r:+.2f}R" if p.status == "open" and r is not None else p.status
         lines += ["", f"{p.symbol} {'LONG' if p.direction > 0 else 'SHORT'} · {state} · {p.setup} [{p.id}]",
-                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {p.target:.6g}",
+                  f"Entry {p.entry:.6g} | Stop {p.stop:.6g} | Target {target_text(p.entry, p.target, p.direction, setup_tag)}",
+                  *([RUNNER_EXIT] if is_runner(getattr(p, "setup", None)) else []),
                   *factor_lines(p.factors, p.direction)]
         if (z := zone_line(p.zone_ahead)):
             lines.append(z)
