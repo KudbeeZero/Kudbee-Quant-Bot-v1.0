@@ -86,3 +86,10 @@ class RouterClient:
     def klines(self, symbol: str, interval: str = "1h", limit: int = 1000) -> pd.DataFrame:
         return load_ohlcv(symbol, interval=interval, limit=limit,
                           binance=self.binance, yahoo=self.yahoo)
+
+    def minutes(self, symbol: str, start: pd.Timestamp, end: pd.Timestamp) -> pd.DataFrame:
+        """One-minute candles in [start, end) for a crypto symbol."""
+        source, bare = parse_spec(symbol)
+        if source != "binance":
+            raise ValueError(f"no minute data for {source}")
+        return self.binance.klines_range(bare, "1m", start, end)

@@ -135,7 +135,8 @@ def diff_events(prev: dict | None, curr: dict) -> list[dict]:
         # Entry filled (pending→open edge): the open-event ping fires when the
         # BRACKET is created, but a resting limit filling later had no ping at
         # all — the moment the trade actually goes live (§86 owner ask).
-        if p.get("status") == "pending" and c.get("status") == "open":
+        # A "pending" trade that already had an R was filled before (§120), so it is not news.
+        if p.get("status") == "pending" and c.get("status") == "open" and p_ur is None:
             out.append({"type": "filled", "symbol": sym, "r": c_ur,
                         "detail": "Limit order filled — bracket is live."})
 

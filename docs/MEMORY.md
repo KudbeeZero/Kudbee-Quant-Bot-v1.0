@@ -3223,3 +3223,15 @@ Owner asked why paper trades wait for a fill instead of taking the market price.
 orders, so `scripts/market_entry_study.py` reran it under current rules with the same 0.09% for both. Rule fixed first.
 Market entry lost in every window, and every total-R range excluded zero: live coins 2019-22 +886R vs +1325R, 2022-24 -143R vs
 +108R, 2024-06+ +135R vs +549R (average +0.015R vs +0.065R a trade); unseen coins -304R vs +975R. Keep the 0.25 ATR pullback.
+
+## §120 · First-hour fills now count, for new orders (2026-12-28)
+Owner approved option (a) of CROSSROADS X10. Orders from the hourly scan carry `first_hour_fill=True`; the journal replays the
+rest of their first hour on one-minute candles (`_first_hour`), records the fill minute, and settles a stop or target inside that
+hour. A stop inside the fill minute counts as a loss. No minute data: retry every scan, then hourly bars once the fill window ends.
+Orders saved before this keep the old rule, so **results before and after 2026-12-28 are not measured the same way**: compare
+across that date only through `scripts/first_hour_fill_study.py` (§118).
+**Second bug found by the tests, fixed:** loading the journal turned every filled limit trade back to "pending", so Trade detail
+and /trades called live trades "waiting", and the per-trade status job never sent anything. That job would now
+send one message per open trade twice an hour, so its schedule is off (manual only), in line with §117.
+**Universe reminder:** the scan is a fixed list of ten coins (`TOP_10_CRYPTO`), not the top coins by volume. Volume-ranked
+scans were tried and dropped (§48, §60). Picking coins by the hour's volume has not been tested.

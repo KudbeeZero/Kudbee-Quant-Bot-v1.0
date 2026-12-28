@@ -80,6 +80,10 @@ def compute_excursion(p: Prediction, client: RouterClient | None = None,
     if p.resolved_at:
         mask &= ts <= datetime.fromisoformat(p.resolved_at)
     window = df[mask]
+    if window.empty and p.first_hour_fill and p.filled_at and not p.resolved_at:
+        # Filled mid-hour and no full hour since: mark at the latest close (§120).
+        window = df.tail(1).copy()
+        window["high"] = window["low"] = window["close"]
     if window.empty:
         return _empty(entered=False)
 
