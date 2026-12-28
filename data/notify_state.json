@@ -1,41 +1,41 @@
 {
   "agg": {
-    "losers": 2,
-    "n": 7,
-    "unrealized_r": 0.6078,
-    "winners": 2
+    "losers": 0,
+    "n": 6,
+    "unrealized_r": 5.8068,
+    "winners": 5
   },
-  "sent_at": "2026-12-27T22:03:19.873059+00:00",
+  "sent_at": "2026-12-28T00:02:52.780151+00:00",
   "trades": {
     "1334b77f": {
       "dl_soon": false,
-      "health": "pending",
+      "health": "healthy",
       "status": "pending",
       "stop_touched": false,
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.9244604316546822
     },
     "47b26f6b": {
       "dl_soon": false,
-      "health": "pending",
+      "health": "healthy",
       "status": "pending",
       "stop_touched": false,
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.5123456790123525
     },
-    "538ec845": {
+    "5249c329": {
       "dl_soon": false,
-      "health": "warning",
+      "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "ETHUSDT",
+      "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.33977037693638523
+      "ur": null
     },
     "6d03fc09": {
       "dl_soon": false,
@@ -45,17 +45,17 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.5881720430107545
+      "ur": 1.491397849462364
     },
     "8164c24b": {
       "dl_soon": false,
-      "health": "pending",
+      "health": "healthy",
       "status": "pending",
       "stop_touched": false,
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.9181427804616253
     },
     "c13c0f98": {
       "dl_soon": false,
@@ -65,17 +65,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.6991991991992006
-    },
-    "f3da81c4": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "ETHUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.33977037693638523
+      "ur": 1.96046046046047
     }
   }
 }
