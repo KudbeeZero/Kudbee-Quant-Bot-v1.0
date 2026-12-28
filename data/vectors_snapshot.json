@@ -1,22 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T02:03:23.743772+00:00",
+  "generated_at": "2026-12-28T03:03:35.215509+00:00",
   "data": {
     "BTCUSDT:1h": [
-      {
-        "symbol": "BTCUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 59457.15,
-        "candle_low": 58666.0,
-        "body_open": 59379.72,
-        "body_close": 58704.01,
-        "body_top": 59379.72,
-        "body_bot": 58704.01,
-        "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
       {
         "symbol": "BTCUSDT",
         "timeframe": "1h",
@@ -177,20 +163,6 @@
         "symbol": "BNBUSDT",
         "timeframe": "1h",
         "candle_type": "bear_climax",
-        "candle_high": 563.52,
-        "candle_low": 557.2,
-        "body_open": 562.82,
-        "body_close": 557.79,
-        "body_top": 562.82,
-        "body_bot": 557.79,
-        "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
-      {
-        "symbol": "BNBUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
         "candle_high": 558.27,
         "candle_low": 541.36,
         "body_open": 557.79,
@@ -315,20 +287,6 @@
       }
     ],
     "SOLUSDT:1h": [
-      {
-        "symbol": "SOLUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 71.43,
-        "candle_low": 70.56,
-        "body_open": 71.29,
-        "body_close": 70.62,
-        "body_top": 71.29,
-        "body_bot": 70.62,
-        "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
       {
         "symbol": "SOLUSDT",
         "timeframe": "1h",
@@ -504,20 +462,6 @@
       {
         "symbol": "DOGEUSDT",
         "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 0.05808,
-        "candle_low": 0.05748,
-        "body_open": 0.05801,
-        "body_close": 0.05755,
-        "body_top": 0.05801,
-        "body_bot": 0.05755,
-        "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
-      {
-        "symbol": "DOGEUSDT",
-        "timeframe": "1h",
         "candle_type": "bear_rising",
         "candle_high": 0.05658,
         "candle_low": 0.05539,
@@ -687,20 +631,6 @@
       }
     ],
     "LINKUSDT:1h": [
-      {
-        "symbol": "LINKUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 8.921,
-        "candle_low": 8.829,
-        "body_open": 8.905,
-        "body_close": 8.849,
-        "body_top": 8.905,
-        "body_bot": 8.849,
-        "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
       {
         "symbol": "LINKUSDT",
         "timeframe": "1h",
@@ -947,20 +877,6 @@
         "symbol": "XRPUSDT",
         "timeframe": "1h",
         "candle_type": "bear_climax",
-        "candle_high": 0.9326,
-        "candle_low": 0.9223,
-        "body_open": 0.9309,
-        "body_close": 0.9234,
-        "body_top": 0.9309,
-        "body_bot": 0.9234,
-        "candle_time": "2026-12-03 04:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
-      {
-        "symbol": "XRPUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
         "candle_high": 0.9234,
         "candle_low": 0.9004,
         "body_open": 0.9234,
@@ -1152,6 +1068,20 @@
         "body_top": 1576.52,
         "body_bot": 1565.34,
         "candle_time": "2026-12-28 01:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "ETHUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_rising",
+        "candle_high": 1567.71,
+        "candle_low": 1555.94,
+        "body_open": 1565.34,
+        "body_close": 1559.19,
+        "body_top": 1565.34,
+        "body_bot": 1559.19,
+        "candle_time": "2026-12-28 02:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
