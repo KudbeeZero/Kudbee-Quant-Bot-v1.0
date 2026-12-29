@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T10:03:03+00:00",
+ "generated_utc": "2026-12-29T11:03:12+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -327,7 +327,7 @@
   "avg_r_after_fees": -0.444,
   "total_r_before_fees": -7.4,
   "avg_r_before_fees": -0.37,
-  "active": 7
+  "active": 8
  },
  "test_book_no_zone_ahead": {
   "closed": 13,
@@ -448,6 +448,24 @@
    "result_r_after_fees": null,
    "zone_ahead": false,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "c34b33a1",
+   "symbol": "LINKUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-29T11:02:49.686200+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 7.555321428571429,
+   "stop": 7.68925,
+   "target": 7.153535714285715,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
   }
  ],
  "last_20_closed": [
@@ -813,9 +831,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-29T10:03:03.124882+00:00",
-  "hours_scanned_last_24": 24,
-  "hours_scanned_last_72": 73
+  "last_scan_utc": "2026-12-29T11:03:11.739260+00:00",
+  "hours_scanned_last_24": 25,
+  "hours_scanned_last_72": 72
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
