@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-29T11:03:12+00:00. All times UTC.
+Written by the bot at 2026-12-29T12:03:19+00:00. All times UTC.
 
 ## How to read this
 
@@ -47,7 +47,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 |---|---|---|---|---|---|
 | Last 24 hours | 19 | 3 (16%) | -10.4R | -0.550R | -9.2R |
 | Last 7 days | 66 | 25 (38%) | -3.7R | -0.057R | +0.9R |
-| Last 30 days | 184 | 51 (28%) | -35.3R | -0.192R | -24.4R |
+| Last 30 days | 179 | 49 (27%) | -37.9R | -0.212R | -27.4R |
 | Current rules (since 2026-07-01) | 1213 | 391 (32%) | -56.1R | -0.046R | +48.3R |
 | All time | 1886 | 557 (30%) | -286.7R | -0.152R | -91.3R |
 | Side test: let winners run | 20 | 3 (15%) | -8.9R | -0.444R | -7.4R |
@@ -110,7 +110,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `cb5c24bb` ADAUSDT short (core), entry 0.123495, stop 0.125262, target 0.118191, in the trade
 - `adfea259` DOGEUSDT short (core), entry 0.0470123, stop 0.0476263, target 0.0451705, in the trade
 - `d3e27815` AVAXUSDT short (core), entry 5.59616, stop 5.66312, target 5.39527, in the trade
-- `c34b33a1` LINKUSDT short (core), entry 7.55532, stop 7.68925, target 7.15354, limit order not filled yet
+- `c34b33a1` LINKUSDT short (core), entry 7.55532, stop 7.68925, target 7.15354, in the trade
 
 ## Last 20 closed
 
@@ -137,7 +137,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-29T11:03:11.739260+00:00. The bot scanned in 25 of the last 24 hours and 72 of the last 72. The goal is every hour.
+Last scan: 2026-12-29T12:03:19.025420+00:00. The bot scanned in 25 of the last 24 hours and 72 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
