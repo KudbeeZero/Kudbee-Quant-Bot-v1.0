@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T02:49:24.372329+00:00",
 "2026-09-29T02:57:58.183381+00:00",
 "2026-09-29T03:36:09.504801+00:00",
 "2026-09-29T03:48:54.925006+00:00",
@@ -299,13 +298,14 @@
 "2026-12-28T23:03:07.585397+00:00",
 "2026-12-29T00:03:22.327044+00:00",
 "2026-12-29T01:03:14.852129+00:00",
-"2026-12-29T02:03:10.382535+00:00"
+"2026-12-29T02:03:10.382535+00:00",
+"2026-12-29T03:03:05.176708+00:00"
 ],
 "scan": {
-"at": "2026-12-29T02:03:10.382535+00:00",
+"at": "2026-12-29T03:03:05.176708+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 21.3,
+"seconds": 12.0,
 "journal": {
 "readable": true,
 "orders": 2267,
@@ -316,13 +316,13 @@
 "requested": 10,
 "ok": [
 "ETHUSDT",
-"BNBUSDT",
 "SOLUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
 "BTCUSDT",
+"BNBUSDT",
 "XRPUSDT",
 "ADAUSDT",
 "DOGEUSDT",
@@ -331,15 +331,13 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 6.6,
-"new": [
-"c35d8979"
-],
+"seconds": 1.8,
+"new": [],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 4.3
+"seconds": 3.9
 },
 "trend": {
 "requested": 10,
@@ -360,7 +358,7 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 2.9,
+"seconds": 3.4,
 "new": [],
 "error": null
 },
@@ -372,13 +370,13 @@
 "requested": 10,
 "ok": [
 "ETHUSDT",
-"BNBUSDT",
 "SOLUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
 "BTCUSDT",
+"BNBUSDT",
 "XRPUSDT",
 "ADAUSDT",
 "DOGEUSDT",
@@ -387,10 +385,8 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 1.2,
-"new": [
-"3f322288"
-],
+"seconds": 0.5,
+"new": [],
 "error": null
 },
 "zone test": {
@@ -398,24 +394,22 @@
 "ok": [
 "BTCUSDT",
 "ETHUSDT",
-"BNBUSDT",
 "SOLUSDT",
 "XRPUSDT",
+"ADAUSDT",
 "LINKUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"ADAUSDT",
+"BNBUSDT",
 "DOGEUSDT",
 "AVAXUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 6.2,
-"new": [
-"2ae80e82"
-],
+"seconds": 2.3,
+"new": [],
 "error": null
 }
 }
