@@ -13,6 +13,7 @@ import re
 import time
 from typing import TYPE_CHECKING
 
+from .exit_kind import exit_label, exit_price
 from .explain import factor_lines, hourly_detail, zone_line
 from .runner_display import NO_PROFIT_TARGET, RUNNER_EXIT, RUNNER_EXIT_SHORT, is_runner, reward_label, target_label
 from .telegram import send_telegram, telegram_enabled
@@ -146,7 +147,8 @@ def _resolved_line(p: "Prediction") -> str:
     icon = {"hit": "◆", "miss": "◇", "cancelled": "—"}.get(p.status, "•")
     r = getattr(p, "outcome_r", None)
     rtxt = f" {r:+.2f}R" if r is not None else ""
-    label = {"hit": "TARGET", "miss": "STOPPED", "cancelled": "cancelled (entry never reached)"}.get(p.status, p.status)
+    label = ("cancelled (entry never reached)" if p.status == "cancelled"
+             else exit_label(p) if p.status in ("hit", "miss") else p.status)
     return f"{icon} {p.symbol} [{p.timeframe}] {_side(p)} {label}{rtxt}{_id_tag(p)}"
 
 
@@ -641,7 +643,9 @@ def notify_trade_closed(bot_token: str, chat_id: str, trade: dict) -> bool:
     try:
         r = trade.get("r_result", 0.0) or 0.0
         sym = trade["symbol"]
-        if r >= 2.5:
+        if trade.get("time_exit"):
+            header, tag = f"{'◆' if r > 0 else '◇'} TIME EXIT — {sym}", "closed at the deadline"
+        elif r >= 2.5:
             header, tag = f"◆ TARGET HIT — {sym}", "◈ full target reached"
         elif r >= 0.5:
             header, tag = f"◆ WIN — {sym}", ""
@@ -735,16 +739,16 @@ def _close_alert_dict(p) -> dict:
     """Translate a just-resolved ``Prediction`` into the close-alert payload.
 
     There is no stored exit FILL price on a Prediction, so the displayed exit is
-    derived from the outcome: a 'hit' exits at ``target``, a 'miss' at ``stop``.
+    derived from the outcome R (see ``exit_kind``).
     """
-    exit_price = p.target if p.status == "hit" else p.stop
     return {
         "id": getattr(p, "id", None),
         "symbol": p.symbol,
         "direction": "LONG" if (p.direction or 0) > 0 else "SHORT",
         "timeframe": p.timeframe,
         "entry_price": p.entry,
-        "exit_price": exit_price,
+        "exit_price": exit_price(p),
+        "time_exit": exit_label(p) == "TIME EXIT",
         "r_result": p.outcome_r if p.outcome_r is not None else 0.0,
         "book": _book_label(getattr(p, "setup", None)),
         "open_time": _event_ms(getattr(p, "created_at", None)),
