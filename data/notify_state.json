@@ -1,32 +1,12 @@
 {
   "agg": {
-    "losers": 7,
-    "n": 12,
-    "unrealized_r": -0.8497,
-    "winners": 4
+    "losers": 3,
+    "n": 3,
+    "unrealized_r": -1.2799,
+    "winners": 0
   },
-  "sent_at": "2026-12-29T02:03:11.877812+00:00",
+  "sent_at": "2026-12-29T04:03:08.491956+00:00",
   "trades": {
-    "1529feba": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "DOTUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 0.050000000000001946
-    },
-    "18a13828": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "LINKUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.33912747102931456
-    },
     "2be0622f": {
       "dl_soon": false,
       "health": "healthy",
@@ -35,97 +15,27 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.3952929875120067
-    },
-    "390fc91c": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "XRPUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 1.1387096774193564
-    },
-    "4b29d5a6": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "BTCUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.49214357413939364
-    },
-    "5a37a129": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "ADAUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.537735849056606
-    },
-    "752f4a70": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "DOGEUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.12393162393162879
+      "ur": -0.07540826128722077
     },
     "9fc156d3": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "near stop",
       "status": "open",
       "stop_touched": false,
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.06296296296295746
-    },
-    "bf96162a": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "ADAUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.2199211045364945
+      "ur": -0.7666666666666702
     },
     "c35d8979": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "warning",
+      "status": "open",
       "stop_touched": false,
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
-    },
-    "ca932b7e": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "AVAXUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.32456140350877577
-    },
-    "e31f12c6": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "AVAXUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.45926477893692297
+      "ur": -0.4378238341968959
     }
   }
 }

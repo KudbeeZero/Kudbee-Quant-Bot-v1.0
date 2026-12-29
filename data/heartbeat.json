@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T02:57:58.183381+00:00",
 "2026-09-29T03:36:09.504801+00:00",
 "2026-09-29T03:48:54.925006+00:00",
 "2026-09-29T03:57:04.606838+00:00",
@@ -299,13 +298,14 @@
 "2026-12-29T00:03:22.327044+00:00",
 "2026-12-29T01:03:14.852129+00:00",
 "2026-12-29T02:03:10.382535+00:00",
-"2026-12-29T03:03:05.176708+00:00"
+"2026-12-29T03:03:05.176708+00:00",
+"2026-12-29T04:03:06.926055+00:00"
 ],
 "scan": {
-"at": "2026-12-29T03:03:05.176708+00:00",
+"at": "2026-12-29T04:03:06.926055+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 12.0,
+"seconds": 14.8,
 "journal": {
 "readable": true,
 "orders": 2267,
@@ -316,7 +316,8 @@
 "requested": 10,
 "ok": [
 "ETHUSDT",
-"SOLUSDT"
+"SOLUSDT",
+"ADAUSDT"
 ],
 "failed": [],
 "stale": [],
@@ -324,7 +325,6 @@
 "BTCUSDT",
 "BNBUSDT",
 "XRPUSDT",
-"ADAUSDT",
 "DOGEUSDT",
 "AVAXUSDT",
 "LINKUSDT",
@@ -337,7 +337,7 @@
 },
 "trade check: core": {
 "failed": [],
-"seconds": 3.9
+"seconds": 4.5
 },
 "trend": {
 "requested": 10,
@@ -347,45 +347,45 @@
 "BNBUSDT",
 "SOLUSDT",
 "XRPUSDT",
-"LINKUSDT"
+"ADAUSDT",
+"AVAXUSDT",
+"LINKUSDT",
+"DOTUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"ADAUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"DOTUSDT"
+"DOGEUSDT"
 ],
 "paused": null,
-"seconds": 3.4,
+"seconds": 4.7,
 "new": [],
 "error": null
 },
 "trade check: trend": {
 "failed": [],
-"seconds": 0.1
+"seconds": 0.2
 },
 "let-run test": {
 "requested": 10,
 "ok": [
 "ETHUSDT",
-"SOLUSDT"
+"SOLUSDT",
+"XRPUSDT",
+"ADAUSDT",
+"DOGEUSDT",
+"AVAXUSDT",
+"LINKUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
 "BTCUSDT",
 "BNBUSDT",
-"XRPUSDT",
-"ADAUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"LINKUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 0.5,
+"seconds": 1.8,
 "new": [],
 "error": null
 },
@@ -397,18 +397,18 @@
 "SOLUSDT",
 "XRPUSDT",
 "ADAUSDT",
-"LINKUSDT"
+"DOGEUSDT",
+"AVAXUSDT",
+"LINKUSDT",
+"DOTUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"BNBUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"DOTUSDT"
+"BNBUSDT"
 ],
 "paused": null,
-"seconds": 2.3,
+"seconds": 1.8,
 "new": [],
 "error": null
 }
