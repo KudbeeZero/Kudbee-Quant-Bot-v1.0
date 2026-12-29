@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T09:03:05.339636+00:00",
+  "generated_at": "2026-12-29T10:03:02.773450+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -457,20 +457,6 @@
         "body_bot": 0.0479,
         "candle_time": "2026-12-28 01:00:00+00:00",
         "days_open": 1,
-        "recovered": false
-      },
-      {
-        "symbol": "DOGEUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 0.04724,
-        "candle_low": 0.0466,
-        "body_open": 0.04691,
-        "body_close": 0.04702,
-        "body_top": 0.04702,
-        "body_bot": 0.04691,
-        "candle_time": "2026-12-29 08:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ],
