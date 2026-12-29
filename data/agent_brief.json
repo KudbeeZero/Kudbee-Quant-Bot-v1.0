@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T08:03:29+00:00",
+ "generated_utc": "2026-12-29T09:03:06+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -401,9 +401,9 @@
    "side": "short",
    "book": "core",
    "confluence_pct": "50",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2026-12-29T08:02:54.187408+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-29T08:05:00+00:00",
    "closed_utc": null,
    "entry": 0.12349464285714286,
    "stop": 0.1252625,
@@ -419,9 +419,9 @@
    "side": "short",
    "book": "core",
    "confluence_pct": "60",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2026-12-29T08:02:58.962395+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-29T08:37:00+00:00",
    "closed_utc": null,
    "entry": 0.04701232142857143,
    "stop": 0.04762625,
@@ -437,9 +437,9 @@
    "side": "short",
    "book": "core",
    "confluence_pct": "50",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2026-12-29T08:03:03.748270+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-29T08:13:00+00:00",
    "closed_utc": null,
    "entry": 5.596160714285714,
    "stop": 5.663125,
@@ -813,8 +813,8 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-29T08:03:29.146492+00:00",
-  "hours_scanned_last_24": 24,
+  "last_scan_utc": "2026-12-29T09:03:05.940129+00:00",
+  "hours_scanned_last_24": 25,
   "hours_scanned_last_72": 72
  },
  "more": {
