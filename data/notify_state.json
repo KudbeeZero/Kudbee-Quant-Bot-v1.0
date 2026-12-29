@@ -1,41 +1,21 @@
 {
   "agg": {
-    "losers": 3,
-    "n": 14,
-    "unrealized_r": 4.1506,
-    "winners": 10
+    "losers": 7,
+    "n": 9,
+    "unrealized_r": -2.8243,
+    "winners": 2
   },
-  "sent_at": "2026-12-28T22:03:23.060587+00:00",
+  "sent_at": "2026-12-29T00:03:23.911683+00:00",
   "trades": {
-    "00c653e3": {
+    "1529feba": {
       "dl_soon": false,
       "health": "warning",
       "status": "open",
       "stop_touched": false,
-      "symbol": "BNBUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.5680851063829758
-    },
-    "0e26177d": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "XRPUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.13621794871795068
-    },
-    "1529feba": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": -0.6499999999999994
     },
     "2be0622f": {
       "dl_soon": false,
@@ -45,7 +25,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.9870317002881888
+      "ur": 0.1935638808837677
     },
     "390fc91c": {
       "dl_soon": false,
@@ -55,67 +35,37 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.4569892473118327
+      "ur": 0.7516129032258122
     },
     "4b29d5a6": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "warning",
       "status": "open",
       "stop_touched": false,
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.004875426717723139
+      "ur": -0.573719218171424
     },
     "5a37a129": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "warning",
       "status": "open",
       "stop_touched": false,
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.22536687631027555
-    },
-    "5d50d0e1": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "LINKUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 0.32131254061078846
-    },
-    "6a8a1994": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "SOLUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 0.05876685934488989
-    },
-    "8c9a9199": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "LINKUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 0.29685264663805305
+      "ur": -0.4790356394129985
     },
     "9fc156d3": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "warning",
       "status": "open",
       "stop_touched": false,
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.3740740740740678
+      "ur": -0.5592592592592632
     },
     "bf96162a": {
       "dl_soon": false,
@@ -125,27 +75,27 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.4980276134122323
+      "ur": -0.16469428007889897
     },
     "ca932b7e": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "warning",
       "status": "open",
       "stop_touched": false,
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.3912280701754366
+      "ur": -0.6052631578947345
     },
     "e31f12c6": {
       "dl_soon": false,
-      "health": "healthy",
+      "health": "near stop",
       "status": "open",
       "stop_touched": false,
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.25012419274713227
+      "ur": -0.7374565325385065
     }
   }
 }

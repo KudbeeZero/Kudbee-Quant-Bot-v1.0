@@ -1,22 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T23:03:07.187052+00:00",
+  "generated_at": "2026-12-29T00:03:21.931656+00:00",
   "data": {
     "BTCUSDT:1h": [
-      {
-        "symbol": "BTCUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 53637.54,
-        "candle_low": 52326.36,
-        "body_open": 52879.81,
-        "body_close": 52542.89,
-        "body_top": 52879.81,
-        "body_bot": 52542.89,
-        "candle_time": "2026-12-04 01:00:00+00:00",
-        "days_open": 24,
-        "recovered": false
-      },
       {
         "symbol": "BTCUSDT",
         "timeframe": "1h",
@@ -128,6 +114,20 @@
         "candle_time": "2026-12-27 23:00:00+00:00",
         "days_open": 1,
         "recovered": false
+      },
+      {
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 49181.06,
+        "candle_low": 48576.71,
+        "body_open": 48712.98,
+        "body_close": 49024.35,
+        "body_top": 49024.35,
+        "body_bot": 48712.98,
+        "candle_time": "2026-12-28 23:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "BNBUSDT:1h": [
@@ -235,20 +235,6 @@
         "symbol": "SOLUSDT",
         "timeframe": "1h",
         "candle_type": "bear_climax",
-        "candle_high": 69.9,
-        "candle_low": 68.52,
-        "body_open": 69.25,
-        "body_close": 68.65,
-        "body_top": 69.25,
-        "body_bot": 68.65,
-        "candle_time": "2026-12-04 01:00:00+00:00",
-        "days_open": 24,
-        "recovered": false
-      },
-      {
-        "symbol": "SOLUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
         "candle_high": 66.14,
         "candle_low": 64.5,
         "body_open": 65.97,
@@ -332,15 +318,15 @@
       {
         "symbol": "SOLUSDT",
         "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 60.26,
-        "candle_low": 59.22,
-        "body_open": 60.14,
-        "body_close": 59.79,
-        "body_top": 60.14,
-        "body_bot": 59.79,
-        "candle_time": "2026-12-27 23:00:00+00:00",
-        "days_open": 1,
+        "candle_type": "bull_climax",
+        "candle_high": 60.22,
+        "candle_low": 59.41,
+        "body_open": 59.57,
+        "body_close": 60.12,
+        "body_top": 60.12,
+        "body_bot": 59.57,
+        "candle_time": "2026-12-28 23:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],
@@ -417,20 +403,6 @@
       }
     ],
     "DOGEUSDT:1h": [
-      {
-        "symbol": "DOGEUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 0.0576,
-        "candle_low": 0.05653,
-        "body_open": 0.05711,
-        "body_close": 0.05692,
-        "body_top": 0.05711,
-        "body_bot": 0.05692,
-        "candle_time": "2026-12-04 01:00:00+00:00",
-        "days_open": 24,
-        "recovered": false
-      },
       {
         "symbol": "DOGEUSDT",
         "timeframe": "1h",
@@ -526,20 +498,6 @@
         "body_top": 0.04815,
         "body_bot": 0.0479,
         "candle_time": "2026-12-28 01:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
-      },
-      {
-        "symbol": "DOGEUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 0.04776,
-        "candle_low": 0.04668,
-        "body_open": 0.04767,
-        "body_close": 0.04706,
-        "body_top": 0.04767,
-        "body_bot": 0.04706,
-        "candle_time": "2026-12-28 07:00:00+00:00",
         "days_open": 0,
         "recovered": false
       },
@@ -718,14 +676,14 @@
       {
         "symbol": "LINKUSDT",
         "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 7.572,
-        "candle_low": 7.426,
-        "body_open": 7.56,
-        "body_close": 7.464,
-        "body_top": 7.56,
-        "body_bot": 7.464,
-        "candle_time": "2026-12-28 07:00:00+00:00",
+        "candle_type": "bull_climax",
+        "candle_high": 7.609,
+        "candle_low": 7.462,
+        "body_open": 7.48,
+        "body_close": 7.587,
+        "body_top": 7.587,
+        "body_bot": 7.48,
+        "candle_time": "2026-12-28 23:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -1046,14 +1004,14 @@
       {
         "symbol": "ETHUSDT",
         "timeframe": "1h",
-        "candle_type": "bear_rising",
-        "candle_high": 1583.89,
-        "candle_low": 1561.83,
-        "body_open": 1576.52,
-        "body_close": 1565.34,
-        "body_top": 1576.52,
-        "body_bot": 1565.34,
-        "candle_time": "2026-12-28 01:00:00+00:00",
+        "candle_type": "bull_climax",
+        "candle_high": 1580.02,
+        "candle_low": 1555.31,
+        "body_open": 1559.76,
+        "body_close": 1574.69,
+        "body_top": 1574.69,
+        "body_bot": 1559.76,
+        "candle_time": "2026-12-28 23:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
