@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T00:03:21.931656+00:00",
+  "generated_at": "2026-12-29T01:03:14.210927+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -14,7 +14,7 @@
         "body_top": 42256.06,
         "body_bot": 41328.11,
         "candle_time": "2026-12-05 13:00:00+00:00",
-        "days_open": 23,
+        "days_open": 24,
         "recovered": false
       },
       {
@@ -28,7 +28,7 @@
         "body_top": 50919.22,
         "body_bot": 49916.86,
         "candle_time": "2026-12-09 19:00:00+00:00",
-        "days_open": 19,
+        "days_open": 20,
         "recovered": false
       },
       {
@@ -42,7 +42,7 @@
         "body_top": 43400.82,
         "body_bot": 42699.17,
         "candle_time": "2026-12-16 18:00:00+00:00",
-        "days_open": 12,
+        "days_open": 13,
         "recovered": false
       },
       {
@@ -56,7 +56,7 @@
         "body_top": 44769.59,
         "body_bot": 44106.18,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 10,
+        "days_open": 11,
         "recovered": false
       },
       {
@@ -70,7 +70,7 @@
         "body_top": 47054.6,
         "body_bot": 45443.1,
         "candle_time": "2026-12-22 20:00:00+00:00",
-        "days_open": 6,
+        "days_open": 7,
         "recovered": false
       },
       {
@@ -84,7 +84,7 @@
         "body_top": 46677.58,
         "body_bot": 46595.7,
         "candle_time": "2026-12-23 15:00:00+00:00",
-        "days_open": 5,
+        "days_open": 6,
         "recovered": false
       },
       {
@@ -98,7 +98,7 @@
         "body_top": 47743.94,
         "body_bot": 47199.46,
         "candle_time": "2026-12-24 05:00:00+00:00",
-        "days_open": 4,
+        "days_open": 5,
         "recovered": false
       },
       {
@@ -112,7 +112,7 @@
         "body_top": 49577.36,
         "body_bot": 49282.2,
         "candle_time": "2026-12-27 23:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -126,25 +126,25 @@
         "body_top": 49024.35,
         "body_bot": 48712.98,
         "candle_time": "2026-12-28 23:00:00+00:00",
+        "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_rising",
+        "candle_high": 49152.89,
+        "candle_low": 48911.77,
+        "body_open": 49024.36,
+        "body_close": 48943.51,
+        "body_top": 49024.36,
+        "body_bot": 48943.51,
+        "candle_time": "2026-12-29 00:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
     ],
     "BNBUSDT:1h": [
-      {
-        "symbol": "BNBUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 520.0,
-        "candle_low": 511.94,
-        "body_open": 518.97,
-        "body_close": 513.69,
-        "body_top": 518.97,
-        "body_bot": 513.69,
-        "candle_time": "2026-12-04 02:00:00+00:00",
-        "days_open": 24,
-        "recovered": false
-      },
       {
         "symbol": "BNBUSDT",
         "timeframe": "1h",
@@ -156,7 +156,7 @@
         "body_top": 490.21,
         "body_bot": 481.51,
         "candle_time": "2026-12-04 18:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -170,7 +170,7 @@
         "body_top": 483.14,
         "body_bot": 479.38,
         "candle_time": "2026-12-04 20:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -184,7 +184,7 @@
         "body_top": 423.86,
         "body_bot": 417.55,
         "candle_time": "2026-12-16 18:00:00+00:00",
-        "days_open": 12,
+        "days_open": 13,
         "recovered": false
       },
       {
@@ -198,7 +198,7 @@
         "body_top": 436.1,
         "body_bot": 430.0,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 10,
+        "days_open": 11,
         "recovered": false
       },
       {
@@ -212,7 +212,7 @@
         "body_top": 449.3,
         "body_bot": 447.9,
         "candle_time": "2026-12-23 15:00:00+00:00",
-        "days_open": 5,
+        "days_open": 6,
         "recovered": false
       },
       {
@@ -226,7 +226,7 @@
         "body_top": 464.9,
         "body_bot": 462.0,
         "candle_time": "2026-12-28 01:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -242,7 +242,7 @@
         "body_top": 65.97,
         "body_bot": 64.87,
         "candle_time": "2026-12-04 14:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -256,7 +256,7 @@
         "body_top": 63.93,
         "body_bot": 62.44,
         "candle_time": "2026-12-04 18:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -270,7 +270,7 @@
         "body_top": 62.92,
         "body_bot": 62.82,
         "candle_time": "2026-12-09 15:00:00+00:00",
-        "days_open": 19,
+        "days_open": 20,
         "recovered": false
       },
       {
@@ -284,7 +284,7 @@
         "body_top": 55.58,
         "body_bot": 54.86,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 10,
+        "days_open": 11,
         "recovered": false
       },
       {
@@ -298,7 +298,7 @@
         "body_top": 56.31,
         "body_bot": 55.57,
         "candle_time": "2026-12-18 15:00:00+00:00",
-        "days_open": 10,
+        "days_open": 11,
         "recovered": false
       },
       {
@@ -312,7 +312,7 @@
         "body_top": 62.25,
         "body_bot": 61.65,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 3,
+        "days_open": 4,
         "recovered": false
       },
       {
@@ -326,7 +326,7 @@
         "body_top": 60.12,
         "body_bot": 59.57,
         "candle_time": "2026-12-28 23:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -414,7 +414,7 @@
         "body_top": 0.05595,
         "body_bot": 0.05567,
         "candle_time": "2026-12-04 14:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -428,7 +428,7 @@
         "body_top": 0.05408,
         "body_bot": 0.05389,
         "candle_time": "2026-12-04 20:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -442,7 +442,7 @@
         "body_top": 0.05269,
         "body_bot": 0.04741,
         "candle_time": "2026-12-04 22:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -456,7 +456,7 @@
         "body_top": 0.04545,
         "body_bot": 0.04517,
         "candle_time": "2026-12-17 06:00:00+00:00",
-        "days_open": 11,
+        "days_open": 12,
         "recovered": false
       },
       {
@@ -470,7 +470,7 @@
         "body_top": 0.04612,
         "body_bot": 0.04546,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 10,
+        "days_open": 11,
         "recovered": false
       },
       {
@@ -484,7 +484,7 @@
         "body_top": 0.05096,
         "body_bot": 0.05048,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 3,
+        "days_open": 4,
         "recovered": false
       },
       {
@@ -498,7 +498,7 @@
         "body_top": 0.04815,
         "body_bot": 0.0479,
         "candle_time": "2026-12-28 01:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       },
       {
@@ -512,7 +512,7 @@
         "body_top": 0.04716,
         "body_bot": 0.04694,
         "candle_time": "2026-12-28 22:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -586,7 +586,7 @@
         "body_top": 8.513,
         "body_bot": 8.434,
         "candle_time": "2026-12-04 14:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -600,7 +600,7 @@
         "body_top": 8.236,
         "body_bot": 8.191,
         "candle_time": "2026-12-04 20:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -614,7 +614,7 @@
         "body_top": 7.138,
         "body_bot": 7.066,
         "candle_time": "2026-12-17 02:00:00+00:00",
-        "days_open": 11,
+        "days_open": 12,
         "recovered": false
       },
       {
@@ -628,7 +628,7 @@
         "body_top": 7.264,
         "body_bot": 7.138,
         "candle_time": "2026-12-17 03:00:00+00:00",
-        "days_open": 11,
+        "days_open": 12,
         "recovered": false
       },
       {
@@ -642,7 +642,7 @@
         "body_top": 7.394,
         "body_bot": 7.267,
         "candle_time": "2026-12-17 05:00:00+00:00",
-        "days_open": 11,
+        "days_open": 12,
         "recovered": false
       },
       {
@@ -656,7 +656,7 @@
         "body_top": 7.784,
         "body_bot": 7.754,
         "candle_time": "2026-12-27 22:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -670,7 +670,7 @@
         "body_top": 7.62,
         "body_bot": 7.56,
         "candle_time": "2026-12-28 06:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       },
       {
@@ -684,7 +684,7 @@
         "body_top": 7.587,
         "body_bot": 7.48,
         "candle_time": "2026-12-28 23:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -842,7 +842,7 @@
         "body_top": 0.8448,
         "body_bot": 0.8302,
         "candle_time": "2026-12-04 07:00:00+00:00",
-        "days_open": 24,
+        "days_open": 25,
         "recovered": false
       },
       {
@@ -856,7 +856,7 @@
         "body_top": 0.7689,
         "body_bot": 0.7462,
         "candle_time": "2026-12-22 20:00:00+00:00",
-        "days_open": 6,
+        "days_open": 7,
         "recovered": false
       },
       {
@@ -870,7 +870,7 @@
         "body_top": 0.8282,
         "body_bot": 0.8195,
         "candle_time": "2026-12-25 13:00:00+00:00",
-        "days_open": 3,
+        "days_open": 4,
         "recovered": false
       },
       {
@@ -884,7 +884,7 @@
         "body_top": 0.8179,
         "body_bot": 0.8106,
         "candle_time": "2026-12-26 02:00:00+00:00",
-        "days_open": 2,
+        "days_open": 3,
         "recovered": false
       },
       {
@@ -898,7 +898,7 @@
         "body_top": 0.7971,
         "body_bot": 0.7895,
         "candle_time": "2026-12-27 23:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -912,7 +912,7 @@
         "body_top": 0.7782,
         "body_bot": 0.7679,
         "candle_time": "2026-12-28 07:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ],
@@ -928,7 +928,7 @@
         "body_top": 1423.44,
         "body_bot": 1407.16,
         "candle_time": "2026-12-17 10:00:00+00:00",
-        "days_open": 11,
+        "days_open": 12,
         "recovered": false
       },
       {
@@ -942,7 +942,7 @@
         "body_top": 1462.05,
         "body_bot": 1426.9,
         "candle_time": "2026-12-18 14:00:00+00:00",
-        "days_open": 10,
+        "days_open": 11,
         "recovered": false
       },
       {
@@ -956,7 +956,7 @@
         "body_top": 1475.4,
         "body_bot": 1452.91,
         "candle_time": "2026-12-22 08:00:00+00:00",
-        "days_open": 6,
+        "days_open": 7,
         "recovered": false
       },
       {
@@ -970,7 +970,7 @@
         "body_top": 1525.49,
         "body_bot": 1482.53,
         "candle_time": "2026-12-22 20:00:00+00:00",
-        "days_open": 6,
+        "days_open": 7,
         "recovered": false
       },
       {
@@ -984,7 +984,7 @@
         "body_top": 1501.04,
         "body_bot": 1495.75,
         "candle_time": "2026-12-23 15:00:00+00:00",
-        "days_open": 5,
+        "days_open": 6,
         "recovered": false
       },
       {
@@ -998,7 +998,7 @@
         "body_top": 1587.26,
         "body_bot": 1578.97,
         "candle_time": "2026-12-27 23:00:00+00:00",
-        "days_open": 1,
+        "days_open": 2,
         "recovered": false
       },
       {
@@ -1012,7 +1012,7 @@
         "body_top": 1574.69,
         "body_bot": 1559.76,
         "candle_time": "2026-12-28 23:00:00+00:00",
-        "days_open": 0,
+        "days_open": 1,
         "recovered": false
       }
     ]
