@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-30T12:26:06+00:00. All times UTC.
+Written by the bot at 2026-12-30T19:48:04+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,12 +45,12 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 6 | 4 (67%) | +1.3R | +0.211R | +1.7R |
+| Last 24 hours | 5 | 3 (60%) | +1.1R | +0.229R | +1.5R |
 | Last 7 days | 57 | 18 (32%) | -19.5R | -0.342R | -15.5R |
 | Last 30 days | 171 | 53 (31%) | -21.3R | -0.125R | -11.7R |
 | Current rules (since 2026-07-01) | 1219 | 395 (32%) | -54.9R | -0.045R | +50.0R |
 | All time | 1892 | 561 (30%) | -285.4R | -0.151R | -89.6R |
-| Side test: let winners run | 22 | 4 (18%) | -9.8R | -0.447R | -8.2R |
+| Side test: let winners run | 23 | 4 (17%) | -10.9R | -0.475R | -9.2R |
 | Side test: no zone ahead | 17 | 2 (12%) | -13.4R | -0.787R | -12.1R |
 
 ## Current rules by book
@@ -102,9 +102,9 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 169 | 53 (31%) | -19.2R | -0.114R | -9.7R |
 
-## Active trades (0)
+## Active trades (1)
 
-None.
+- `d65853cf` XRPUSDT short (core), entry 0.744218, stop 0.752725, target 0.718696, limit order not filled yet
 
 ## Last 20 closed
 
@@ -131,7 +131,7 @@ None.
 
 ## Scans
 
-Last scan: 2026-12-30T12:26:05.781274+00:00. The bot scanned in 2 of the last 24 hours and 50 of the last 72. The goal is every hour.
+Last scan: 2026-12-30T19:48:04.439816+00:00. The bot scanned in 2 of the last 24 hours and 44 of the last 72. The goal is every hour.
 
 ## Where to look for more
 

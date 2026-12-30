@@ -1,10 +1,21 @@
 {
   "agg": {
     "losers": 0,
-    "n": 0,
+    "n": 1,
     "unrealized_r": 0.0,
     "winners": 0
   },
-  "sent_at": "2026-12-30T12:26:06.807498+00:00",
-  "trades": {}
+  "sent_at": "2026-12-30T19:48:05.324050+00:00",
+  "trades": {
+    "d65853cf": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "XRPUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    }
+  }
 }
