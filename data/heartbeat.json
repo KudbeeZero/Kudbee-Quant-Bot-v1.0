@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T07:28:08.678251+00:00",
 "2026-09-29T07:38:51.990688+00:00",
 "2026-09-29T07:49:27.705871+00:00",
 "2026-09-29T07:58:16.742502+00:00",
@@ -299,16 +298,17 @@
 "2026-12-30T12:26:05.781274+00:00",
 "2026-12-30T19:48:04.439816+00:00",
 "2026-12-30T20:03:00.143549+00:00",
-"2026-12-30T21:03:11.073641+00:00"
+"2026-12-30T21:03:11.073641+00:00",
+"2026-12-30T22:03:23.201712+00:00"
 ],
 "scan": {
-"at": "2026-12-30T21:03:11.073641+00:00",
+"at": "2026-12-30T22:03:23.201712+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 22.0,
+"seconds": 22.5,
 "journal": {
 "readable": true,
-"orders": 2292,
+"orders": 2295,
 "missing": []
 },
 "steps": {
@@ -320,27 +320,27 @@
 "BNBUSDT",
 "SOLUSDT",
 "ADAUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"XRPUSDT"
+"XRPUSDT",
+"DOGEUSDT",
+"AVAXUSDT"
 ],
 "paused": null,
-"seconds": 11.7,
+"seconds": 12.3,
 "new": [
-"0700a451",
-"23f67bdf"
+"b67cccee",
+"96ecf6ca"
 ],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 2.4
+"seconds": 4.2
 },
 "trend": {
 "requested": 10,
@@ -351,20 +351,18 @@
 "SOLUSDT",
 "XRPUSDT",
 "ADAUSDT",
-"DOGEUSDT",
 "AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "failed": [],
 "stale": [],
-"in_trade": [],
-"paused": null,
-"seconds": 5.8,
-"new": [
-"84756d64",
-"a061e758"
+"in_trade": [
+"DOGEUSDT"
 ],
+"paused": null,
+"seconds": 2.8,
+"new": [],
 "error": null
 },
 "trade check: trend": {
@@ -377,7 +375,6 @@
 "ETHUSDT",
 "SOLUSDT",
 "ADAUSDT",
-"AVAXUSDT",
 "DOTUSDT"
 ],
 "failed": [],
@@ -387,12 +384,13 @@
 "BNBUSDT",
 "XRPUSDT",
 "DOGEUSDT",
+"AVAXUSDT",
 "LINKUSDT"
 ],
 "paused": null,
 "seconds": 0.8,
 "new": [
-"c4edf90d"
+"16a44dd5"
 ],
 "error": null
 },
@@ -405,20 +403,18 @@
 "SOLUSDT",
 "ADAUSDT",
 "DOGEUSDT",
-"AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"XRPUSDT"
+"XRPUSDT",
+"AVAXUSDT"
 ],
 "paused": null,
-"seconds": 1.3,
-"new": [
-"83377a80"
-],
+"seconds": 2.4,
+"new": [],
 "error": null
 }
 }

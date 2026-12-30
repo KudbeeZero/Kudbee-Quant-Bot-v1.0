@@ -1,21 +1,71 @@
 {
   "agg": {
-    "losers": 0,
-    "n": 1,
-    "unrealized_r": 0.0,
+    "losers": 4,
+    "n": 6,
+    "unrealized_r": -1.6956,
     "winners": 0
   },
-  "sent_at": "2026-12-30T19:48:05.324050+00:00",
+  "sent_at": "2026-12-30T22:03:24.526272+00:00",
   "trades": {
-    "d65853cf": {
+    "0700a451": {
+      "dl_soon": false,
+      "health": "warning",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "DOGEUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -0.40442890442891016
+    },
+    "23f67bdf": {
+      "dl_soon": false,
+      "health": "warning",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "AVAXUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -0.5126582278481083
+    },
+    "96ecf6ca": {
       "dl_soon": false,
       "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "XRPUSDT",
+      "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
+    },
+    "a061e758": {
+      "dl_soon": false,
+      "health": "warning",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "DOGEUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -0.40442890442891016
+    },
+    "b67cccee": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "BTCUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    },
+    "d65853cf": {
+      "dl_soon": false,
+      "health": "warning",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "XRPUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -0.3740554156171232
     }
   }
 }
