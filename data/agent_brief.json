@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-30T20:03:00+00:00",
+ "generated_utc": "2026-12-30T21:03:11+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -327,7 +327,7 @@
   "avg_r_after_fees": -0.475,
   "total_r_before_fees": -9.23,
   "avg_r_before_fees": -0.401,
-  "active": 5
+  "active": 6
  },
  "test_book_no_zone_ahead": {
   "closed": 17,
@@ -338,7 +338,7 @@
   "avg_r_after_fees": -0.787,
   "total_r_before_fees": -12.11,
   "avg_r_before_fees": -0.712,
-  "active": 1
+  "active": 2
  },
  "active_trades": [
   {
@@ -357,6 +357,78 @@
    "result_r_before_fees": null,
    "result_r_after_fees": null,
    "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "0700a451",
+   "symbol": "DOGEUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-30T21:02:49.449488+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.04573214285714285,
+   "stop": 0.046345,
+   "target": 0.04389357142857142,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "23f67bdf",
+   "symbol": "AVAXUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-30T21:02:53.429683+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 5.502285714285714,
+   "stop": 5.569999999999999,
+   "target": 5.299142857142857,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "84756d64",
+   "symbol": "XRPUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-30T21:03:04.834569+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.7418910714285715,
+   "stop": 0.7496375000000001,
+   "target": 0.7186517857142858,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "a061e758",
+   "symbol": "DOGEUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-30T21:03:05.212491+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.04573214285714285,
+   "stop": 0.046345,
+   "target": 0.04389357142857142,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   }
  ],
@@ -723,9 +795,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-30T20:03:00.143549+00:00",
-  "hours_scanned_last_24": 3,
-  "hours_scanned_last_72": 44
+  "last_scan_utc": "2026-12-30T21:03:11.073641+00:00",
+  "hours_scanned_last_24": 4,
+  "hours_scanned_last_72": 45
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
