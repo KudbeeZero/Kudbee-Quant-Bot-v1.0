@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T07:38:51.990688+00:00",
 "2026-09-29T07:49:27.705871+00:00",
 "2026-09-29T07:58:16.742502+00:00",
 "2026-09-29T08:30:17.318729+00:00",
@@ -299,24 +298,23 @@
 "2026-12-30T19:48:04.439816+00:00",
 "2026-12-30T20:03:00.143549+00:00",
 "2026-12-30T21:03:11.073641+00:00",
-"2026-12-30T22:03:23.201712+00:00"
+"2026-12-30T22:03:23.201712+00:00",
+"2026-12-30T23:03:29.575467+00:00"
 ],
 "scan": {
-"at": "2026-12-30T22:03:23.201712+00:00",
+"at": "2026-12-30T23:03:29.575467+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 22.5,
+"seconds": 35.2,
 "journal": {
 "readable": true,
-"orders": 2295,
+"orders": 2302,
 "missing": []
 },
 "steps": {
 "core": {
 "requested": 10,
 "ok": [
-"BTCUSDT",
-"ETHUSDT",
 "BNBUSDT",
 "SOLUSDT",
 "ADAUSDT",
@@ -326,21 +324,23 @@
 "failed": [],
 "stale": [],
 "in_trade": [
+"BTCUSDT",
+"ETHUSDT",
 "XRPUSDT",
 "DOGEUSDT",
 "AVAXUSDT"
 ],
 "paused": null,
-"seconds": 12.3,
+"seconds": 11.9,
 "new": [
-"b67cccee",
-"96ecf6ca"
+"68ca2fef",
+"0fccb00a"
 ],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 4.2
+"seconds": 4.1
 },
 "trend": {
 "requested": 10,
@@ -351,17 +351,16 @@
 "SOLUSDT",
 "XRPUSDT",
 "ADAUSDT",
+"DOGEUSDT",
 "AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "failed": [],
 "stale": [],
-"in_trade": [
-"DOGEUSDT"
-],
+"in_trade": [],
 "paused": null,
-"seconds": 2.8,
+"seconds": 4.8,
 "new": [],
 "error": null
 },
@@ -372,25 +371,26 @@
 "let-run test": {
 "requested": 10,
 "ok": [
-"ETHUSDT",
+"BTCUSDT",
 "SOLUSDT",
+"XRPUSDT",
 "ADAUSDT",
+"AVAXUSDT",
 "DOTUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"BTCUSDT",
+"ETHUSDT",
 "BNBUSDT",
-"XRPUSDT",
 "DOGEUSDT",
-"AVAXUSDT",
 "LINKUSDT"
 ],
 "paused": null,
-"seconds": 0.8,
+"seconds": 6.5,
 "new": [
-"16a44dd5"
+"0f5e26ab",
+"3ca5a8e6"
 ],
 "error": null
 },
@@ -401,20 +401,23 @@
 "ETHUSDT",
 "BNBUSDT",
 "SOLUSDT",
+"XRPUSDT",
 "ADAUSDT",
 "DOGEUSDT",
+"AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "failed": [],
 "stale": [],
-"in_trade": [
-"XRPUSDT",
-"AVAXUSDT"
-],
+"in_trade": [],
 "paused": null,
-"seconds": 2.4,
-"new": [],
+"seconds": 7.9,
+"new": [
+"f1eefd8d",
+"d44877b1",
+"6cbeff3a"
+],
 "error": null
 }
 }
