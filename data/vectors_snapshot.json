@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T04:03:06.188622+00:00",
+  "generated_at": "2026-12-31T05:03:12.573356+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -488,20 +488,6 @@
         "candle_time": "2026-12-31 01:00:00+00:00",
         "days_open": 0,
         "recovered": false
-      },
-      {
-        "symbol": "AVAXUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_rising",
-        "candle_high": 5.765,
-        "candle_low": 5.724,
-        "body_open": 5.761,
-        "body_close": 5.74,
-        "body_top": 5.761,
-        "body_bot": 5.74,
-        "candle_time": "2026-12-31 03:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
       }
     ],
     "LINKUSDT:1h": [
@@ -577,20 +563,6 @@
       }
     ],
     "DOTUSDT:1h": [
-      {
-        "symbol": "DOTUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 0.509,
-        "candle_low": 0.502,
-        "body_open": 0.505,
-        "body_close": 0.508,
-        "body_top": 0.508,
-        "body_bot": 0.505,
-        "candle_time": "2026-12-06 06:00:00+00:00",
-        "days_open": 25,
-        "recovered": false
-      },
       {
         "symbol": "DOTUSDT",
         "timeframe": "1h",
