@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T09:34:15.785354+00:00",
 "2026-09-29T09:48:08.957523+00:00",
 "2026-09-29T09:56:43.990414+00:00",
 "2026-09-29T10:22:20.019670+00:00",
@@ -299,16 +298,17 @@
 "2026-12-31T03:03:10.346086+00:00",
 "2026-12-31T04:03:06.769700+00:00",
 "2026-12-31T05:03:12.975368+00:00",
-"2026-12-31T06:03:24.362463+00:00"
+"2026-12-31T06:03:24.362463+00:00",
+"2026-12-31T07:03:14.963025+00:00"
 ],
 "scan": {
-"at": "2026-12-31T06:03:24.362463+00:00",
+"at": "2026-12-31T07:03:14.963025+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 21.3,
+"seconds": 18.5,
 "journal": {
 "readable": true,
-"orders": 2314,
+"orders": 2315,
 "missing": []
 },
 "steps": {
@@ -331,13 +331,13 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 1.7,
+"seconds": 1.9,
 "new": [],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 5.4
+"seconds": 5.5
 },
 "trend": {
 "requested": 10,
@@ -358,8 +358,10 @@
 "ETHUSDT"
 ],
 "paused": null,
-"seconds": 4.6,
-"new": [],
+"seconds": 9.4,
+"new": [
+"995e7fef"
+],
 "error": null
 },
 "trade check: trend": {
@@ -385,7 +387,7 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 0.3,
+"seconds": 0.5,
 "new": [],
 "error": null
 },
@@ -408,7 +410,7 @@
 "LINKUSDT"
 ],
 "paused": null,
-"seconds": 9.2,
+"seconds": 1.1,
 "new": [],
 "error": null
 }
