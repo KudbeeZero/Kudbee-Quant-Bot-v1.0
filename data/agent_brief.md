@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-31T00:03:38+00:00. All times UTC.
+Written by the bot at 2026-12-31T01:03:46+00:00. All times UTC.
 
 ## How to read this
 
@@ -50,7 +50,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | Last 30 days | 174 | 53 (30%) | -24.6R | -0.141R | -14.7R |
 | Current rules (since 2026-07-01) | 1224 | 395 (32%) | -60.2R | -0.049R | +45.0R |
 | All time | 1897 | 561 (30%) | -290.8R | -0.153R | -94.6R |
-| Side test: let winners run | 26 | 4 (15%) | -14.1R | -0.543R | -12.2R |
+| Side test: let winners run | 29 | 4 (14%) | -17.4R | -0.598R | -15.2R |
 | Side test: no zone ahead | 19 | 2 (10%) | -15.5R | -0.818R | -14.1R |
 
 ## Current rules by book
@@ -102,13 +102,17 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 174 | 53 (30%) | -24.6R | -0.141R | -14.7R |
 
-## Active trades (5)
+## Active trades (9)
 
 - `b67cccee` BTCUSDT long (core), entry 48776.7, stop 48206.5, target 50487.4, limit order not filled yet
 - `96ecf6ca` ETHUSDT long (core), entry 1565.41, stop 1543.68, target 1630.6, limit order not filled yet
 - `68ca2fef` SOLUSDT long (core), entry 59.7111, stop 58.8175, target 62.3918, limit order not filled yet
 - `0fccb00a` LINKUSDT long (core), entry 7.50995, stop 7.38362, target 7.88891, limit order not filled yet
-- `ad424ce6` DOTUSDT long (core), entry 0.538125, stop 0.526875, target 0.571875, limit order not filled yet
+- `ad424ce6` DOTUSDT long (core), entry 0.538125, stop 0.526875, target 0.571875, in the trade
+- `5dc5d27f` BNBUSDT long (core), entry 470.702, stop 465.312, target 486.87, limit order not filled yet
+- `777e2731` ADAUSDT long (core), entry 0.129689, stop 0.127225, target 0.137082, limit order not filled yet
+- `161ddda5` AVAXUSDT long (core), entry 5.76952, stop 5.67062, target 6.0662, limit order not filled yet
+- `9fb22486` ETHUSDT long (trend(_cts)), entry 1631.67, stop 1602.83, target 1718.2, limit order not filled yet
 
 ## Last 20 closed
 
@@ -135,7 +139,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-31T00:03:38.286821+00:00. The bot scanned in 7 of the last 24 hours and 44 of the last 72. The goal is every hour.
+Last scan: 2026-12-31T01:03:45.391797+00:00. The bot scanned in 8 of the last 24 hours and 44 of the last 72. The goal is every hour.
 
 ## Where to look for more
 

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T00:03:38+00:00",
+ "generated_utc": "2026-12-31T01:03:46+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -319,15 +319,15 @@
   }
  },
  "test_book_let_winners_run": {
-  "closed": 26,
-  "unique_signals": 26,
+  "closed": 29,
+  "unique_signals": 29,
   "wins": 4,
-  "win_rate": 0.154,
-  "total_r_after_fees": -14.13,
-  "avg_r_after_fees": -0.543,
-  "total_r_before_fees": -12.23,
-  "avg_r_before_fees": -0.47,
-  "active": 7
+  "win_rate": 0.138,
+  "total_r_after_fees": -17.35,
+  "avg_r_after_fees": -0.598,
+  "total_r_before_fees": -15.23,
+  "avg_r_before_fees": -0.525,
+  "active": 8
  },
  "test_book_no_zone_ahead": {
   "closed": 19,
@@ -338,7 +338,7 @@
   "avg_r_after_fees": -0.818,
   "total_r_before_fees": -14.11,
   "avg_r_before_fees": -0.743,
-  "active": 3
+  "active": 5
  },
  "active_trades": [
   {
@@ -419,9 +419,9 @@
    "side": "long",
    "book": "core",
    "confluence_pct": "50",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2026-12-31T00:03:18.701308+00:00",
-   "filled_utc": null,
+   "filled_utc": "2026-12-31T00:05:00+00:00",
    "closed_utc": null,
    "entry": 0.5381250000000001,
    "stop": 0.5268750000000001,
@@ -430,6 +430,78 @@
    "result_r_after_fees": null,
    "zone_ahead": true,
    "factors": "v_emastack:+0 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+1"
+  },
+  {
+   "id": "5dc5d27f",
+   "symbol": "BNBUSDT",
+   "side": "long",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-31T01:02:53.702944+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 470.70178571428573,
+   "stop": 465.3125,
+   "target": 486.8696428571429,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+1 v_fvg:+0"
+  },
+  {
+   "id": "777e2731",
+   "symbol": "ADAUSDT",
+   "side": "long",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-31T01:02:59.158880+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.1296892857142857,
+   "stop": 0.12722499999999998,
+   "target": 0.13708214285714285,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+0 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+1 v_fvg:+0"
+  },
+  {
+   "id": "161ddda5",
+   "symbol": "AVAXUSDT",
+   "side": "long",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-31T01:03:04.594804+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 5.769517857142857,
+   "stop": 5.670624999999999,
+   "target": 6.066196428571428,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+0 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+1 v_fvg:+0"
+  },
+  {
+   "id": "9fb22486",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "book": "trend(_cts)",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2026-12-31T01:03:19.977436+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 1631.6730357142858,
+   "stop": 1602.83125,
+   "target": 1718.198392857143,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+1 v_fvg:+0"
   }
  ],
  "last_20_closed": [
@@ -795,8 +867,8 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-31T00:03:38.286821+00:00",
-  "hours_scanned_last_24": 7,
+  "last_scan_utc": "2026-12-31T01:03:45.391797+00:00",
+  "hours_scanned_last_24": 8,
   "hours_scanned_last_72": 44
  },
  "more": {
