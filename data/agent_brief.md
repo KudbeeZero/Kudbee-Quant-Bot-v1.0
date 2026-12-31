@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-31T14:02:58+00:00. All times UTC.
+Written by the bot at 2026-12-31T15:02:59+00:00. All times UTC.
 
 ## How to read this
 
@@ -109,7 +109,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `777e2731` ADAUSDT long (core), entry 0.129689, stop 0.127225, target 0.137082, in the trade
 - `9fb22486` ETHUSDT long (trend(_cts)), entry 1631.67, stop 1602.83, target 1718.2, in the trade
 - `995e7fef` BTCUSDT long (trend(_cts)), entry 50844, stop 49991.1, target 53402.8, in the trade
-- `3b98d073` BNBUSDT long (trend(_cts)), entry 472.498, stop 465.888, target 492.33, limit order not filled yet
+- `3b98d073` BNBUSDT long (trend(_cts)), entry 472.498, stop 465.888, target 492.33, in the trade
 - `3596d0f5` BTCUSDT long (core), entry 50929.1, stop 50089.7, target 53447.2, in the trade
 - `adb59f66` ETHUSDT long (core), entry 1637.91, stop 1611.45, target 1717.3, in the trade
 - `e1e06e68` SOLUSDT long (trend(_cts)), entry 61.253, stop 60.2512, target 64.2584, in the trade
@@ -140,7 +140,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-31T14:02:57.809408+00:00. The bot scanned in 20 of the last 24 hours and 45 of the last 72. The goal is every hour.
+Last scan: 2026-12-31T15:02:58.622186+00:00. The bot scanned in 21 of the last 24 hours and 45 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
