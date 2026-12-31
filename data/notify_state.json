@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 2,
-    "unrealized_r": -0.765,
+    "losers": 0,
+    "n": 1,
+    "unrealized_r": 0.0,
     "winners": 0
   },
-  "sent_at": "2026-12-31T16:03:12.784016+00:00",
+  "sent_at": "2026-12-31T18:03:00.892943+00:00",
   "trades": {
     "9313ef35": {
       "dl_soon": false,
@@ -16,16 +16,6 @@
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
-    },
-    "9fb22486": {
-      "dl_soon": false,
-      "health": "near stop",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "ETHUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.7649677427343788
     }
   }
 }
