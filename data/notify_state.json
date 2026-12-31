@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 3,
+    "losers": 1,
     "n": 9,
-    "unrealized_r": 0.1672,
-    "winners": 1
+    "unrealized_r": 2.0928,
+    "winners": 3
   },
-  "sent_at": "2026-12-31T02:03:06.996052+00:00",
+  "sent_at": "2026-12-31T04:03:08.544190+00:00",
   "trades": {
     "0fccb00a": {
       "dl_soon": false,
@@ -25,7 +25,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.08613217768146757
+      "ur": -0.2984832069339039
     },
     "5dc5d27f": {
       "dl_soon": false,
@@ -35,7 +35,7 @@
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.037442014579195
+      "ur": 1.1129887342610902
     },
     "68ca2fef": {
       "dl_soon": false,
@@ -49,13 +49,13 @@
     },
     "777e2731": {
       "dl_soon": false,
-      "health": "warning",
+      "health": "healthy",
       "status": "open",
       "stop_touched": false,
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.3202898550724626
+      "ur": 0.04492753623188858
     },
     "96ecf6ca": {
       "dl_soon": false,
@@ -85,7 +85,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.6111111111111089
+      "ur": 1.2333333333333327
     },
     "b67cccee": {
       "dl_soon": false,
