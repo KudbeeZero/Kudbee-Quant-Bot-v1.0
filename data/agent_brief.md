@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-31T10:03:15+00:00. All times UTC.
+Written by the bot at 2026-12-31T11:02:49+00:00. All times UTC.
 
 ## How to read this
 
@@ -46,7 +46,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
 | Last 24 hours | 11 | 3 (27%) | -5.3R | -0.480R | -4.5R |
-| Last 7 days | 60 | 18 (30%) | -22.8R | -0.380R | -18.5R |
+| Last 7 days | 59 | 18 (30%) | -22.1R | -0.375R | -17.9R |
 | Last 30 days | 175 | 53 (30%) | -25.6R | -0.146R | -15.7R |
 | Current rules (since 2026-07-01) | 1225 | 395 (32%) | -61.3R | -0.050R | +44.0R |
 | All time | 1898 | 561 (30%) | -291.8R | -0.154R | -95.6R |
@@ -138,7 +138,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-31T10:03:15.072968+00:00. The bot scanned in 17 of the last 24 hours and 44 of the last 72. The goal is every hour.
+Last scan: 2026-12-31T11:02:49.313396+00:00. The bot scanned in 18 of the last 24 hours and 45 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
