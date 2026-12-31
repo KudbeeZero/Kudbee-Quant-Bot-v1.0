@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T13:03:05.143404+00:00",
+  "generated_at": "2026-12-31T14:02:57.448296+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -300,6 +300,20 @@
         "candle_time": "2026-12-31 12:00:00+00:00",
         "days_open": 0,
         "recovered": false
+      },
+      {
+        "symbol": "SOLUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_climax",
+        "candle_high": 62.84,
+        "candle_low": 62.24,
+        "body_open": 62.5,
+        "body_close": 62.69,
+        "body_top": 62.69,
+        "body_bot": 62.5,
+        "candle_time": "2026-12-31 13:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "ADAUSDT:1h": [
@@ -472,20 +486,6 @@
         "body_top": 5.786,
         "body_bot": 5.761,
         "candle_time": "2026-12-31 01:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
-      },
-      {
-        "symbol": "AVAXUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 5.718,
-        "candle_low": 5.658,
-        "body_open": 5.717,
-        "body_close": 5.69,
-        "body_top": 5.717,
-        "body_bot": 5.69,
-        "candle_time": "2026-12-31 09:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -736,14 +736,14 @@
       {
         "symbol": "XRPUSDT",
         "timeframe": "1h",
-        "candle_type": "bull_rising",
-        "candle_high": 0.7625,
-        "candle_low": 0.7556,
-        "body_open": 0.7593,
-        "body_close": 0.7616,
+        "candle_type": "bear_rising",
+        "candle_high": 0.7626,
+        "candle_low": 0.7573,
+        "body_open": 0.7616,
+        "body_close": 0.7602,
         "body_top": 0.7616,
-        "body_bot": 0.7593,
-        "candle_time": "2026-12-31 12:00:00+00:00",
+        "body_bot": 0.7602,
+        "candle_time": "2026-12-31 13:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
