@@ -1,31 +1,31 @@
 {
   "agg": {
-    "losers": 4,
-    "n": 6,
-    "unrealized_r": -1.6956,
+    "losers": 0,
+    "n": 5,
+    "unrealized_r": 0.0,
     "winners": 0
   },
-  "sent_at": "2026-12-30T22:03:24.526272+00:00",
+  "sent_at": "2026-12-31T00:03:39.270962+00:00",
   "trades": {
-    "0700a451": {
+    "0fccb00a": {
       "dl_soon": false,
-      "health": "warning",
-      "status": "open",
+      "health": "pending",
+      "status": "pending",
       "stop_touched": false,
-      "symbol": "DOGEUSDT",
+      "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.40442890442891016
+      "ur": null
     },
-    "23f67bdf": {
+    "68ca2fef": {
       "dl_soon": false,
-      "health": "warning",
-      "status": "open",
+      "health": "pending",
+      "status": "pending",
       "stop_touched": false,
-      "symbol": "AVAXUSDT",
+      "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.5126582278481083
+      "ur": null
     },
     "96ecf6ca": {
       "dl_soon": false,
@@ -37,15 +37,15 @@
       "tp1_touched": false,
       "ur": null
     },
-    "a061e758": {
+    "ad424ce6": {
       "dl_soon": false,
-      "health": "warning",
-      "status": "open",
+      "health": "pending",
+      "status": "pending",
       "stop_touched": false,
-      "symbol": "DOGEUSDT",
+      "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.40442890442891016
+      "ur": null
     },
     "b67cccee": {
       "dl_soon": false,
@@ -56,16 +56,6 @@
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
-    },
-    "d65853cf": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "XRPUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.3740554156171232
     }
   }
 }

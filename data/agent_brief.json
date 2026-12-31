@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-30T23:03:30+00:00",
+ "generated_utc": "2026-12-31T00:03:38+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -25,24 +25,24 @@
    "avg_r_before_fees": -0.35
   },
   "last_7d": {
-   "closed": 62,
-   "unique_signals": 58,
+   "closed": 59,
+   "unique_signals": 55,
    "wins": 18,
-   "win_rate": 0.29,
-   "total_r_after_fees": -24.84,
-   "avg_r_after_fees": -0.401,
-   "total_r_before_fees": -20.5,
-   "avg_r_before_fees": -0.331
+   "win_rate": 0.305,
+   "total_r_after_fees": -21.74,
+   "avg_r_after_fees": -0.368,
+   "total_r_before_fees": -17.5,
+   "avg_r_before_fees": -0.297
   },
   "last_30d": {
-   "closed": 176,
-   "unique_signals": 139,
+   "closed": 174,
+   "unique_signals": 138,
    "wins": 53,
-   "win_rate": 0.301,
-   "total_r_after_fees": -26.66,
-   "avg_r_after_fees": -0.152,
-   "total_r_before_fees": -16.69,
-   "avg_r_before_fees": -0.095
+   "win_rate": 0.305,
+   "total_r_after_fees": -24.56,
+   "avg_r_after_fees": -0.141,
+   "total_r_before_fees": -14.69,
+   "avg_r_before_fees": -0.084
   },
   "current_rules": {
    "closed": 1224,
@@ -327,7 +327,7 @@
   "avg_r_after_fees": -0.543,
   "total_r_before_fees": -12.23,
   "avg_r_before_fees": -0.47,
-  "active": 6
+  "active": 7
  },
  "test_book_no_zone_ahead": {
   "closed": 19,
@@ -412,6 +412,24 @@
    "result_r_after_fees": null,
    "zone_ahead": false,
    "factors": "v_emastack:+0 v_emafast:-1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:+1 v_sweep:+0 v_vector:+1 v_fvg:+1"
+  },
+  {
+   "id": "ad424ce6",
+   "symbol": "DOTUSDT",
+   "side": "long",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2026-12-31T00:03:18.701308+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.5381250000000001,
+   "stop": 0.5268750000000001,
+   "target": 0.5718750000000001,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+0 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+1"
   }
  ],
  "last_20_closed": [
@@ -777,8 +795,8 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2026-12-30T23:03:29.575467+00:00",
-  "hours_scanned_last_24": 6,
+  "last_scan_utc": "2026-12-31T00:03:38.286821+00:00",
+  "hours_scanned_last_24": 7,
   "hours_scanned_last_72": 44
  },
  "more": {

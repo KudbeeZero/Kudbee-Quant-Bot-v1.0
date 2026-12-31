@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-30T23:03:30+00:00. All times UTC.
+Written by the bot at 2026-12-31T00:03:38+00:00. All times UTC.
 
 ## How to read this
 
@@ -46,8 +46,8 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
 | Last 24 hours | 10 | 3 (30%) | -4.2R | -0.423R | -3.5R |
-| Last 7 days | 62 | 18 (29%) | -24.8R | -0.401R | -20.5R |
-| Last 30 days | 176 | 53 (30%) | -26.7R | -0.152R | -16.7R |
+| Last 7 days | 59 | 18 (30%) | -21.7R | -0.368R | -17.5R |
+| Last 30 days | 174 | 53 (30%) | -24.6R | -0.141R | -14.7R |
 | Current rules (since 2026-07-01) | 1224 | 395 (32%) | -60.2R | -0.049R | +45.0R |
 | All time | 1897 | 561 (30%) | -290.8R | -0.153R | -94.6R |
 | Side test: let winners run | 26 | 4 (15%) | -14.1R | -0.543R | -12.2R |
@@ -102,12 +102,13 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 174 | 53 (30%) | -24.6R | -0.141R | -14.7R |
 
-## Active trades (4)
+## Active trades (5)
 
 - `b67cccee` BTCUSDT long (core), entry 48776.7, stop 48206.5, target 50487.4, limit order not filled yet
 - `96ecf6ca` ETHUSDT long (core), entry 1565.41, stop 1543.68, target 1630.6, limit order not filled yet
 - `68ca2fef` SOLUSDT long (core), entry 59.7111, stop 58.8175, target 62.3918, limit order not filled yet
 - `0fccb00a` LINKUSDT long (core), entry 7.50995, stop 7.38362, target 7.88891, limit order not filled yet
+- `ad424ce6` DOTUSDT long (core), entry 0.538125, stop 0.526875, target 0.571875, limit order not filled yet
 
 ## Last 20 closed
 
@@ -134,7 +135,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-30T23:03:29.575467+00:00. The bot scanned in 6 of the last 24 hours and 44 of the last 72. The goal is every hour.
+Last scan: 2026-12-31T00:03:38.286821+00:00. The bot scanned in 7 of the last 24 hours and 44 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
