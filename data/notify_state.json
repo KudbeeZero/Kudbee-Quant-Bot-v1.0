@@ -1,18 +1,18 @@
 {
   "agg": {
     "losers": 1,
-    "n": 8,
-    "unrealized_r": 1.5092,
+    "n": 9,
+    "unrealized_r": 2.1201,
     "winners": 4
   },
-  "sent_at": "2026-12-31T10:03:16.923009+00:00",
+  "sent_at": "2026-12-31T12:03:23.858016+00:00",
   "trades": {
-    "0fccb00a": {
+    "3596d0f5": {
       "dl_soon": false,
       "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "LINKUSDT",
+      "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
@@ -35,17 +35,7 @@
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.537773359840953
-    },
-    "68ca2fef": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "SOLUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": null
+      "ur": 0.686216037110659
     },
     "777e2731": {
       "dl_soon": false,
@@ -65,7 +55,7 @@
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.06345720947059558
+      "ur": 0.26373256421594177
     },
     "9fb22486": {
       "dl_soon": false,
@@ -75,7 +65,7 @@
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.10703096945156125
+      "ur": 0.3691506618621233
     },
     "ad424ce6": {
       "dl_soon": false,
@@ -86,6 +76,26 @@
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": 0.8777777777777762
+    },
+    "adb59f66": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "ETHUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    },
+    "e1e06e68": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "SOLUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     }
   }
 }

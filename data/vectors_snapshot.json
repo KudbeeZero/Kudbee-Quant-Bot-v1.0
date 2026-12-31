@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T11:02:48.942919+00:00",
+  "generated_at": "2026-12-31T12:03:18.789865+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -717,20 +717,6 @@
         "body_bot": 0.7473,
         "candle_time": "2026-12-30 22:00:00+00:00",
         "days_open": 1,
-        "recovered": false
-      },
-      {
-        "symbol": "XRPUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_rising",
-        "candle_high": 0.7608,
-        "candle_low": 0.7545,
-        "body_open": 0.7598,
-        "body_close": 0.7553,
-        "body_top": 0.7598,
-        "body_bot": 0.7553,
-        "candle_time": "2026-12-31 10:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ],

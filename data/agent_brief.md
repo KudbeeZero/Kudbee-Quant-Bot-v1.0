@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-31T11:02:49+00:00. All times UTC.
+Written by the bot at 2026-12-31T12:03:23+00:00. All times UTC.
 
 ## How to read this
 
@@ -102,16 +102,17 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 175 | 53 (30%) | -25.6R | -0.146R | -15.7R |
 
-## Active trades (8)
+## Active trades (9)
 
-- `68ca2fef` SOLUSDT long (core), entry 59.7111, stop 58.8175, target 62.3918, limit order not filled yet
-- `0fccb00a` LINKUSDT long (core), entry 7.50995, stop 7.38362, target 7.88891, limit order not filled yet
 - `ad424ce6` DOTUSDT long (core), entry 0.538125, stop 0.526875, target 0.571875, in the trade
 - `5dc5d27f` BNBUSDT long (core), entry 470.702, stop 465.312, target 486.87, in the trade
 - `777e2731` ADAUSDT long (core), entry 0.129689, stop 0.127225, target 0.137082, in the trade
 - `9fb22486` ETHUSDT long (trend(_cts)), entry 1631.67, stop 1602.83, target 1718.2, in the trade
 - `995e7fef` BTCUSDT long (trend(_cts)), entry 50844, stop 49991.1, target 53402.8, in the trade
 - `3b98d073` BNBUSDT long (trend(_cts)), entry 472.498, stop 465.888, target 492.33, limit order not filled yet
+- `3596d0f5` BTCUSDT long (core), entry 50929.1, stop 50089.7, target 53447.2, limit order not filled yet
+- `adb59f66` ETHUSDT long (core), entry 1637.91, stop 1611.45, target 1717.3, limit order not filled yet
+- `e1e06e68` SOLUSDT long (trend(_cts)), entry 61.253, stop 60.2512, target 64.2584, limit order not filled yet
 
 ## Last 20 closed
 
@@ -138,7 +139,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-31T11:02:49.313396+00:00. The bot scanned in 18 of the last 24 hours and 45 of the last 72. The goal is every hour.
+Last scan: 2026-12-31T12:03:22.726478+00:00. The bot scanned in 19 of the last 24 hours and 45 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
