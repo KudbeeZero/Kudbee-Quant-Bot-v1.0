@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2026-12-31T12:03:23+00:00. All times UTC.
+Written by the bot at 2026-12-31T13:03:05+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,9 +45,9 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 11 | 3 (27%) | -5.3R | -0.480R | -4.5R |
+| Last 24 hours | 6 | 0 (0%) | -6.4R | -1.071R | -6.0R |
 | Last 7 days | 59 | 18 (30%) | -22.1R | -0.375R | -17.9R |
-| Last 30 days | 175 | 53 (30%) | -25.6R | -0.146R | -15.7R |
+| Last 30 days | 174 | 53 (30%) | -24.6R | -0.141R | -14.7R |
 | Current rules (since 2026-07-01) | 1225 | 395 (32%) | -61.3R | -0.050R | +44.0R |
 | All time | 1898 | 561 (30%) | -291.8R | -0.154R | -95.6R |
 | Side test: let winners run | 31 | 4 (13%) | -19.4R | -0.627R | -17.2R |
@@ -102,7 +102,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 175 | 53 (30%) | -25.6R | -0.146R | -15.7R |
 
-## Active trades (9)
+## Active trades (10)
 
 - `ad424ce6` DOTUSDT long (core), entry 0.538125, stop 0.526875, target 0.571875, in the trade
 - `5dc5d27f` BNBUSDT long (core), entry 470.702, stop 465.312, target 486.87, in the trade
@@ -110,9 +110,10 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `9fb22486` ETHUSDT long (trend(_cts)), entry 1631.67, stop 1602.83, target 1718.2, in the trade
 - `995e7fef` BTCUSDT long (trend(_cts)), entry 50844, stop 49991.1, target 53402.8, in the trade
 - `3b98d073` BNBUSDT long (trend(_cts)), entry 472.498, stop 465.888, target 492.33, limit order not filled yet
-- `3596d0f5` BTCUSDT long (core), entry 50929.1, stop 50089.7, target 53447.2, limit order not filled yet
-- `adb59f66` ETHUSDT long (core), entry 1637.91, stop 1611.45, target 1717.3, limit order not filled yet
-- `e1e06e68` SOLUSDT long (trend(_cts)), entry 61.253, stop 60.2512, target 64.2584, limit order not filled yet
+- `3596d0f5` BTCUSDT long (core), entry 50929.1, stop 50089.7, target 53447.2, in the trade
+- `adb59f66` ETHUSDT long (core), entry 1637.91, stop 1611.45, target 1717.3, in the trade
+- `e1e06e68` SOLUSDT long (trend(_cts)), entry 61.253, stop 60.2512, target 64.2584, in the trade
+- `e16d2e83` SOLUSDT long (core), entry 62.3284, stop 61.2987, target 65.4173, limit order not filled yet
 
 ## Last 20 closed
 
@@ -139,7 +140,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2026-12-31T12:03:22.726478+00:00. The bot scanned in 19 of the last 24 hours and 45 of the last 72. The goal is every hour.
+Last scan: 2026-12-31T13:03:05.530367+00:00. The bot scanned in 19 of the last 24 hours and 45 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
