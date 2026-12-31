@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T08:30:17.318729+00:00",
 "2026-09-29T08:38:55.272422+00:00",
 "2026-09-29T08:50:33.277018+00:00",
 "2026-09-29T08:58:38.712389+00:00",
@@ -299,13 +298,14 @@
 "2026-12-30T22:03:23.201712+00:00",
 "2026-12-30T23:03:29.575467+00:00",
 "2026-12-31T00:03:38.286821+00:00",
-"2026-12-31T01:03:45.391797+00:00"
+"2026-12-31T01:03:45.391797+00:00",
+"2026-12-31T02:03:05.192903+00:00"
 ],
 "scan": {
-"at": "2026-12-31T01:03:45.391797+00:00",
+"at": "2026-12-31T02:03:05.192903+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 50.6,
+"seconds": 13.3,
 "journal": {
 "readable": true,
 "orders": 2314,
@@ -315,39 +315,34 @@
 "core": {
 "requested": 10,
 "ok": [
-"BNBUSDT",
 "XRPUSDT",
-"ADAUSDT",
-"DOGEUSDT",
-"AVAXUSDT"
+"DOGEUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
 "BTCUSDT",
 "ETHUSDT",
+"BNBUSDT",
 "SOLUSDT",
+"ADAUSDT",
+"AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 16.8,
-"new": [
-"5dc5d27f",
-"777e2731",
-"161ddda5"
-],
+"seconds": 1.7,
+"new": [],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 5.5
+"seconds": 5.6
 },
 "trend": {
 "requested": 10,
 "ok": [
 "BTCUSDT",
-"ETHUSDT",
 "BNBUSDT",
 "SOLUSDT",
 "XRPUSDT",
@@ -359,12 +354,12 @@
 ],
 "failed": [],
 "stale": [],
-"in_trade": [],
-"paused": null,
-"seconds": 9.3,
-"new": [
-"9fb22486"
+"in_trade": [
+"ETHUSDT"
 ],
+"paused": null,
+"seconds": 4.6,
+"new": [],
 "error": null
 },
 "trade check: trend": {
@@ -374,36 +369,29 @@
 "let-run test": {
 "requested": 10,
 "ok": [
-"BNBUSDT",
 "XRPUSDT",
-"ADAUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"LINKUSDT"
+"DOGEUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
 "BTCUSDT",
 "ETHUSDT",
+"BNBUSDT",
 "SOLUSDT",
+"ADAUSDT",
+"AVAXUSDT",
+"LINKUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 7.4,
-"new": [
-"a5869028",
-"cb8be382",
-"4789ffbb",
-"28afde35"
-],
+"seconds": 0.4,
+"new": [],
 "error": null
 },
 "zone test": {
 "requested": 10,
 "ok": [
-"BTCUSDT",
-"BNBUSDT",
 "XRPUSDT",
 "ADAUSDT",
 "DOGEUSDT",
@@ -413,16 +401,15 @@
 "failed": [],
 "stale": [],
 "in_trade": [
+"BTCUSDT",
 "ETHUSDT",
+"BNBUSDT",
 "SOLUSDT",
 "LINKUSDT"
 ],
 "paused": null,
-"seconds": 11.5,
-"new": [
-"1ab560c7",
-"59eaf96f"
-],
+"seconds": 0.9,
+"new": [],
 "error": null
 }
 }

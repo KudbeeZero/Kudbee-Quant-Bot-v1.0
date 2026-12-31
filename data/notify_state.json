@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 0,
-    "n": 5,
-    "unrealized_r": 0.0,
-    "winners": 0
+    "losers": 3,
+    "n": 9,
+    "unrealized_r": 0.1672,
+    "winners": 1
   },
-  "sent_at": "2026-12-31T00:03:39.270962+00:00",
+  "sent_at": "2026-12-31T02:03:06.996052+00:00",
   "trades": {
     "0fccb00a": {
       "dl_soon": false,
@@ -17,6 +17,26 @@
       "tp1_touched": false,
       "ur": null
     },
+    "161ddda5": {
+      "dl_soon": false,
+      "health": "healthy",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "AVAXUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -0.08613217768146757
+    },
+    "5dc5d27f": {
+      "dl_soon": false,
+      "health": "healthy",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "BNBUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -0.037442014579195
+    },
     "68ca2fef": {
       "dl_soon": false,
       "health": "pending",
@@ -26,6 +46,16 @@
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
+    },
+    "777e2731": {
+      "dl_soon": false,
+      "health": "warning",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "ADAUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": -0.3202898550724626
     },
     "96ecf6ca": {
       "dl_soon": false,
@@ -37,15 +67,25 @@
       "tp1_touched": false,
       "ur": null
     },
-    "ad424ce6": {
+    "9fb22486": {
       "dl_soon": false,
       "health": "pending",
       "status": "pending",
       "stop_touched": false,
-      "symbol": "DOTUSDT",
+      "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
+    },
+    "ad424ce6": {
+      "dl_soon": false,
+      "health": "healthy",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "DOTUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": 0.6111111111111089
     },
     "b67cccee": {
       "dl_soon": false,
