@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 2,
-    "n": 10,
-    "unrealized_r": 1.4862,
-    "winners": 2
+    "losers": 1,
+    "n": 8,
+    "unrealized_r": 1.5092,
+    "winners": 4
   },
-  "sent_at": "2026-12-31T08:03:17.236601+00:00",
+  "sent_at": "2026-12-31T10:03:16.923009+00:00",
   "trades": {
     "0fccb00a": {
       "dl_soon": false,
@@ -17,15 +17,15 @@
       "tp1_touched": false,
       "ur": null
     },
-    "161ddda5": {
+    "3b98d073": {
       "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
+      "health": "pending",
+      "status": "pending",
       "stop_touched": false,
-      "symbol": "AVAXUSDT",
+      "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.268147345612126
+      "ur": null
     },
     "5dc5d27f": {
       "dl_soon": false,
@@ -35,7 +35,7 @@
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.0016567263088108
+      "ur": 0.537773359840953
     },
     "68ca2fef": {
       "dl_soon": false,
@@ -55,37 +55,27 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.03623188405796848
-    },
-    "96ecf6ca": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "ETHUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": null
+      "ur": -0.07681159420289138
     },
     "995e7fef": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.06345720947059558
     },
     "9fb22486": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.10703096945156125
     },
     "ad424ce6": {
       "dl_soon": false,
@@ -95,17 +85,7 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.7888888888888871
-    },
-    "b67cccee": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "BTCUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": null
+      "ur": 0.8777777777777762
     }
   }
 }

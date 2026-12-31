@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T10:22:20.019670+00:00",
 "2026-09-29T10:32:08.699197+00:00",
 "2026-09-29T10:46:00.070322+00:00",
 "2026-09-29T10:56:22.463400+00:00",
@@ -299,16 +298,17 @@
 "2026-12-31T06:03:24.362463+00:00",
 "2026-12-31T07:03:14.963025+00:00",
 "2026-12-31T08:03:16.296675+00:00",
-"2026-12-31T09:03:25.023326+00:00"
+"2026-12-31T09:03:25.023326+00:00",
+"2026-12-31T10:03:15.072968+00:00"
 ],
 "scan": {
-"at": "2026-12-31T09:03:25.023326+00:00",
+"at": "2026-12-31T10:03:15.072968+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 19.6,
+"seconds": 21.5,
 "journal": {
 "readable": true,
-"orders": 2315,
+"orders": 2316,
 "missing": []
 },
 "steps": {
@@ -331,13 +331,13 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 2.1,
+"seconds": 1.8,
 "new": [],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 5.9
+"seconds": 4.9
 },
 "trend": {
 "requested": 10,
@@ -358,19 +358,23 @@
 "ETHUSDT"
 ],
 "paused": null,
-"seconds": 4.9,
-"new": [],
+"seconds": 8.2,
+"new": [
+"3b98d073"
+],
 "error": null
 },
 "trade check: trend": {
 "failed": [],
-"seconds": 0.1
+"seconds": 0.3
 },
 "let-run test": {
 "requested": 10,
 "ok": [
 "XRPUSDT",
-"DOGEUSDT"
+"DOGEUSDT",
+"AVAXUSDT",
+"LINKUSDT"
 ],
 "failed": [],
 "stale": [],
@@ -380,12 +384,10 @@
 "BNBUSDT",
 "SOLUSDT",
 "ADAUSDT",
-"AVAXUSDT",
-"LINKUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 0.5,
+"seconds": 1.0,
 "new": [],
 "error": null
 },
@@ -408,7 +410,7 @@
 "LINKUSDT"
 ],
 "paused": null,
-"seconds": 6.1,
+"seconds": 5.3,
 "new": [],
 "error": null
 }
