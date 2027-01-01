@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-11-06T08:40:26.615075+00:00",
 "2026-11-06T16:25:36.402063+00:00",
 "2026-11-06T21:50:08.383907+00:00",
 "2026-11-07T01:23:32.220355+00:00",
@@ -299,13 +298,14 @@
 "2027-01-01T14:03:27.254475+00:00",
 "2027-01-01T15:03:13.232406+00:00",
 "2027-01-01T16:03:00.669662+00:00",
-"2027-01-01T17:03:04.238125+00:00"
+"2027-01-01T17:03:04.238125+00:00",
+"2027-01-01T18:03:04.820891+00:00"
 ],
 "scan": {
-"at": "2027-01-01T17:03:04.238125+00:00",
+"at": "2027-01-01T18:03:04.820891+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 24.2,
+"seconds": 3.2,
 "journal": {
 "readable": true,
 "orders": 2357,
@@ -314,101 +314,53 @@
 "steps": {
 "core": {
 "requested": 10,
-"ok": [
-"BTCUSDT",
-"BNBUSDT",
-"XRPUSDT",
-"ADAUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"LINKUSDT",
-"DOTUSDT"
-],
+"ok": [],
 "failed": [],
 "stale": [],
-"in_trade": [
-"ETHUSDT",
-"SOLUSDT"
-],
-"paused": null,
-"seconds": 6.1,
+"in_trade": [],
+"paused": "Friday close window",
+"seconds": 0.6,
 "new": [],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 3.0
+"seconds": 2.6
 },
 "trend": {
 "requested": 10,
-"ok": [
-"BTCUSDT",
-"BNBUSDT",
-"SOLUSDT",
-"XRPUSDT",
-"ADAUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"LINKUSDT",
-"DOTUSDT"
-],
+"ok": [],
 "failed": [],
 "stale": [],
-"in_trade": [
-"ETHUSDT"
-],
-"paused": null,
-"seconds": 2.9,
+"in_trade": [],
+"paused": "Friday close window",
+"seconds": 0.0,
 "new": [],
 "error": null
 },
 "trade check: trend": {
 "failed": [],
-"seconds": 0.1
+"seconds": 0.0
 },
 "let-run test": {
 "requested": 10,
-"ok": [
-"BTCUSDT",
-"BNBUSDT",
-"XRPUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"LINKUSDT",
-"DOTUSDT"
-],
+"ok": [],
 "failed": [],
 "stale": [],
-"in_trade": [
-"ETHUSDT",
-"SOLUSDT",
-"ADAUSDT"
-],
-"paused": null,
-"seconds": 1.4,
+"in_trade": [],
+"paused": "Friday close window",
+"seconds": 0.0,
 "new": [],
 "error": null
 },
 "zone test": {
 "requested": 10,
-"ok": [
-"BTCUSDT",
-"ETHUSDT",
-"BNBUSDT",
-"SOLUSDT",
-"XRPUSDT",
-"ADAUSDT",
-"AVAXUSDT",
-"LINKUSDT",
-"DOTUSDT"
-],
+"ok": [],
 "failed": [],
 "stale": [],
-"in_trade": [
-"DOGEUSDT"
-],
-"paused": null,
-"seconds": 10.7,
+"in_trade": [],
+"paused": "Friday close window",
+"seconds": 0.0,
 "new": [],
 "error": null
 }

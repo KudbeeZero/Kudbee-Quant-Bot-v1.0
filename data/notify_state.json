@@ -2,10 +2,10 @@
   "agg": {
     "losers": 0,
     "n": 3,
-    "unrealized_r": 1.0921,
-    "winners": 1
+    "unrealized_r": 1.6706,
+    "winners": 2
   },
-  "sent_at": "2027-01-01T16:03:01.686848+00:00",
+  "sent_at": "2027-01-01T18:03:06.598544+00:00",
   "trades": {
     "600fd57d": {
       "dl_soon": false,
@@ -15,17 +15,17 @@
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 1.092053104402688
+      "ur": 1.2982783289939732
     },
     "6602e8bb": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.3723563541081861
     },
     "b64e5288": {
       "dl_soon": false,
