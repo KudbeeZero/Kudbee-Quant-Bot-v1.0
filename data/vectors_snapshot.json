@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T09:02:42.085883+00:00",
+  "generated_at": "2027-01-01T10:03:03.311965+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -286,6 +286,20 @@
         "candle_time": "2026-12-31 15:00:00+00:00",
         "days_open": 1,
         "recovered": false
+      },
+      {
+        "symbol": "SOLUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_climax",
+        "candle_high": 60.86,
+        "candle_low": 60.25,
+        "body_open": 60.28,
+        "body_close": 60.67,
+        "body_top": 60.67,
+        "body_bot": 60.28,
+        "candle_time": "2027-01-01 09:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "ADAUSDT:1h": [
@@ -387,6 +401,20 @@
         "body_bot": 0.04651,
         "candle_time": "2026-12-31 15:00:00+00:00",
         "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_climax",
+        "candle_high": 0.04667,
+        "candle_low": 0.0463,
+        "body_open": 0.04632,
+        "body_close": 0.0465,
+        "body_top": 0.0465,
+        "body_bot": 0.04632,
+        "candle_time": "2027-01-01 09:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],
@@ -618,20 +646,6 @@
         "candle_time": "2027-01-01 06:00:00+00:00",
         "days_open": 0,
         "recovered": false
-      },
-      {
-        "symbol": "DOTUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 0.533,
-        "candle_low": 0.53,
-        "body_open": 0.532,
-        "body_close": 0.532,
-        "body_top": 0.532,
-        "body_bot": 0.532,
-        "candle_time": "2027-01-01 08:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
       }
     ],
     "XRPUSDT:1h": [
@@ -817,6 +831,20 @@
         "body_bot": 1609.61,
         "candle_time": "2026-12-31 15:00:00+00:00",
         "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "ETHUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_climax",
+        "candle_high": 1618.15,
+        "candle_low": 1601.35,
+        "body_open": 1601.36,
+        "body_close": 1612.05,
+        "body_top": 1612.05,
+        "body_bot": 1601.36,
+        "candle_time": "2027-01-01 09:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ]
