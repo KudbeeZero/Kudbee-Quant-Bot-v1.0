@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T14:57:29.856674+00:00",
 "2026-11-03T16:17:20.168472+00:00",
 "2026-11-03T16:26:15.057049+00:00",
 "2026-11-03T16:33:49.973383+00:00",
@@ -299,16 +298,17 @@
 "2027-01-01T01:03:03.966661+00:00",
 "2027-01-01T02:02:54.231538+00:00",
 "2027-01-01T03:03:13.307819+00:00",
-"2027-01-01T04:03:00.605338+00:00"
+"2027-01-01T04:03:00.605338+00:00",
+"2027-01-01T05:03:20.488482+00:00"
 ],
 "scan": {
-"at": "2027-01-01T04:03:00.605338+00:00",
+"at": "2027-01-01T05:03:20.488482+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 18.4,
+"seconds": 34.9,
 "journal": {
 "readable": true,
-"orders": 2342,
+"orders": 2345,
 "missing": []
 },
 "steps": {
@@ -318,12 +318,12 @@
 "BTCUSDT",
 "ETHUSDT",
 "BNBUSDT",
-"SOLUSDT"
+"SOLUSDT",
+"XRPUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"XRPUSDT",
 "ADAUSDT",
 "DOGEUSDT",
 "AVAXUSDT",
@@ -331,13 +331,13 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 3.2,
+"seconds": 4.2,
 "new": [],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 3.8
+"seconds": 4.2
 },
 "trend": {
 "requested": 10,
@@ -349,24 +349,25 @@
 "ADAUSDT",
 "DOGEUSDT",
 "AVAXUSDT",
-"LINKUSDT",
 "DOTUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"XRPUSDT"
+"XRPUSDT",
+"LINKUSDT"
 ],
 "paused": null,
-"seconds": 8.7,
+"seconds": 12.8,
 "new": [
-"6dc560a5"
+"e50db877",
+"d6890a5b"
 ],
 "error": null
 },
 "trade check: trend": {
 "failed": [],
-"seconds": 0.3
+"seconds": 0.1
 },
 "let-run test": {
 "requested": 10,
@@ -374,21 +375,23 @@
 "BTCUSDT",
 "ETHUSDT",
 "BNBUSDT",
-"SOLUSDT"
+"SOLUSDT",
+"XRPUSDT",
+"ADAUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"XRPUSDT",
-"ADAUSDT",
 "DOGEUSDT",
 "AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 1.0,
-"new": [],
+"seconds": 6.6,
+"new": [
+"6398a60b"
+],
 "error": null
 },
 "zone test": {
@@ -398,19 +401,19 @@
 "ETHUSDT",
 "BNBUSDT",
 "SOLUSDT",
+"XRPUSDT",
 "LINKUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"XRPUSDT",
 "ADAUSDT",
 "DOGEUSDT",
 "AVAXUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 1.4,
+"seconds": 7.0,
 "new": [],
 "error": null
 }
