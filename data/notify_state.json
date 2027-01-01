@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 0,
+    "losers": 3,
     "n": 7,
-    "unrealized_r": 1.2771,
-    "winners": 5
+    "unrealized_r": 0.2844,
+    "winners": 3
   },
-  "sent_at": "2027-01-01T02:02:55.558076+00:00",
+  "sent_at": "2027-01-01T04:03:02.308884+00:00",
   "trades": {
     "08954b64": {
       "dl_soon": false,
@@ -15,7 +15,17 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.21132376395533806
+      "ur": 0.26714513556618225
+    },
+    "6dc560a5": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "LINKUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "73ef9f1a": {
       "dl_soon": false,
@@ -25,17 +35,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.12365591397848831
-    },
-    "9313ef35": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "XRPUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": null
+      "ur": -0.0770609318996486
     },
     "9d157a62": {
       "dl_soon": false,
@@ -45,7 +45,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.3363636363636349
+      "ur": 0.1242424242424219
     },
     "9ef9fe3e": {
       "dl_soon": false,
@@ -55,17 +55,17 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.46140350877193037
+      "ur": -0.029824561403506113
     },
     "b8e779aa": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": -0.025333333333333444
     },
     "f1bdc062": {
       "dl_soon": false,
@@ -75,7 +75,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.14433811802232765
+      "ur": 0.02525252525252405
     }
   }
 }

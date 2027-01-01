@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T03:03:13+00:00",
+ "generated_utc": "2027-01-01T04:03:01+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -342,24 +342,6 @@
  },
  "active_trades": [
   {
-   "id": "9313ef35",
-   "symbol": "XRPUSDT",
-   "side": "short",
-   "book": "core",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2026-12-31T16:02:44.876170+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 0.7456803571428572,
-   "stop": 0.7557625,
-   "target": 0.7154339285714286,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": false,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
-  {
    "id": "73ef9f1a",
    "symbol": "DOGEUSDT",
    "side": "short",
@@ -465,6 +447,24 @@
    "result_r_before_fees": null,
    "result_r_after_fees": null,
    "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
+  },
+  {
+   "id": "6dc560a5",
+   "symbol": "LINKUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2027-01-01T04:02:53.501502+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 7.409571428571429,
+   "stop": 7.539,
+   "target": 7.021285714285714,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
   }
  ],
@@ -831,9 +831,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-01T03:03:13.307819+00:00",
-  "hours_scanned_last_24": 24,
-  "hours_scanned_last_72": 44
+  "last_scan_utc": "2027-01-01T04:03:00.605338+00:00",
+  "hours_scanned_last_24": 25,
+  "hours_scanned_last_72": 45
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
