@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 4,
-    "n": 6,
-    "unrealized_r": -0.0557,
-    "winners": 1
+    "losers": 0,
+    "n": 7,
+    "unrealized_r": 1.2771,
+    "winners": 5
   },
-  "sent_at": "2027-01-01T00:03:02.821390+00:00",
+  "sent_at": "2027-01-01T02:02:55.558076+00:00",
   "trades": {
     "08954b64": {
       "dl_soon": false,
@@ -15,7 +15,7 @@
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.04545454545454726
+      "ur": 0.21132376395533806
     },
     "73ef9f1a": {
       "dl_soon": false,
@@ -25,7 +25,7 @@
       "symbol": "DOGEUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.0770609318996486
+      "ur": 0.12365591397848831
     },
     "9313ef35": {
       "dl_soon": false,
@@ -45,7 +45,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.17272727272727867
+      "ur": 0.3363636363636349
     },
     "9ef9fe3e": {
       "dl_soon": false,
@@ -55,7 +55,17 @@
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.36315789473684307
+      "ur": 0.46140350877193037
+    },
+    "b8e779aa": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "XRPUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "f1bdc062": {
       "dl_soon": false,
@@ -65,7 +75,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.12360446570973377
+      "ur": 0.14433811802232765
     }
   }
 }
