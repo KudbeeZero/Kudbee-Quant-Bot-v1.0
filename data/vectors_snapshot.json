@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T12:03:11.153292+00:00",
+  "generated_at": "2027-01-01T13:02:55.166677+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -358,6 +358,20 @@
         "candle_time": "2027-01-01 11:00:00+00:00",
         "days_open": 0,
         "recovered": false
+      },
+      {
+        "symbol": "ADAUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 0.1294,
+        "candle_low": 0.1283,
+        "body_open": 0.1283,
+        "body_close": 0.1285,
+        "body_top": 0.1285,
+        "body_bot": 0.1283,
+        "candle_time": "2027-01-01 12:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "DOGEUSDT:1h": [
@@ -430,6 +444,20 @@
         "candle_time": "2027-01-01 09:00:00+00:00",
         "days_open": 0,
         "recovered": false
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.04659,
+        "candle_low": 0.04639,
+        "body_open": 0.04654,
+        "body_close": 0.0465,
+        "body_top": 0.04654,
+        "body_bot": 0.0465,
+        "candle_time": "2027-01-01 12:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "AVAXUSDT:1h": [
@@ -500,6 +528,20 @@
         "body_top": 5.617,
         "body_bot": 5.614,
         "candle_time": "2027-01-01 11:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 5.636,
+        "candle_low": 5.615,
+        "body_open": 5.615,
+        "body_close": 5.63,
+        "body_top": 5.63,
+        "body_bot": 5.615,
+        "candle_time": "2027-01-01 12:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -736,14 +778,14 @@
       {
         "symbol": "XRPUSDT",
         "timeframe": "1h",
-        "candle_type": "bull_rising",
-        "candle_high": 0.7509,
-        "candle_low": 0.7474,
-        "body_open": 0.7477,
-        "body_close": 0.7508,
-        "body_top": 0.7508,
-        "body_bot": 0.7477,
-        "candle_time": "2027-01-01 10:00:00+00:00",
+        "candle_type": "bear_rising",
+        "candle_high": 0.7502,
+        "candle_low": 0.7466,
+        "body_open": 0.7495,
+        "body_close": 0.748,
+        "body_top": 0.7495,
+        "body_bot": 0.748,
+        "candle_time": "2027-01-01 12:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
