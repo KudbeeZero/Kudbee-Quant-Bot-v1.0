@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T07:03:08+00:00",
+ "generated_utc": "2027-01-01T08:02:54+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -509,9 +509,9 @@
    "side": "long",
    "book": "core",
    "confluence_pct": "60",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2027-01-01T07:02:50.990473+00:00",
-   "filled_utc": null,
+   "filled_utc": "2027-01-01T07:14:00+00:00",
    "closed_utc": null,
    "entry": 1600.3923214285714,
    "stop": 1585.16625,
@@ -885,9 +885,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-01T07:03:08.049650+00:00",
+  "last_scan_utc": "2027-01-01T08:02:53.607625+00:00",
   "hours_scanned_last_24": 25,
-  "hours_scanned_last_72": 44
+  "hours_scanned_last_72": 45
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
