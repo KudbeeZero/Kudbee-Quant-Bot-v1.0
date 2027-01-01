@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T15:03:12.843381+00:00",
+  "generated_at": "2027-01-01T16:03:00.232454+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -126,6 +126,20 @@
         "body_top": 49535.0,
         "body_bot": 48955.33,
         "candle_time": "2027-01-01 14:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 49199.99,
+        "candle_low": 48886.5,
+        "body_open": 48956.01,
+        "body_close": 49102.2,
+        "body_top": 49102.2,
+        "body_bot": 48956.01,
+        "candle_time": "2027-01-01 15:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -344,20 +358,6 @@
         "candle_time": "2027-01-01 10:00:00+00:00",
         "days_open": 0,
         "recovered": false
-      },
-      {
-        "symbol": "ADAUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 0.1312,
-        "candle_low": 0.1279,
-        "body_open": 0.1306,
-        "body_close": 0.1291,
-        "body_top": 0.1306,
-        "body_bot": 0.1291,
-        "candle_time": "2027-01-01 14:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
       }
     ],
     "DOGEUSDT:1h": [
@@ -430,6 +430,20 @@
         "candle_time": "2027-01-01 14:00:00+00:00",
         "days_open": 0,
         "recovered": false
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_rising",
+        "candle_high": 0.04652,
+        "candle_low": 0.04619,
+        "body_open": 0.04624,
+        "body_close": 0.04624,
+        "body_top": 0.04624,
+        "body_bot": 0.04624,
+        "candle_time": "2027-01-01 15:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
       }
     ],
     "AVAXUSDT:1h": [
@@ -500,6 +514,20 @@
         "body_top": 5.685,
         "body_bot": 5.639,
         "candle_time": "2027-01-01 14:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_rising",
+        "candle_high": 5.673,
+        "candle_low": 5.634,
+        "body_open": 5.638,
+        "body_close": 5.657,
+        "body_top": 5.657,
+        "body_bot": 5.638,
+        "candle_time": "2027-01-01 15:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
