@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2027-01-01T20:02:46+00:00. All times UTC.
+Written by the bot at 2027-01-01T21:02:59+00:00. All times UTC.
 
 ## How to read this
 
@@ -50,7 +50,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | Last 30 days | 197 | 53 (27%) | -49.0R | -0.249R | -37.7R |
 | Current rules (since 2026-07-01) | 1248 | 395 (32%) | -85.7R | -0.069R | +21.0R |
 | All time | 1921 | 561 (29%) | -316.2R | -0.165R | -118.6R |
-| Side test: let winners run | 44 | 4 (9%) | -33.2R | -0.755R | -30.2R |
+| Side test: let winners run | 45 | 4 (9%) | -34.3R | -0.762R | -31.2R |
 | Side test: no zone ahead | 24 | 2 (8%) | -20.8R | -0.868R | -19.1R |
 
 ## Current rules by book
@@ -106,7 +106,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 ## Active trades (3)
 
 - `600fd57d` ETHUSDT long (core), entry 1600.39, stop 1585.17, target 1646.07, in the trade
-- `b64e5288` SOLUSDT long (core), entry 60.4709, stop 59.8162, target 62.4348, limit order not filled yet
+- `b64e5288` SOLUSDT long (core), entry 60.4709, stop 59.8162, target 62.4348, in the trade
 - `6602e8bb` ETHUSDT long (trend(_cts)), entry 1614.48, stop 1599.21, target 1660.27, in the trade
 
 ## Last 20 closed
@@ -134,7 +134,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2027-01-01T20:02:46.399836+00:00. The bot scanned in 25 of the last 24 hours and 51 of the last 72. The goal is every hour.
+Last scan: 2027-01-01T21:02:58.904612+00:00. The bot scanned in 25 of the last 24 hours and 52 of the last 72. The goal is every hour.
 
 ## Where to look for more
 

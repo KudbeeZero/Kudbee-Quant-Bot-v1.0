@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T20:02:46+00:00",
+ "generated_utc": "2027-01-01T21:02:59+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -329,15 +329,15 @@
   }
  },
  "test_book_let_winners_run": {
-  "closed": 44,
-  "unique_signals": 44,
+  "closed": 45,
+  "unique_signals": 45,
   "wins": 4,
-  "win_rate": 0.091,
-  "total_r_after_fees": -33.22,
-  "avg_r_after_fees": -0.755,
-  "total_r_before_fees": -30.23,
-  "avg_r_before_fees": -0.687,
-  "active": 3
+  "win_rate": 0.089,
+  "total_r_after_fees": -34.28,
+  "avg_r_after_fees": -0.762,
+  "total_r_before_fees": -31.23,
+  "avg_r_before_fees": -0.694,
+  "active": 2
  },
  "test_book_no_zone_ahead": {
   "closed": 24,
@@ -375,9 +375,9 @@
    "side": "long",
    "book": "core",
    "confluence_pct": "60",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2027-01-01T16:02:39.786269+00:00",
-   "filled_utc": null,
+   "filled_utc": "2027-01-01 20:00:00+00:00",
    "closed_utc": null,
    "entry": 60.47089285714286,
    "stop": 59.81625,
@@ -769,9 +769,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-01T20:02:46.399836+00:00",
+  "last_scan_utc": "2027-01-01T21:02:58.904612+00:00",
   "hours_scanned_last_24": 25,
-  "hours_scanned_last_72": 51
+  "hours_scanned_last_72": 52
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
