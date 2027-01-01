@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T11:03:33.564995+00:00",
+  "generated_at": "2027-01-01T12:03:11.153292+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -300,20 +300,6 @@
         "candle_time": "2027-01-01 09:00:00+00:00",
         "days_open": 0,
         "recovered": false
-      },
-      {
-        "symbol": "SOLUSDT",
-        "timeframe": "1h",
-        "candle_type": "bull_climax",
-        "candle_high": 61.04,
-        "candle_low": 60.57,
-        "body_open": 60.67,
-        "body_close": 60.96,
-        "body_top": 60.96,
-        "body_bot": 60.67,
-        "candle_time": "2027-01-01 10:00:00+00:00",
-        "days_open": 0,
-        "recovered": false
       }
     ],
     "ADAUSDT:1h": [
@@ -356,6 +342,20 @@
         "body_top": 0.1289,
         "body_bot": 0.1262,
         "candle_time": "2027-01-01 10:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "ADAUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 0.1293,
+        "candle_low": 0.1281,
+        "body_open": 0.1289,
+        "body_close": 0.1282,
+        "body_top": 0.1289,
+        "body_bot": 0.1282,
+        "candle_time": "2027-01-01 11:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }
@@ -487,6 +487,20 @@
         "body_bot": 5.605,
         "candle_time": "2026-12-31 14:00:00+00:00",
         "days_open": 1,
+        "recovered": false
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "timeframe": "1h",
+        "candle_type": "bear_climax",
+        "candle_high": 5.64,
+        "candle_low": 5.612,
+        "body_open": 5.617,
+        "body_close": 5.614,
+        "body_top": 5.617,
+        "body_bot": 5.614,
+        "candle_time": "2027-01-01 11:00:00+00:00",
+        "days_open": 0,
         "recovered": false
       }
     ],
