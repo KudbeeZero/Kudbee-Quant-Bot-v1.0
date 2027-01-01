@@ -1,41 +1,10 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 3,
-    "unrealized_r": 0.5267,
-    "winners": 1
+    "losers": 0,
+    "n": 0,
+    "unrealized_r": 0.0,
+    "winners": 0
   },
-  "sent_at": "2027-01-01T20:02:48.056885+00:00",
-  "trades": {
-    "600fd57d": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "ETHUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": 0.7255764314029046
-    },
-    "6602e8bb": {
-      "dl_soon": false,
-      "health": "healthy",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "ETHUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.19885831929627185
-    },
-    "b64e5288": {
-      "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
-      "stop_touched": false,
-      "symbol": "SOLUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": null
-    }
-  }
+  "sent_at": "2027-01-01T22:02:56.506944+00:00",
+  "trades": {}
 }

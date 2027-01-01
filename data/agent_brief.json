@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T21:02:59+00:00",
+ "generated_utc": "2027-01-01T22:02:55+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -15,78 +15,78 @@
  "strategy": "\u2b21 KUDBEE QUANT \u2014 What we do and why (paper only)\n\nRULES\n\u25b8 10 factors vote long or short; we act at 50% net agreement or more\n\u25b8 Never against the 800 EMA (the big trend)\n\u25b8 Limit entry on a 0.25 ATR pullback, so we don't chase\n\u25b8 Stop 1.5 ATR (= 1R), target 3R, time exit after 24 bars\n\nWHY\n\u25b8 No single setup has proved itself here; stacking them is what we test\n\u25b8 Most trades lose. At 3R, break-even is about a 25% win rate before fees\n\u25b8 Fees matter: judge results after fees\n\nWHAT THE TESTS SAY (after fees, 10 coins, 1h)\n\u25b8 2019\u20132024: about +0.10R per trade\n\u25b8 2024-06 to 2026-12: about +0.07R, and could be zero (95% range -0.01 to +0.15)\n\u25b8 Vector zones: no filter proven\n\nTINO / TRADERS REALITY\nWe borrow his vector candles and EMAs. This is not his system and he does not endorse it.\n\u201cWhen you see a green vector candle appearing at the highs, understand that it's the market maker running retail shorts \u2014 price is coming back down. The vector candle is not your signal to buy.\u201d\n\u2014 Tino, Lesson 1 (2022-08-02), as quoted in a third-party transcript digest; not checked against the video.\nWe tested letting vector candles vote his way: no measurable difference, so the bot's vote is unchanged.",
  "results": {
   "last_24h": {
-   "closed": 13,
-   "unique_signals": 13,
+   "closed": 16,
+   "unique_signals": 16,
    "wins": 0,
    "win_rate": 0.0,
-   "total_r_after_fees": -13.85,
-   "avg_r_after_fees": -1.065,
-   "total_r_before_fees": -13.0,
+   "total_r_after_fees": -17.12,
+   "avg_r_after_fees": -1.07,
+   "total_r_before_fees": -16.0,
    "avg_r_before_fees": -1.0
   },
   "last_7d": {
-   "closed": 76,
-   "unique_signals": 73,
+   "closed": 79,
+   "unique_signals": 76,
    "wins": 17,
-   "win_rate": 0.224,
-   "total_r_after_fees": -44.12,
-   "avg_r_after_fees": -0.581,
-   "total_r_before_fees": -38.86,
-   "avg_r_before_fees": -0.511
+   "win_rate": 0.215,
+   "total_r_after_fees": -47.39,
+   "avg_r_after_fees": -0.6,
+   "total_r_before_fees": -41.86,
+   "avg_r_before_fees": -0.53
   },
   "last_30d": {
-   "closed": 197,
-   "unique_signals": 161,
+   "closed": 200,
+   "unique_signals": 164,
    "wins": 53,
-   "win_rate": 0.269,
-   "total_r_after_fees": -48.97,
-   "avg_r_after_fees": -0.249,
-   "total_r_before_fees": -37.69,
-   "avg_r_before_fees": -0.191
+   "win_rate": 0.265,
+   "total_r_after_fees": -52.24,
+   "avg_r_after_fees": -0.261,
+   "total_r_before_fees": -40.69,
+   "avg_r_before_fees": -0.203
   },
   "current_rules": {
-   "closed": 1248,
-   "unique_signals": 1073,
+   "closed": 1251,
+   "unique_signals": 1076,
    "wins": 395,
-   "win_rate": 0.317,
-   "total_r_after_fees": -85.7,
-   "avg_r_after_fees": -0.069,
-   "total_r_before_fees": 20.96,
-   "avg_r_before_fees": 0.017
+   "win_rate": 0.316,
+   "total_r_after_fees": -88.97,
+   "avg_r_after_fees": -0.071,
+   "total_r_before_fees": 17.96,
+   "avg_r_before_fees": 0.014
   },
   "all_time": {
-   "closed": 1921,
-   "unique_signals": 1724,
+   "closed": 1924,
+   "unique_signals": 1727,
    "wins": 561,
    "win_rate": 0.292,
-   "total_r_after_fees": -316.24,
-   "avg_r_after_fees": -0.165,
-   "total_r_before_fees": -118.6,
-   "avg_r_before_fees": -0.062
+   "total_r_after_fees": -319.51,
+   "avg_r_after_fees": -0.166,
+   "total_r_before_fees": -121.6,
+   "avg_r_before_fees": -0.063
   }
  },
  "current_rules_since": "2026-07-01",
  "current_rules_by": {
   "book": {
    "core": {
-    "closed": 808,
-    "unique_signals": 808,
+    "closed": 810,
+    "unique_signals": 810,
     "wins": 260,
-    "win_rate": 0.322,
-    "total_r_after_fees": -62.85,
-    "avg_r_after_fees": -0.078,
-    "total_r_before_fees": 7.07,
-    "avg_r_before_fees": 0.009
+    "win_rate": 0.321,
+    "total_r_after_fees": -65.02,
+    "avg_r_after_fees": -0.08,
+    "total_r_before_fees": 5.07,
+    "avg_r_before_fees": 0.006
    },
    "trend(_cts)": {
-    "closed": 440,
-    "unique_signals": 440,
+    "closed": 441,
+    "unique_signals": 441,
     "wins": 135,
-    "win_rate": 0.307,
-    "total_r_after_fees": -22.85,
-    "avg_r_after_fees": -0.052,
-    "total_r_before_fees": 13.9,
-    "avg_r_before_fees": 0.032
+    "win_rate": 0.306,
+    "total_r_after_fees": -23.95,
+    "avg_r_after_fees": -0.054,
+    "total_r_before_fees": 12.9,
+    "avg_r_before_fees": 0.029
    }
   },
   "coin": {
@@ -151,14 +151,14 @@
     "avg_r_before_fees": 0.149
    },
    "ETHUSDT": {
-    "closed": 139,
-    "unique_signals": 111,
+    "closed": 141,
+    "unique_signals": 113,
     "wins": 41,
-    "win_rate": 0.295,
-    "total_r_after_fees": -24.5,
-    "avg_r_after_fees": -0.176,
-    "total_r_before_fees": -11.11,
-    "avg_r_before_fees": -0.08
+    "win_rate": 0.291,
+    "total_r_after_fees": -26.69,
+    "avg_r_after_fees": -0.189,
+    "total_r_before_fees": -13.11,
+    "avg_r_before_fees": -0.093
    },
    "LINKUSDT": {
     "closed": 126,
@@ -171,14 +171,14 @@
     "avg_r_before_fees": -0.097
    },
    "SOLUSDT": {
-    "closed": 121,
-    "unique_signals": 105,
+    "closed": 122,
+    "unique_signals": 106,
     "wins": 40,
-    "win_rate": 0.331,
-    "total_r_after_fees": -11.95,
-    "avg_r_after_fees": -0.099,
-    "total_r_before_fees": -1.69,
-    "avg_r_before_fees": -0.014
+    "win_rate": 0.328,
+    "total_r_after_fees": -13.03,
+    "avg_r_after_fees": -0.107,
+    "total_r_before_fees": -2.69,
+    "avg_r_before_fees": -0.022
    },
    "XRPUSDT": {
     "closed": 123,
@@ -193,14 +193,14 @@
   },
   "side": {
    "long": {
-    "closed": 593,
-    "unique_signals": 523,
+    "closed": 596,
+    "unique_signals": 526,
     "wins": 193,
-    "win_rate": 0.325,
-    "total_r_after_fees": -20.85,
-    "avg_r_after_fees": -0.035,
-    "total_r_before_fees": 31.43,
-    "avg_r_before_fees": 0.053
+    "win_rate": 0.324,
+    "total_r_after_fees": -24.12,
+    "avg_r_after_fees": -0.04,
+    "total_r_before_fees": 28.43,
+    "avg_r_before_fees": 0.048
    },
    "short": {
     "closed": 655,
@@ -225,14 +225,14 @@
     "avg_r_before_fees": 0.138
    },
    "60": {
-    "closed": 415,
-    "unique_signals": 354,
+    "closed": 418,
+    "unique_signals": 357,
     "wins": 112,
-    "win_rate": 0.27,
-    "total_r_after_fees": -94.98,
-    "avg_r_after_fees": -0.229,
-    "total_r_before_fees": -61.33,
-    "avg_r_before_fees": -0.148
+    "win_rate": 0.268,
+    "total_r_after_fees": -98.26,
+    "avg_r_after_fees": -0.235,
+    "total_r_before_fees": -64.33,
+    "avg_r_before_fees": -0.154
    },
    "70": {
     "closed": 55,
@@ -317,57 +317,58 @@
     "avg_r_before_fees": -0.139
    },
    "2027-01": {
-    "closed": 13,
-    "unique_signals": 13,
+    "closed": 16,
+    "unique_signals": 16,
     "wins": 0,
     "win_rate": 0.0,
-    "total_r_after_fees": -13.85,
-    "avg_r_after_fees": -1.065,
-    "total_r_before_fees": -13.0,
+    "total_r_after_fees": -17.12,
+    "avg_r_after_fees": -1.07,
+    "total_r_before_fees": -16.0,
     "avg_r_before_fees": -1.0
    }
   }
  },
  "test_book_let_winners_run": {
-  "closed": 45,
-  "unique_signals": 45,
+  "closed": 47,
+  "unique_signals": 47,
   "wins": 4,
-  "win_rate": 0.089,
-  "total_r_after_fees": -34.28,
-  "avg_r_after_fees": -0.762,
-  "total_r_before_fees": -31.23,
-  "avg_r_before_fees": -0.694,
-  "active": 2
+  "win_rate": 0.085,
+  "total_r_after_fees": -36.46,
+  "avg_r_after_fees": -0.776,
+  "total_r_before_fees": -33.23,
+  "avg_r_before_fees": -0.707,
+  "active": 0
  },
  "test_book_no_zone_ahead": {
-  "closed": 24,
-  "unique_signals": 24,
-  "wins": 2,
-  "win_rate": 0.083,
-  "total_r_after_fees": -20.83,
-  "avg_r_after_fees": -0.868,
-  "total_r_before_fees": -19.11,
-  "avg_r_before_fees": -0.796,
-  "active": 1
+  "closed": 25,
+  "unique_signals": 25,
+  "wins": 3,
+  "win_rate": 0.12,
+  "total_r_after_fees": -17.89,
+  "avg_r_after_fees": -0.715,
+  "total_r_before_fees": -16.11,
+  "avg_r_before_fees": -0.644,
+  "active": 0
  },
- "active_trades": [
+ "active_trades": [],
+ "last_20_closed": [
   {
-   "id": "600fd57d",
+   "id": "6602e8bb",
    "symbol": "ETHUSDT",
    "side": "long",
-   "book": "core",
+   "book": "trend(_cts)",
    "confluence_pct": "60",
-   "status": "open",
-   "opened_utc": "2027-01-01T07:02:50.990473+00:00",
-   "filled_utc": "2027-01-01T07:14:00+00:00",
-   "closed_utc": null,
-   "entry": 1600.3923214285714,
-   "stop": 1585.16625,
-   "target": 1646.0705357142858,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
+   "status": "miss",
+   "opened_utc": "2027-01-01T16:02:53.358676+00:00",
+   "filled_utc": "2027-01-01T16:35:00+00:00",
+   "closed_utc": "2027-01-01T22:02:49.235967+00:00",
+   "entry": 1614.4757142857143,
+   "stop": 1599.21,
+   "target": 1660.2728571428572,
+   "result_r_before_fees": -1.0,
+   "result_r_after_fees": -1.095,
    "zone_ahead": true,
-   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+1"
+   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+1"
   },
   {
    "id": "b64e5288",
@@ -375,38 +376,36 @@
    "side": "long",
    "book": "core",
    "confluence_pct": "60",
-   "status": "open",
+   "status": "miss",
    "opened_utc": "2027-01-01T16:02:39.786269+00:00",
    "filled_utc": "2027-01-01 20:00:00+00:00",
-   "closed_utc": null,
+   "closed_utc": "2027-01-01T22:02:49.231096+00:00",
    "entry": 60.47089285714286,
    "stop": 59.81625,
    "target": 62.43482142857143,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
+   "result_r_before_fees": -1.0,
+   "result_r_after_fees": -1.083,
    "zone_ahead": true,
    "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+1"
   },
   {
-   "id": "6602e8bb",
+   "id": "600fd57d",
    "symbol": "ETHUSDT",
    "side": "long",
-   "book": "trend(_cts)",
+   "book": "core",
    "confluence_pct": "60",
-   "status": "open",
-   "opened_utc": "2027-01-01T16:02:53.358676+00:00",
-   "filled_utc": "2027-01-01T16:35:00+00:00",
-   "closed_utc": null,
-   "entry": 1614.4757142857143,
-   "stop": 1599.21,
-   "target": 1660.2728571428572,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
+   "status": "miss",
+   "opened_utc": "2027-01-01T07:02:50.990473+00:00",
+   "filled_utc": "2027-01-01T07:14:00+00:00",
+   "closed_utc": "2027-01-01T22:02:48.865814+00:00",
+   "entry": 1600.3923214285714,
+   "stop": 1585.16625,
+   "target": 1646.0705357142858,
+   "result_r_before_fees": -1.0,
+   "result_r_after_fees": -1.095,
    "zone_ahead": true,
-   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+1"
-  }
- ],
- "last_20_closed": [
+   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+1"
+  },
   {
    "id": "bf210ec4",
    "symbol": "LINKUSDT",
@@ -712,66 +711,12 @@
    "result_r_after_fees": -1.056,
    "zone_ahead": true,
    "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+1"
-  },
-  {
-   "id": "3596d0f5",
-   "symbol": "BTCUSDT",
-   "side": "long",
-   "book": "core",
-   "confluence_pct": "50",
-   "status": "miss",
-   "opened_utc": "2026-12-31T12:02:48.143287+00:00",
-   "filled_utc": "2026-12-31T12:18:00+00:00",
-   "closed_utc": "2026-12-31T16:02:50.436519+00:00",
-   "entry": 50929.06285714285,
-   "stop": 50089.67999999999,
-   "target": 53447.21142857143,
-   "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.055,
-   "zone_ahead": false,
-   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
-  {
-   "id": "3b98d073",
-   "symbol": "BNBUSDT",
-   "side": "long",
-   "book": "trend(_cts)",
-   "confluence_pct": "60",
-   "status": "miss",
-   "opened_utc": "2026-12-31T10:03:01.048245+00:00",
-   "filled_utc": "2026-12-31 14:00:00+00:00",
-   "closed_utc": "2026-12-31T16:02:50.433836+00:00",
-   "entry": 472.4982142857143,
-   "stop": 465.88750000000005,
-   "target": 492.33035714285717,
-   "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.064,
-   "zone_ahead": true,
-   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+1"
-  },
-  {
-   "id": "995e7fef",
-   "symbol": "BTCUSDT",
-   "side": "long",
-   "book": "trend(_cts)",
-   "confluence_pct": "50",
-   "status": "miss",
-   "opened_utc": "2026-12-31T07:03:06.380649+00:00",
-   "filled_utc": "2026-12-31 09:00:00+00:00",
-   "closed_utc": "2026-12-31T16:02:50.431377+00:00",
-   "entry": 50844.01571428571,
-   "stop": 49991.09,
-   "target": 53402.79285714286,
-   "result_r_before_fees": -1.0,
-   "result_r_after_fees": -1.054,
-   "zone_ahead": true,
-   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:+1 v_pd:-1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-01T21:02:58.904612+00:00",
+  "last_scan_utc": "2027-01-01T22:02:55.232277+00:00",
   "hours_scanned_last_24": 25,
-  "hours_scanned_last_72": 52
+  "hours_scanned_last_72": 53
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
