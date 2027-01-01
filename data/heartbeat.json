@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-09-29T13:47:28.374448+00:00",
 "2026-09-29T13:57:39.921595+00:00",
 "2026-09-29T14:21:25.764647+00:00",
 "2026-09-29T14:31:24.260305+00:00",
@@ -299,13 +298,14 @@
 "2026-12-31T20:03:02.927404+00:00",
 "2026-12-31T21:03:35.282125+00:00",
 "2026-12-31T22:03:19.289429+00:00",
-"2026-12-31T23:03:00.504319+00:00"
+"2026-12-31T23:03:00.504319+00:00",
+"2027-01-01T00:03:01.154688+00:00"
 ],
 "scan": {
-"at": "2026-12-31T23:03:00.504319+00:00",
+"at": "2027-01-01T00:03:01.154688+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 21.0,
+"seconds": 19.1,
 "journal": {
 "readable": true,
 "orders": 2340,
@@ -331,13 +331,13 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 2.8,
+"seconds": 3.2,
 "new": [],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 3.5
+"seconds": 4.2
 },
 "trend": {
 "requested": 10,
@@ -357,7 +357,7 @@
 "stale": [],
 "in_trade": [],
 "paused": null,
-"seconds": 4.7,
+"seconds": 5.0,
 "new": [],
 "error": null
 },
@@ -384,7 +384,7 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 0.9,
+"seconds": 0.8,
 "new": [],
 "error": null
 },
@@ -395,7 +395,6 @@
 "ETHUSDT",
 "BNBUSDT",
 "SOLUSDT",
-"DOGEUSDT",
 "LINKUSDT"
 ],
 "failed": [],
@@ -403,14 +402,13 @@
 "in_trade": [
 "XRPUSDT",
 "ADAUSDT",
+"DOGEUSDT",
 "AVAXUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 9.0,
-"new": [
-"b2503cae"
-],
+"seconds": 5.8,
+"new": [],
 "error": null
 }
 }
