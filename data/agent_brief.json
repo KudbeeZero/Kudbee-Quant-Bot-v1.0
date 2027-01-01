@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T06:02:52+00:00",
+ "generated_utc": "2027-01-01T07:03:08+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -327,7 +327,7 @@
   "avg_r_after_fees": -0.697,
   "total_r_before_fees": -23.23,
   "avg_r_before_fees": -0.628,
-  "active": 5
+  "active": 6
  },
  "test_book_no_zone_ahead": {
   "closed": 21,
@@ -455,9 +455,9 @@
    "side": "short",
    "book": "trend(_cts)",
    "confluence_pct": "60",
-   "status": "pending",
+   "status": "open",
    "opened_utc": "2027-01-01T04:02:53.501502+00:00",
-   "filled_utc": null,
+   "filled_utc": "2027-01-01 06:00:00+00:00",
    "closed_utc": null,
    "entry": 7.409571428571429,
    "stop": 7.539,
@@ -502,6 +502,24 @@
    "result_r_after_fees": null,
    "zone_ahead": false,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:-1"
+  },
+  {
+   "id": "600fd57d",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2027-01-01T07:02:50.990473+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 1600.3923214285714,
+   "stop": 1585.16625,
+   "target": 1646.0705357142858,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+1 v_emafast:+1 v_cloud:+1 v_vwap:+1 v_dopen:+1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+1"
   }
  ],
  "last_20_closed": [
@@ -867,9 +885,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-01T06:02:51.675537+00:00",
+  "last_scan_utc": "2027-01-01T07:03:08.049650+00:00",
   "hours_scanned_last_24": 25,
-  "hours_scanned_last_72": 45
+  "hours_scanned_last_72": 44
  },
  "more": {
   "start here (all sources)": "AGENTS.md",

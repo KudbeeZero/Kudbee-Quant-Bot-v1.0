@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2027-01-01T06:02:52+00:00. All times UTC.
+Written by the bot at 2027-01-01T07:03:08+00:00. All times UTC.
 
 ## How to read this
 
@@ -102,7 +102,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-11 | 201 | 73 (36%) | +44.2R | +0.220R | +57.0R |
 | 2026-12 | 185 | 53 (29%) | -36.2R | -0.196R | -25.7R |
 
-## Active trades (9)
+## Active trades (10)
 
 - `73ef9f1a` DOGEUSDT short (core), entry 0.0460862, stop 0.0467837, target 0.0439937, in the trade
 - `08954b64` AVAXUSDT short (core), entry 5.50893, stop 5.5985, target 5.24021, in the trade
@@ -110,9 +110,10 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `9ef9fe3e` DOTUSDT short (core), entry 0.525696, stop 0.535875, target 0.495161, in the trade
 - `9d157a62` ADAUSDT short (core), entry 0.124293, stop 0.12665, target 0.117221, in the trade
 - `b8e779aa` XRPUSDT short (trend(_cts)), entry 0.740962, stop 0.750337, target 0.712838, in the trade
-- `6dc560a5` LINKUSDT short (trend(_cts)), entry 7.40957, stop 7.539, target 7.02129, limit order not filled yet
+- `6dc560a5` LINKUSDT short (trend(_cts)), entry 7.40957, stop 7.539, target 7.02129, in the trade
 - `e50db877` DOGEUSDT short (trend(_cts)), entry 0.0460686, stop 0.04666, target 0.0442943, in the trade
 - `d6890a5b` AVAXUSDT short (trend(_cts)), entry 5.49161, stop 5.56125, target 5.28268, in the trade
+- `600fd57d` ETHUSDT long (core), entry 1600.39, stop 1585.17, target 1646.07, limit order not filled yet
 
 ## Last 20 closed
 
@@ -139,7 +140,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2027-01-01T06:02:51.675537+00:00. The bot scanned in 25 of the last 24 hours and 45 of the last 72. The goal is every hour.
+Last scan: 2027-01-01T07:03:08.049650+00:00. The bot scanned in 25 of the last 24 hours and 44 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
