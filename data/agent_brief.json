@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T19:02:54+00:00",
+ "generated_utc": "2027-01-01T20:02:46+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -769,9 +769,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-01T19:02:53.903222+00:00",
+  "last_scan_utc": "2027-01-01T20:02:46.399836+00:00",
   "hours_scanned_last_24": 25,
-  "hours_scanned_last_72": 50
+  "hours_scanned_last_72": 51
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
