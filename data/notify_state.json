@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 3,
-    "n": 4,
-    "unrealized_r": -0.228,
-    "winners": 1
+    "losers": 0,
+    "n": 5,
+    "unrealized_r": 1.9454,
+    "winners": 3
   },
-  "sent_at": "2027-01-01T12:03:12.949810+00:00",
+  "sent_at": "2027-01-01T14:03:28.906959+00:00",
   "trades": {
     "600fd57d": {
       "dl_soon": false,
@@ -15,17 +15,7 @@
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.8937090985855995
-    },
-    "73ef9f1a": {
-      "dl_soon": false,
-      "health": "warning",
-      "status": "open",
-      "stop_touched": false,
-      "symbol": "DOGEUSDT",
-      "tp1_filled": false,
-      "tp1_touched": false,
-      "ur": -0.664874551971331
+      "ur": 1.4145263059132598
     },
     "975378c2": {
       "dl_soon": false,
@@ -35,7 +25,17 @@
       "symbol": "ETHUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.2156982744138134
+      "ur": 0.31719346245229585
+    },
+    "bf210ec4": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "LINKUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "eb9e7544": {
       "dl_soon": false,
@@ -45,7 +45,17 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.24117647058822664
+      "ur": 0.21372549019608372
+    },
+    "ef8f8287": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "ADAUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     }
   }
 }
