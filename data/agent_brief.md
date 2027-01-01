@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2027-01-01T16:03:01+00:00. All times UTC.
+Written by the bot at 2027-01-01T17:03:04+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,8 +45,8 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 14 | 0 (0%) | -14.9R | -1.064R | -14.0R |
-| Last 7 days | 79 | 17 (22%) | -47.3R | -0.599R | -41.9R |
+| Last 24 hours | 13 | 0 (0%) | -13.8R | -1.065R | -13.0R |
+| Last 7 days | 76 | 17 (22%) | -44.1R | -0.581R | -38.9R |
 | Last 30 days | 197 | 53 (27%) | -49.0R | -0.249R | -37.7R |
 | Current rules (since 2026-07-01) | 1248 | 395 (32%) | -85.7R | -0.069R | +21.0R |
 | All time | 1921 | 561 (29%) | -316.2R | -0.165R | -118.6R |
@@ -107,7 +107,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 - `600fd57d` ETHUSDT long (core), entry 1600.39, stop 1585.17, target 1646.07, in the trade
 - `b64e5288` SOLUSDT long (core), entry 60.4709, stop 59.8162, target 62.4348, limit order not filled yet
-- `6602e8bb` ETHUSDT long (trend(_cts)), entry 1614.48, stop 1599.21, target 1660.27, limit order not filled yet
+- `6602e8bb` ETHUSDT long (trend(_cts)), entry 1614.48, stop 1599.21, target 1660.27, in the trade
 
 ## Last 20 closed
 
@@ -134,7 +134,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2027-01-01T16:03:00.669662+00:00. The bot scanned in 25 of the last 24 hours and 47 of the last 72. The goal is every hour.
+Last scan: 2027-01-01T17:03:04.238125+00:00. The bot scanned in 24 of the last 24 hours and 48 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
