@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T04:03:03+00:00",
+ "generated_utc": "2027-01-02T05:03:01+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -25,14 +25,14 @@
    "avg_r_before_fees": -1.0
   },
   "last_7d": {
-   "closed": 79,
-   "unique_signals": 76,
+   "closed": 78,
+   "unique_signals": 75,
    "wins": 17,
-   "win_rate": 0.215,
-   "total_r_after_fees": -47.39,
-   "avg_r_after_fees": -0.6,
-   "total_r_before_fees": -41.86,
-   "avg_r_before_fees": -0.53
+   "win_rate": 0.218,
+   "total_r_after_fees": -46.32,
+   "avg_r_after_fees": -0.594,
+   "total_r_before_fees": -40.86,
+   "avg_r_before_fees": -0.524
   },
   "last_30d": {
    "closed": 200,
@@ -931,9 +931,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-02T04:03:03.393359+00:00",
-  "hours_scanned_last_24": 24,
-  "hours_scanned_last_72": 59
+  "last_scan_utc": "2027-01-02T05:03:00.791366+00:00",
+  "hours_scanned_last_24": 25,
+  "hours_scanned_last_72": 60
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
