@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2027-01-02T13:03:24+00:00. All times UTC.
+Written by the bot at 2027-01-02T14:03:13+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,9 +45,9 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 8 | 0 (0%) | -8.7R | -1.082R | -8.0R |
+| Last 24 hours | 7 | 0 (0%) | -7.6R | -1.086R | -7.0R |
 | Last 7 days | 78 | 17 (22%) | -46.3R | -0.594R | -40.9R |
-| Last 30 days | 200 | 53 (26%) | -52.2R | -0.261R | -40.7R |
+| Last 30 days | 196 | 49 (25%) | -64.0R | -0.326R | -52.7R |
 | Current rules (since 2026-07-01) | 1251 | 395 (32%) | -89.0R | -0.071R | +18.0R |
 | All time | 1924 | 561 (29%) | -319.5R | -0.166R | -121.6R |
 | Side test: let winners run | 47 | 4 (8%) | -36.5R | -0.776R | -33.2R |
@@ -103,7 +103,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-12 | 185 | 53 (29%) | -36.2R | -0.196R | -25.7R |
 | 2027-01 | 16 | 0 (0%) | -17.1R | -1.070R | -16.0R |
 
-## Active trades (9)
+## Active trades (13)
 
 - `2ab8ff8e` BTCUSDT short (core), entry 46955.1, stop 47718, target 44666.3, in the trade
 - `0066eabb` BNBUSDT short (core), entry 445.982, stop 451.875, target 428.304, in the trade
@@ -114,6 +114,10 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `515c4f1b` AVAXUSDT short (trend(_cts)), entry 5.33741, stop 5.43588, target 5.04202, in the trade
 - `11aac811` DOTUSDT short (trend(_cts)), entry 0.494893, stop 0.50625, target 0.460821, in the trade
 - `ab32cc64` ADAUSDT short (trend(_cts)), entry 0.118327, stop 0.120887, target 0.110645, in the trade
+- `64323eea` XRPUSDT short (core), entry 0.721829, stop 0.7292, target 0.699714, limit order not filled yet
+- `462e1779` AVAXUSDT short (core), entry 5.282, stop 5.36, target 5.048, limit order not filled yet
+- `ddd94683` LINKUSDT short (core), entry 7.07057, stop 7.164, target 6.79029, limit order not filled yet
+- `f46d021e` DOTUSDT short (core), entry 0.498375, stop 0.506625, target 0.473625, limit order not filled yet
 
 ## Last 20 closed
 
@@ -140,7 +144,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2027-01-02T13:03:24.329622+00:00. The bot scanned in 24 of the last 24 hours and 67 of the last 72. The goal is every hour.
+Last scan: 2027-01-02T14:03:12.432941+00:00. The bot scanned in 25 of the last 24 hours and 68 of the last 72. The goal is every hour.
 
 ## Where to look for more
 

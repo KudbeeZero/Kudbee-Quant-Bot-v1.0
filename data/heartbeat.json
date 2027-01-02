@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-11-11T08:31:54.601384+00:00",
 "2026-11-11T16:43:53.526151+00:00",
 "2026-11-11T23:11:26.461155+00:00",
 "2026-11-12T04:37:51.419207+00:00",
@@ -299,23 +298,29 @@
 "2027-01-02T10:03:09.682399+00:00",
 "2027-01-02T11:03:07.589885+00:00",
 "2027-01-02T12:02:47.691771+00:00",
-"2027-01-02T13:03:24.329622+00:00"
+"2027-01-02T13:03:24.329622+00:00",
+"2027-01-02T14:03:12.432941+00:00"
 ],
 "scan": {
-"at": "2027-01-02T13:03:24.329622+00:00",
+"at": "2027-01-02T14:03:12.432941+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 42.5,
+"seconds": 33.8,
 "journal": {
 "readable": true,
-"orders": 2392,
+"orders": 2396,
 "missing": []
 },
 "steps": {
 "core": {
 "requested": 10,
 "ok": [
-"ETHUSDT"
+"ETHUSDT",
+"XRPUSDT",
+"DOGEUSDT",
+"AVAXUSDT",
+"LINKUSDT",
+"DOTUSDT"
 ],
 "failed": [],
 "stale": [],
@@ -323,21 +328,21 @@
 "BTCUSDT",
 "BNBUSDT",
 "SOLUSDT",
-"XRPUSDT",
-"ADAUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"LINKUSDT",
-"DOTUSDT"
+"ADAUSDT"
 ],
 "paused": null,
-"seconds": 1.5,
-"new": [],
+"seconds": 19.6,
+"new": [
+"64323eea",
+"462e1779",
+"ddd94683",
+"f46d021e"
+],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 6.5
+"seconds": 5.3
 },
 "trend": {
 "requested": 10,
@@ -358,7 +363,7 @@
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 3.4,
+"seconds": 2.5,
 "new": [],
 "error": null
 },
@@ -370,11 +375,7 @@
 "requested": 10,
 "ok": [
 "ETHUSDT",
-"XRPUSDT",
-"DOGEUSDT",
-"AVAXUSDT",
-"LINKUSDT",
-"DOTUSDT"
+"DOGEUSDT"
 ],
 "failed": [],
 "stale": [],
@@ -382,16 +383,15 @@
 "BTCUSDT",
 "BNBUSDT",
 "SOLUSDT",
-"ADAUSDT"
+"XRPUSDT",
+"ADAUSDT",
+"AVAXUSDT",
+"LINKUSDT",
+"DOTUSDT"
 ],
 "paused": null,
-"seconds": 20.2,
-"new": [
-"4e443c4b",
-"58ba1c36",
-"fdcfae55",
-"ca13f1a7"
-],
+"seconds": 0.3,
+"new": [],
 "error": null
 },
 "zone test": {
@@ -399,7 +399,6 @@
 "ok": [
 "BTCUSDT",
 "ETHUSDT",
-"SOLUSDT",
 "XRPUSDT",
 "ADAUSDT",
 "AVAXUSDT"
@@ -408,15 +407,14 @@
 "stale": [],
 "in_trade": [
 "BNBUSDT",
+"SOLUSDT",
 "DOGEUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 10.8,
-"new": [
-"f42b91aa"
-],
+"seconds": 6.0,
+"new": [],
 "error": null
 }
 }
