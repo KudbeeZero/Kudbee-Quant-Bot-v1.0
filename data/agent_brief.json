@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T00:03:13+00:00",
+ "generated_utc": "2027-01-02T01:03:24+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -337,7 +337,7 @@
   "avg_r_after_fees": -0.776,
   "total_r_before_fees": -33.23,
   "avg_r_before_fees": -0.707,
-  "active": 5
+  "active": 9
  },
  "test_book_no_zone_ahead": {
   "closed": 25,
@@ -348,7 +348,7 @@
   "avg_r_after_fees": -0.715,
   "total_r_before_fees": -16.11,
   "avg_r_before_fees": -0.644,
-  "active": 2
+  "active": 6
  },
  "active_trades": [
   {
@@ -457,6 +457,114 @@
    "result_r_before_fees": null,
    "result_r_after_fees": null,
    "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
+  },
+  {
+   "id": "2ab8ff8e",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2027-01-02T01:02:35.665894+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 46955.09821428572,
+   "stop": 47718.0475,
+   "target": 44666.25035714286,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+0 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:-1 v_fvg:+0"
+  },
+  {
+   "id": "0066eabb",
+   "symbol": "BNBUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2027-01-02T01:02:40.532120+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 445.98214285714283,
+   "stop": 451.87499999999994,
+   "target": 428.30357142857144,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:+0 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:-1 v_fvg:+0"
+  },
+  {
+   "id": "4d286ddb",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2027-01-02T01:02:44.897910+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 57.70482142857143,
+   "stop": 58.753750000000004,
+   "target": 54.55803571428571,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:+0 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:-1 v_fvg:+0"
+  },
+  {
+   "id": "f60dfe69",
+   "symbol": "ADAUSDT",
+   "side": "short",
+   "book": "core",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2027-01-02T01:02:49.334416+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.12078571428571429,
+   "stop": 0.12369999999999999,
+   "target": 0.11204285714285717,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": true,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:-1 v_fvg:+0"
+  },
+  {
+   "id": "532201cd",
+   "symbol": "XRPUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "60",
+   "status": "pending",
+   "opened_utc": "2027-01-02T01:03:03.021602+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 0.7201696428571429,
+   "stop": 0.7307875,
+   "target": 0.6883160714285715,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
+   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:-1 v_fvg:+0"
+  },
+  {
+   "id": "df3ecebf",
+   "symbol": "LINKUSDT",
+   "side": "short",
+   "book": "trend(_cts)",
+   "confluence_pct": "50",
+   "status": "pending",
+   "opened_utc": "2027-01-02T01:03:08.032844+00:00",
+   "filled_utc": null,
+   "closed_utc": null,
+   "entry": 7.1410535714285714,
+   "stop": 7.285375,
+   "target": 6.708089285714286,
+   "result_r_before_fees": null,
+   "result_r_after_fees": null,
+   "zone_ahead": false,
    "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
   }
  ],
@@ -823,9 +931,9 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-02T00:03:13.384645+00:00",
+  "last_scan_utc": "2027-01-02T01:03:23.936968+00:00",
   "hours_scanned_last_24": 24,
-  "hours_scanned_last_72": 55
+  "hours_scanned_last_72": 56
  },
  "more": {
   "start here (all sources)": "AGENTS.md",
