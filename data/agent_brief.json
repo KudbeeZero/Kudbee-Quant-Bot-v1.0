@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T12:02:48+00:00",
+ "generated_utc": "2027-01-02T13:03:24+00:00",
  "how_to_read": [
   "Paper trading only. No real money is traded.",
   "R = the amount risked on one trade. +3R is a full target, -1R is a full stop.",
@@ -337,7 +337,7 @@
   "avg_r_after_fees": -0.776,
   "total_r_before_fees": -33.23,
   "avg_r_before_fees": -0.707,
-  "active": 9
+  "active": 8
  },
  "test_book_no_zone_ahead": {
   "closed": 25,
@@ -348,117 +348,9 @@
   "avg_r_after_fees": -0.715,
   "total_r_before_fees": -16.11,
   "avg_r_before_fees": -0.644,
-  "active": 6
+  "active": 5
  },
  "active_trades": [
-  {
-   "id": "5bff9cf7",
-   "symbol": "XRPUSDT",
-   "side": "short",
-   "book": "core",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2027-01-02T00:02:42.005784+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 0.7314071428571428,
-   "stop": 0.74105,
-   "target": 0.7024785714285714,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": false,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
-  {
-   "id": "9da1f5f3",
-   "symbol": "DOGEUSDT",
-   "side": "short",
-   "book": "core",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2027-01-02T00:02:46.888760+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 0.044148035714285716,
-   "stop": 0.044976249999999995,
-   "target": 0.041663392857142864,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": true,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
-  {
-   "id": "0160e77f",
-   "symbol": "AVAXUSDT",
-   "side": "short",
-   "book": "core",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2027-01-02T00:02:51.335515+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 5.430464285714286,
-   "stop": 5.52325,
-   "target": 5.152107142857143,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": false,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
-  {
-   "id": "58e103fb",
-   "symbol": "LINKUSDT",
-   "side": "short",
-   "book": "core",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2027-01-02T00:02:55.713185+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 7.237446428571428,
-   "stop": 7.372125,
-   "target": 6.833410714285715,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": true,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
-  {
-   "id": "6f76c3de",
-   "symbol": "DOTUSDT",
-   "side": "short",
-   "book": "core",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2027-01-02T00:03:00.071249+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 0.513875,
-   "stop": 0.525125,
-   "target": 0.4801249999999999,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": true,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
-  {
-   "id": "54b889a5",
-   "symbol": "DOGEUSDT",
-   "side": "short",
-   "book": "trend(_cts)",
-   "confluence_pct": "50",
-   "status": "pending",
-   "opened_utc": "2027-01-02T00:03:05.825611+00:00",
-   "filled_utc": null,
-   "closed_utc": null,
-   "entry": 0.044148035714285716,
-   "stop": 0.044976249999999995,
-   "target": 0.041663392857142864,
-   "result_r_before_fees": null,
-   "result_r_after_fees": null,
-   "zone_ahead": true,
-   "factors": "v_emastack:-1 v_emafast:-1 v_cloud:-1 v_vwap:-1 v_dopen:-1 v_pivot:-1 v_pd:+1 v_sweep:+0 v_vector:+0 v_fvg:+0"
-  },
   {
    "id": "2ab8ff8e",
    "symbol": "BTCUSDT",
@@ -985,8 +877,8 @@
   }
  ],
  "scans": {
-  "last_scan_utc": "2027-01-02T12:02:47.691771+00:00",
-  "hours_scanned_last_24": 25,
+  "last_scan_utc": "2027-01-02T13:03:24.329622+00:00",
+  "hours_scanned_last_24": 24,
   "hours_scanned_last_72": 67
  },
  "more": {
