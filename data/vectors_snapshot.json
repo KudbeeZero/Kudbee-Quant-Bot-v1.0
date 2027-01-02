@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T05:02:55.779737+00:00",
+  "generated_at": "2027-01-02T06:02:51.432612+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -528,6 +528,20 @@
         "body_top": 5.414,
         "body_bot": 5.327,
         "candle_time": "2027-01-02 00:00:00+00:00",
+        "days_open": 0,
+        "recovered": false
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "timeframe": "1h",
+        "candle_type": "bull_climax",
+        "candle_high": 5.34,
+        "candle_low": 5.277,
+        "body_open": 5.318,
+        "body_close": 5.321,
+        "body_top": 5.321,
+        "body_bot": 5.318,
+        "candle_time": "2027-01-02 05:00:00+00:00",
         "days_open": 0,
         "recovered": false
       }

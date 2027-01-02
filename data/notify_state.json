@@ -1,21 +1,21 @@
 {
   "agg": {
-    "losers": 6,
+    "losers": 1,
     "n": 12,
-    "unrealized_r": -1.9227,
-    "winners": 0
+    "unrealized_r": 1.4004,
+    "winners": 5
   },
-  "sent_at": "2027-01-02T04:03:04.932227+00:00",
+  "sent_at": "2027-01-02T06:02:58.001730+00:00",
   "trades": {
     "0066eabb": {
       "dl_soon": false,
-      "health": "warning",
+      "health": "healthy",
       "status": "open",
       "stop_touched": false,
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.5121212121212191
+      "ur": -0.003030303030307181
     },
     "0160e77f": {
       "dl_soon": false,
@@ -29,33 +29,33 @@
     },
     "2ab8ff8e": {
       "dl_soon": false,
-      "health": "warning",
+      "health": "healthy",
       "status": "open",
       "stop_touched": false,
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.4408049027785989
+      "ur": 0.11075207208118756
     },
     "4d286ddb": {
       "dl_soon": false,
-      "health": "warning",
+      "health": "healthy",
       "status": "open",
       "stop_touched": false,
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.33861082737487364
+      "ur": 0.262002042900918
     },
     "532201cd": {
       "dl_soon": false,
-      "health": "warning",
+      "health": "healthy",
       "status": "open",
       "stop_touched": false,
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.3230743356878549
+      "ur": 0.11957618567104619
     },
     "54b889a5": {
       "dl_soon": false,
@@ -115,7 +115,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.165924276169265
+      "ur": 0.2983172482058904
     },
     "f60dfe69": {
       "dl_soon": false,
@@ -125,7 +125,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.1421568627450986
+      "ur": 0.6127450980392207
     }
   }
 }
