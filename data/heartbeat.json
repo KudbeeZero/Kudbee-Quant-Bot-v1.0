@@ -1,6 +1,5 @@
 {
 "history": [
-"2026-11-08T02:57:33.136602+00:00",
 "2026-11-08T09:45:22.513802+00:00",
 "2026-11-08T16:25:49.154508+00:00",
 "2026-11-08T20:50:30.172079+00:00",
@@ -299,13 +298,14 @@
 "2027-01-01T22:02:55.232277+00:00",
 "2027-01-01T23:02:32.211875+00:00",
 "2027-01-02T00:03:13.384645+00:00",
-"2027-01-02T01:03:23.936968+00:00"
+"2027-01-02T01:03:23.936968+00:00",
+"2027-01-02T02:03:16.598756+00:00"
 ],
 "scan": {
-"at": "2027-01-02T01:03:23.936968+00:00",
+"at": "2027-01-02T02:03:16.598756+00:00",
 "state": "healthy",
 "reasons": [],
-"seconds": 46.5,
+"seconds": 12.1,
 "journal": {
 "readable": true,
 "orders": 2384,
@@ -315,34 +315,29 @@
 "core": {
 "requested": 10,
 "ok": [
-"BTCUSDT",
-"ETHUSDT",
-"BNBUSDT",
-"SOLUSDT",
-"ADAUSDT"
+"ETHUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
+"BTCUSDT",
+"BNBUSDT",
+"SOLUSDT",
 "XRPUSDT",
+"ADAUSDT",
 "DOGEUSDT",
 "AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 19.0,
-"new": [
-"2ab8ff8e",
-"0066eabb",
-"4d286ddb",
-"f60dfe69"
-],
+"seconds": 1.0,
+"new": [],
 "error": null
 },
 "trade check: core": {
 "failed": [],
-"seconds": 4.1
+"seconds": 6.6
 },
 "trend": {
 "requested": 10,
@@ -351,23 +346,20 @@
 "ETHUSDT",
 "BNBUSDT",
 "SOLUSDT",
-"XRPUSDT",
 "ADAUSDT",
 "AVAXUSDT",
-"LINKUSDT",
 "DOTUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
-"DOGEUSDT"
+"XRPUSDT",
+"DOGEUSDT",
+"LINKUSDT"
 ],
 "paused": null,
-"seconds": 11.3,
-"new": [
-"532201cd",
-"df3ecebf"
-],
+"seconds": 3.5,
+"new": [],
 "error": null
 },
 "trade check: trend": {
@@ -377,29 +369,24 @@
 "let-run test": {
 "requested": 10,
 "ok": [
-"BTCUSDT",
-"ETHUSDT",
-"BNBUSDT",
-"SOLUSDT",
-"ADAUSDT"
+"ETHUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
+"BTCUSDT",
+"BNBUSDT",
+"SOLUSDT",
 "XRPUSDT",
+"ADAUSDT",
 "DOGEUSDT",
 "AVAXUSDT",
 "LINKUSDT",
 "DOTUSDT"
 ],
 "paused": null,
-"seconds": 1.4,
-"new": [
-"2e8a84b8",
-"839394e6",
-"60cf55f1",
-"f2b1d0e6"
-],
+"seconds": 0.2,
+"new": [],
 "error": null
 },
 "zone test": {
@@ -407,27 +394,22 @@
 "ok": [
 "BTCUSDT",
 "ETHUSDT",
-"BNBUSDT",
 "SOLUSDT",
-"ADAUSDT",
-"DOGEUSDT",
-"LINKUSDT",
-"DOTUSDT"
+"ADAUSDT"
 ],
 "failed": [],
 "stale": [],
 "in_trade": [
+"BNBUSDT",
 "XRPUSDT",
-"AVAXUSDT"
+"DOGEUSDT",
+"AVAXUSDT",
+"LINKUSDT",
+"DOTUSDT"
 ],
 "paused": null,
-"seconds": 10.6,
-"new": [
-"a2f55f15",
-"8766434a",
-"42bae06e",
-"6be23adc"
-],
+"seconds": 0.7,
+"new": [],
 "error": null
 }
 }
