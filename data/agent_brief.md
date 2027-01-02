@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2027-01-02T08:02:56+00:00. All times UTC.
+Written by the bot at 2027-01-02T09:02:56+00:00. All times UTC.
 
 ## How to read this
 
@@ -103,7 +103,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 | 2026-12 | 185 | 53 (29%) | -36.2R | -0.196R | -25.7R |
 | 2027-01 | 16 | 0 (0%) | -17.1R | -1.070R | -16.0R |
 
-## Active trades (14)
+## Active trades (15)
 
 - `5bff9cf7` XRPUSDT short (core), entry 0.731407, stop 0.74105, target 0.702479, limit order not filled yet
 - `9da1f5f3` DOGEUSDT short (core), entry 0.044148, stop 0.0449762, target 0.0416634, limit order not filled yet
@@ -117,8 +117,9 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `f60dfe69` ADAUSDT short (core), entry 0.120786, stop 0.1237, target 0.112043, in the trade
 - `532201cd` XRPUSDT short (trend(_cts)), entry 0.72017, stop 0.730788, target 0.688316, in the trade
 - `df3ecebf` LINKUSDT short (trend(_cts)), entry 7.14105, stop 7.28538, target 6.70809, in the trade
-- `515c4f1b` AVAXUSDT short (trend(_cts)), entry 5.33741, stop 5.43588, target 5.04202, limit order not filled yet
-- `11aac811` DOTUSDT short (trend(_cts)), entry 0.494893, stop 0.50625, target 0.460821, limit order not filled yet
+- `515c4f1b` AVAXUSDT short (trend(_cts)), entry 5.33741, stop 5.43588, target 5.04202, in the trade
+- `11aac811` DOTUSDT short (trend(_cts)), entry 0.494893, stop 0.50625, target 0.460821, in the trade
+- `ab32cc64` ADAUSDT short (trend(_cts)), entry 0.118327, stop 0.120887, target 0.110645, limit order not filled yet
 
 ## Last 20 closed
 
@@ -145,7 +146,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2027-01-02T08:02:56.084964+00:00. The bot scanned in 24 of the last 24 hours and 63 of the last 72. The goal is every hour.
+Last scan: 2027-01-02T09:02:55.422792+00:00. The bot scanned in 24 of the last 24 hours and 64 of the last 72. The goal is every hour.
 
 ## Where to look for more
 
