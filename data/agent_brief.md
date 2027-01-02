@@ -1,6 +1,6 @@
 # Kudbee paper bot: current picture
 
-Written by the bot at 2027-01-02T09:02:56+00:00. All times UTC.
+Written by the bot at 2027-01-02T10:03:10+00:00. All times UTC.
 
 ## How to read this
 
@@ -45,7 +45,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 | Period | Closed | Wins | Total after fees | Average after fees | Total before fees |
 |---|---|---|---|---|---|
-| Last 24 hours | 16 | 0 (0%) | -17.1R | -1.070R | -16.0R |
+| Last 24 hours | 13 | 0 (0%) | -13.9R | -1.072R | -13.0R |
 | Last 7 days | 78 | 17 (22%) | -46.3R | -0.594R | -40.9R |
 | Last 30 days | 200 | 53 (26%) | -52.2R | -0.261R | -40.7R |
 | Current rules (since 2026-07-01) | 1251 | 395 (32%) | -89.0R | -0.071R | +18.0R |
@@ -119,7 +119,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 - `df3ecebf` LINKUSDT short (trend(_cts)), entry 7.14105, stop 7.28538, target 6.70809, in the trade
 - `515c4f1b` AVAXUSDT short (trend(_cts)), entry 5.33741, stop 5.43588, target 5.04202, in the trade
 - `11aac811` DOTUSDT short (trend(_cts)), entry 0.494893, stop 0.50625, target 0.460821, in the trade
-- `ab32cc64` ADAUSDT short (trend(_cts)), entry 0.118327, stop 0.120887, target 0.110645, limit order not filled yet
+- `ab32cc64` ADAUSDT short (trend(_cts)), entry 0.118327, stop 0.120887, target 0.110645, in the trade
 
 ## Last 20 closed
 
@@ -146,7 +146,7 @@ We tested letting vector candles vote his way: no measurable difference, so the 
 
 ## Scans
 
-Last scan: 2027-01-02T09:02:55.422792+00:00. The bot scanned in 24 of the last 24 hours and 64 of the last 72. The goal is every hour.
+Last scan: 2027-01-02T10:03:09.682399+00:00. The bot scanned in 24 of the last 24 hours and 65 of the last 72. The goal is every hour.
 
 ## Where to look for more
 

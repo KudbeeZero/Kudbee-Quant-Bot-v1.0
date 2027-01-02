@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 0,
-    "n": 14,
-    "unrealized_r": 2.6042,
-    "winners": 6
+    "losers": 2,
+    "n": 15,
+    "unrealized_r": 2.5304,
+    "winners": 7
   },
-  "sent_at": "2027-01-02T08:02:57.389945+00:00",
+  "sent_at": "2027-01-02T10:03:11.380767+00:00",
   "trades": {
     "0066eabb": {
       "dl_soon": false,
@@ -15,7 +15,7 @@
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.08181818181817814
+      "ur": -0.1727272727272778
     },
     "0160e77f": {
       "dl_soon": false,
@@ -29,13 +29,13 @@
     },
     "11aac811": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": -0.1855345911949693
     },
     "2ab8ff8e": {
       "dl_soon": false,
@@ -45,7 +45,7 @@
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.22352496748988973
+      "ur": 0.022030578703511675
     },
     "4d286ddb": {
       "dl_soon": false,
@@ -55,17 +55,17 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.4145386448757184
+      "ur": 0.27153558052434135
     },
     "515c4f1b": {
       "dl_soon": false,
-      "health": "pending",
-      "status": "pending",
+      "health": "healthy",
+      "status": "open",
       "stop_touched": false,
       "symbol": "AVAXUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": null
+      "ur": 0.43072179905694646
     },
     "532201cd": {
       "dl_soon": false,
@@ -75,7 +75,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.4209552640430597
+      "ur": 0.27026572485704775
     },
     "54b889a5": {
       "dl_soon": false,
@@ -127,6 +127,16 @@
       "tp1_touched": false,
       "ur": null
     },
+    "ab32cc64": {
+      "dl_soon": false,
+      "health": "healthy",
+      "status": "open",
+      "stop_touched": false,
+      "symbol": "ADAUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": 0.3228730822873132
+    },
     "df3ecebf": {
       "dl_soon": false,
       "health": "healthy",
@@ -135,7 +145,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.6447661469933177
+      "ur": 0.44382578569660974
     },
     "f60dfe69": {
       "dl_soon": false,
@@ -145,7 +155,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.8186274509803944
+      "ur": 1.1274509803921644
     }
   }
 }
