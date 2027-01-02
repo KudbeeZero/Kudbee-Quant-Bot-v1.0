@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T02:03:16.203694+00:00",
+  "generated_at": "2027-01-02T03:02:43.609628+00:00",
   "data": {
     "BTCUSDT:1h": [
       {
@@ -227,20 +227,6 @@
         "body_bot": 451.2,
         "candle_time": "2027-01-01 22:00:00+00:00",
         "days_open": 1,
-        "recovered": false
-      },
-      {
-        "symbol": "BNBUSDT",
-        "timeframe": "1h",
-        "candle_type": "bear_climax",
-        "candle_high": 449.7,
-        "candle_low": 440.8,
-        "body_open": 449.7,
-        "body_close": 445.0,
-        "body_top": 449.7,
-        "body_bot": 445.0,
-        "candle_time": "2027-01-02 00:00:00+00:00",
-        "days_open": 0,
         "recovered": false
       }
     ],
