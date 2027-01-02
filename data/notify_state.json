@@ -1,11 +1,11 @@
 {
   "agg": {
-    "losers": 1,
-    "n": 12,
-    "unrealized_r": 1.4004,
-    "winners": 5
+    "losers": 0,
+    "n": 14,
+    "unrealized_r": 2.6042,
+    "winners": 6
   },
-  "sent_at": "2027-01-02T06:02:58.001730+00:00",
+  "sent_at": "2027-01-02T08:02:57.389945+00:00",
   "trades": {
     "0066eabb": {
       "dl_soon": false,
@@ -15,7 +15,7 @@
       "symbol": "BNBUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": -0.003030303030307181
+      "ur": 0.08181818181817814
     },
     "0160e77f": {
       "dl_soon": false,
@@ -23,6 +23,16 @@
       "status": "pending",
       "stop_touched": false,
       "symbol": "AVAXUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
+    },
+    "11aac811": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "DOTUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
       "ur": null
@@ -35,7 +45,7 @@
       "symbol": "BTCUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.11075207208118756
+      "ur": 0.22352496748988973
     },
     "4d286ddb": {
       "dl_soon": false,
@@ -45,7 +55,17 @@
       "symbol": "SOLUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.262002042900918
+      "ur": 0.4145386448757184
+    },
+    "515c4f1b": {
+      "dl_soon": false,
+      "health": "pending",
+      "status": "pending",
+      "stop_touched": false,
+      "symbol": "AVAXUSDT",
+      "tp1_filled": false,
+      "tp1_touched": false,
+      "ur": null
     },
     "532201cd": {
       "dl_soon": false,
@@ -55,7 +75,7 @@
       "symbol": "XRPUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.11957618567104619
+      "ur": 0.4209552640430597
     },
     "54b889a5": {
       "dl_soon": false,
@@ -115,7 +135,7 @@
       "symbol": "LINKUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.2983172482058904
+      "ur": 0.6447661469933177
     },
     "f60dfe69": {
       "dl_soon": false,
@@ -125,7 +145,7 @@
       "symbol": "ADAUSDT",
       "tp1_filled": false,
       "tp1_touched": false,
-      "ur": 0.6127450980392207
+      "ur": 0.8186274509803944
     }
   }
 }
